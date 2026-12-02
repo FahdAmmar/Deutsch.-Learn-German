@@ -25,14 +25,14 @@ export const readingDerVerloreneKoffer: ReadingText = {
       sentencesAr: ['ذهبتُ إلى شباك الأمتعة المفقودة.', 'هناك أعطتني موظفة استمارة.', 'كان عليّ أن أكتب عنوان فندقي ولون الحقيبة.'],
     },
     {
-      de: 'Die Mitarbeiterin hat gesagt, dass der Koffer vielleicht noch in Frankfurt ist. Ich sollte am nächsten Tag anrufen. Ohne meine Sachen musste ich in der Stadt neue Kleidung kaufen.',
-      ar: 'قالت الموظفة إن الحقيبة ربما ما زالت في فرانكفورت. وكان عليّ أن أتصل في اليوم التالي. وبدون أغراضي اضطررتُ إلى شراء ملابس جديدة من المدينة.',
-      sentencesAr: ['قالت الموظفة إن الحقيبة ربما ما زالت في فرانكفورت.', 'وكان عليّ أن أتصل في اليوم التالي.', 'وبدون أغراضي اضطررتُ إلى شراء ملابس جديدة من المدينة.'],
+      de: 'Die Mitarbeiterin hat gesagt, dass der Koffer vielleicht noch in Frankfurt ist. Ich sollte am nächsten Tag anrufen. Ohne meine Sachen musste ich in der Stadt neue Kleidung kaufen: eine neue Jeans und einen warmen Pullover.',
+      ar: 'قالت الموظفة إن الحقيبة ربما ما زالت في فرانكفورت. وكان عليّ أن أتصل في اليوم التالي. وبدون أغراضي اضطررتُ إلى شراء ملابس جديدة من المدينة: بنطال جينز جديدًا وكنزة دافئة.',
+      sentencesAr: ['قالت الموظفة إن الحقيبة ربما ما زالت في فرانكفورت.', 'وكان عليّ أن أتصل في اليوم التالي.', 'وبدون أغراضي اضطررتُ إلى شراء ملابس جديدة من المدينة: بنطال جينز جديدًا وكنزة دافئة.'],
     },
     {
-      de: 'Nach zwei Tagen hat die Fluggesellschaft angerufen: Der Koffer ist da! Ein Mitarbeiter hat ihn zu mir ins Hotel gebracht. Zum Glück war alles noch im Koffer, und ich konnte endlich meine eigene Zahnbürste benutzen.',
-      ar: 'بعد يومين اتصلت شركة الطيران: الحقيبة وصلت! أحضرها موظف إليّ في الفندق. ولحسن الحظ كان كل شيء ما زال داخلها، وأخيرًا استطعتُ استخدام فرشاة أسناني الخاصة.',
-      sentencesAr: ['بعد يومين اتصلت شركة الطيران: الحقيبة وصلت!', 'أحضرها موظف إليّ في الفندق.', 'ولحسن الحظ كان كل شيء ما زال داخلها، وأخيرًا استطعتُ استخدام فرشاة أسناني الخاصة.'],
+      de: 'Nach zwei Tagen hat die Fluggesellschaft angerufen: Der Koffer ist da! Ein Mitarbeiter hat ihn zu mir ins Hotel gebracht. Zum Glück war alles noch im Koffer, und ich konnte endlich meine eigene Zahnbürste benutzen. Beim nächsten Flug würde ich eine Zahnbürste ins Handgepäck legen.',
+      ar: 'بعد يومين اتصلت شركة الطيران: الحقيبة وصلت! أحضرها موظف إليّ في الفندق. ولحسن الحظ كان كل شيء ما زال داخلها، وأخيرًا استطعتُ استخدام فرشاة أسناني الخاصة. وفي الرحلة القادمة سأضع فرشاة أسنان في حقيبة اليد.',
+      sentencesAr: ['بعد يومين اتصلت شركة الطيران: الحقيبة وصلت!', 'أحضرها موظف إليّ في الفندق.', 'ولحسن الحظ كان كل شيء ما زال داخلها، وأخيرًا استطعتُ استخدام فرشاة أسناني الخاصة.', 'وفي الرحلة القادمة سأضع فرشاة أسنان في حقيبة اليد.'],
     },
   ],
 }

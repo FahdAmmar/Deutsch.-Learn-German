@@ -25,9 +25,9 @@ export const readingEineNeueWohnung: ReadingText = {
       sentencesAr: ['أمس عاينّا شقة جميلة بالقرب من الحديقة.', 'فيها غرفة جلوس كبيرة ومطبخ عصري.'],
     },
     {
-      de: 'Wir sind sehr glücklich und hoffen, dass wir die Wohnung bekommen.',
-      ar: 'نحن سعداء جداً ونأمل أن نحصل على الشقة.',
-      sentencesAr: ['نحن سعداء جداً ونأمل أن نحصل على الشقة.'],
+      de: 'Wir sind sehr glücklich und hoffen, dass wir die Wohnung bekommen. Wir würden gern im Frühling umziehen. Das wäre ein großer Schritt für unsere Familie.',
+      ar: 'نحن سعداء جداً ونأمل أن نحصل على الشقة. ونودّ أن ننتقل في الربيع. سيكون ذلك خطوة كبيرة لعائلتنا.',
+      sentencesAr: ['نحن سعداء جداً ونأمل أن نحصل على الشقة.', 'ونودّ أن ننتقل في الربيع.', 'سيكون ذلك خطوة كبيرة لعائلتنا.'],
     },
   ],
 }

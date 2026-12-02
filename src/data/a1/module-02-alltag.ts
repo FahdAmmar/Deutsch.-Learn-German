@@ -18,14 +18,95 @@ export const lessonFamilie: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'أفراد العائلة',
+      icon: 'users',
+      kickerDe: 'Die Familie',
+      tone: 'accent',
+      titleAr: 'أفراد العائلة ([[die Familie]])',
       bodyAr:
-        'لكل اسم في الألمانية جنس نحوي يجب حفظه معه: "die Mutter" (الأم)، "der Vater" (الأب)، "der Bruder" (الأخ)، "die Schwester" (الأخت)، "das Kind" (الطفل). كلمة "Eltern" (الوالدان) و"Geschwister" (الإخوة والأخوات) تُستخدمان غالباً بصيغة الجمع فقط.',
+        'لكل اسم في الألمانية جنس نحوي يجب أن تحفظه معه. لذلك نتعلم كل كلمة مع أداتها: اللون يدلّ على الأداة، واضغط على أي بطاقة لتسمع الكلمة مع أداتها. وتحت كل كلمة صيغة الجمع.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          items: [
+            { mark: 'die', de: 'Mutter', speakDe: 'die Mutter', ar: 'الأم', exampleDe: 'die Mütter', tone: 'die' },
+            { mark: 'der', de: 'Vater', speakDe: 'der Vater', ar: 'الأب', exampleDe: 'die Väter', tone: 'der' },
+            { mark: 'der', de: 'Bruder', speakDe: 'der Bruder', ar: 'الأخ', exampleDe: 'die Brüder', tone: 'der' },
+            { mark: 'die', de: 'Schwester', speakDe: 'die Schwester', ar: 'الأخت', exampleDe: 'die Schwestern', tone: 'die' },
+            { mark: 'das', de: 'Kind', speakDe: 'das Kind', ar: 'الطفل', exampleDe: 'die Kinder', tone: 'das' },
+            { mark: 'die', de: 'Eltern', speakDe: 'die Eltern', ar: 'الوالدان — جمع فقط', tone: 'plum' },
+            { mark: 'die', de: 'Geschwister', speakDe: 'die Geschwister', ar: 'الإخوة والأخوات — جمع فقط', tone: 'plum' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'primary',
+          icon: 'lightbulb',
+          titleAr: 'Eltern وGeschwister بصيغة الجمع فقط',
+          bodyAr:
+            'نستخدم [[die Eltern]] و[[die Geschwister]] غالباً بصيغة الجمع فقط، فنقول [[Meine Eltern wohnen in Köln.]] مع فعل الجمع، ولا نجمعهما مرة ثانية.',
+        },
+      ],
     },
     {
-      titleAr: 'صفة الملكية mein / meine',
+      icon: 'sparkles',
+      kickerDe: 'mein / meine',
+      tone: 'highlight',
+      titleAr: 'صفة الملكية [[mein]] و[[meine]]',
       bodyAr:
-        'نستخدم "mein" مع الأسماء المذكرة والمحايدة (der/das)، و"meine" مع الأسماء المؤنثة (die): "mein Vater"، "mein Kind"، لكن "meine Mutter"، "meine Schwester". هذا يظهر جلياً أهمية حفظ جنس كل اسم عند تعلّمه.',
+        'تعني [[mein]] و[[meine]] «my»، أي «ـي» في العربية («أبي»، «أمي»). الصيغة تتبع **جنس الاسم** وعدده: [[mein]] مع المذكر والمحايد، و[[meine]] مع المؤنث ومع الجمع. هذا في حالة الفاعل (Nominativ)، وسنتعلم بقية الحالات في درس صفات الملكية.',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'der → mein',
+              subAr: 'مذكر',
+              formula: 'mein + der-Wort',
+              tone: 'der',
+              items: [
+                { de: 'mein Vater', ar: 'أبي' },
+                { de: 'mein Bruder', ar: 'أخي' },
+              ],
+            },
+            {
+              titleAr: 'das → mein',
+              subAr: 'محايد',
+              formula: 'mein + das-Wort',
+              tone: 'das',
+              items: [{ de: 'mein Kind', ar: 'طفلي' }],
+            },
+            {
+              titleAr: 'die → meine',
+              subAr: 'مؤنث',
+              formula: 'meine + die-Wort',
+              tone: 'die',
+              items: [
+                { de: 'meine Mutter', ar: 'أمي' },
+                { de: 'meine Schwester', ar: 'أختي' },
+              ],
+            },
+            {
+              titleAr: 'Plural → meine',
+              subAr: 'الجمع',
+              formula: 'meine + Plural',
+              tone: 'plum',
+              items: [
+                { de: 'meine Eltern', ar: 'والداي' },
+                { de: 'meine Geschwister', ar: 'إخوتي وأخواتي' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'accent',
+          icon: 'alert',
+          titleAr: 'احفظ الجنس مع الكلمة',
+          bodyAr:
+            'لا تعرف [[mein]] أم [[meine]] إلا إذا عرفت أداة الاسم. لذلك احفظ [[der Vater]] و[[die Mutter]] معاً، ولا تعتمد على الجنس في العربية.',
+        },
+      ],
     },
   ],
   examples: [
@@ -104,14 +185,108 @@ export const lessonBerufe: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'الصيغة المذكرة والمؤنثة للمهن',
+      icon: 'briefcase',
+      kickerDe: 'Die Berufe',
+      tone: 'accent',
+      titleAr: 'المهنة للرجل وللمرأة',
       bodyAr:
-        'تُبنى الصيغة المؤنثة لمعظم المهن بإضافة "-in" إلى الصيغة المذكرة: "der Lehrer" ← "die Lehrerin"، "der Student" ← "die Studentin". بعض المهن تتغيّر صيغتها بشكل أكبر مثل "der Arzt" ← "die Ärztin" (مع تحول حرف a إلى ä).',
+        'للمهن صيغتان: مذكّرة بأداة [[der]]، ومؤنثة بأداة [[die]]. وفي معظم المهن نبني المؤنث بإضافة [[-in]] إلى المذكر. اضغط على أي كلمة في الجدول لتسمعها.',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'der Lehrer', tone: 'der', noteAr: 'معلّم' },
+            { text: '+ -in', tone: 'accent', noteAr: 'للمؤنث' },
+            { text: 'die Lehrerin', tone: 'die', noteAr: 'معلّمة' },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'مهن مألوفة',
+          wrap: true,
+          columns: [
+            { header: 'maskulin', lang: 'de', tone: 'der' },
+            { header: 'feminin', lang: 'de', tone: 'die' },
+            { header: 'المعنى', lang: 'ar' },
+          ],
+          rows: [
+            ['der Lehrer', 'die Lehrerin', 'معلّم / معلّمة'],
+            ['der Student', 'die Studentin', 'طالب / طالبة جامعية'],
+            ['der Ingenieur', 'die Ingenieurin', 'مهندس / مهندسة'],
+            ['der Arzt', 'die Ärztin', 'طبيب / طبيبة'],
+          ],
+          emphasisRows: [3],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'alert',
+          titleAr: 'أحياناً يتغيّر الحرف أيضاً',
+          bodyAr:
+            'في بعض المهن يتغيّر الحرف مع إضافة -in، مثل [[der Arzt]] ← [[die Ärztin]] حيث يصبح [[a]] إلى [[ä]]. ولهذا تعلّم الصيغتين معاً.',
+        },
+      ],
     },
     {
-      titleAr: 'عدم استخدام أداة النكرة مع المهنة',
+      icon: 'message',
+      kickerDe: 'Ohne Artikel',
+      tone: 'primary',
+      titleAr: 'بلا [[ein]] / [[eine]] مع المهنة',
       bodyAr:
-        'خلافاً للعربية والإنجليزية، لا تُستخدم أداة النكرة "ein/eine" عادة مع اسم المهنة بعد فعل "sein": نقول "Ich bin Lehrer" وليس "Ich bin ein Lehrer". تُستخدم الأداة فقط إذا كانت المهنة موصوفة بصفة: "Ich bin ein guter Lehrer".',
+        'خلافاً للتعبير المألوف في العربية والإنجليزية، لا نضع [[ein]] أو [[eine]] قبل اسم المهنة بعد [[sein]]. نقول [[Ich bin Lehrer.]] ولا نقول [[Ich bin ein Lehrer.]] للتعريف بمهنتنا. وتعود الأداة عادةً عندما توصَف المهنة بصفة.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: هل نضع الأداة؟',
+          modes: [
+            {
+              labelAr: 'مهنة بلا وصف',
+              captionAr: 'بلا أداة: الجملة تعرّف بالمهنة مباشرة.',
+              parts: [{ text: 'Ich', tone: 'accent' }, { text: 'bin', tone: 'primary' }, { text: 'Lehrer.' }],
+            },
+            {
+              labelAr: 'مهنة موصوفة',
+              captionAr: 'مع الصفة تعود الأداة: ein guter Lehrer.',
+              parts: [
+                { text: 'Ich', tone: 'accent' },
+                { text: 'bin', tone: 'primary' },
+                { text: 'ein guter', tone: 'highlight' },
+                { text: 'Lehrer.' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Ich bin ein Lehrer.',
+              correct: 'Ich bin Lehrer.',
+              explanationAr: 'عند التعريف بمهنتك نحذف [[ein]]. وللمرأة نقول [[Ich bin Lehrerin.]]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      icon: 'message',
+      kickerDe: 'Nach dem Beruf fragen',
+      tone: 'success',
+      titleAr: 'كيف نسأل عن المهنة ونجيب؟',
+      bodyAr:
+        'نسأل بصيغة [[Was … von Beruf?]]، فنقول [[Was bist du von Beruf?]] مع [[du]]، و[[Was sind Sie von Beruf?]] مع [[Sie]]. ونجيب بـ [[sein]] أو [[arbeiten als]].',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Was bist du von Beruf?', ar: 'ما مهنتك؟ (غير رسمي)', badge: 'du' },
+            { de: 'Was sind Sie von Beruf?', ar: 'ما مهنتك؟ (رسمي)', badge: 'Sie' },
+            { de: 'Ich bin **Ärztin**.', ar: 'أنا طبيبة.', badge: 'Antwort', tone: 'success' },
+            { de: 'Sie arbeitet **als Krankenschwester**.', ar: 'هي تعمل كممرضة.', badge: 'Antwort', tone: 'success' },
+          ],
+        },
+      ],
     },
   ],
   examples: [
@@ -187,14 +362,92 @@ export const lessonTagesablauf: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'الأفعال المنفصلة (trennbare Verben)',
+      icon: 'clock',
+      kickerDe: 'Trennbare Verben',
+      tone: 'accent',
+      titleAr: 'الأفعال المنفصلة ([[trennbare Verben]])',
       bodyAr:
-        'بعض الأفعال الألمانية تتكون من بادئة + فعل أساسي، وتنفصل البادئة عن الفعل وتنتقل إلى نهاية الجملة عند التصريف في المضارع: "aufstehen" (يستيقظ) ← "Ich stehe um sieben Uhr auf."، حيث تبقى "auf" في آخر الجملة.',
+        'بعض الأفعال الألمانية تتكوّن من بادئة وفعل أساسي. في المضارع ينفصل الجزءان: يبقى الفعل في المرتبة الثانية، وتنتقل البادئة إلى **آخر الجملة**.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: المصدر أم الجملة؟',
+          modes: [
+            {
+              labelAr: 'المصدر',
+              captionAr: 'في المصدر يبقى الجزءان معاً.',
+              parts: [{ text: 'auf', tone: 'accent' }, { text: 'stehen', tone: 'primary' }],
+            },
+            {
+              labelAr: 'في الجملة',
+              captionAr: 'الفعل في المرتبة 2، والبادئة auf في النهاية.',
+              parts: [
+                { text: 'Ich', tone: 'highlight' },
+                { text: 'stehe', tone: 'primary' },
+                { text: 'um sieben Uhr' },
+                { text: 'auf.', tone: 'accent' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Ich', role: 'الفاعل' },
+            { text: 'stehe', role: 'الفعل: المرتبة 2' },
+            { text: 'um sieben Uhr', role: 'الوقت' },
+            { text: 'auf.', role: 'البادئة في النهاية' },
+          ],
+          ar: 'أستيقظ الساعة السابعة.',
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Am Abend', role: 'الوقت: المرتبة 1' },
+            { text: 'sehe', role: 'الفعل: المرتبة 2' },
+            { text: 'ich', role: 'الفاعل' },
+            { text: 'fern.', role: 'البادئة في النهاية' },
+          ],
+          ar: 'في المساء أشاهد التلفاز.',
+        },
+      ],
     },
     {
+      icon: 'hash',
+      kickerDe: 'Die Reihenfolge',
+      tone: 'primary',
       titleAr: 'ترتيب الأحداث',
       bodyAr:
-        'نستخدم "zuerst" (أولاً)، "dann" (ثم)، "danach" (بعد ذلك) لربط أحداث الروتين اليومي زمنياً: "Zuerst stehe ich auf, dann frühstücke ich, danach arbeite ich."',
+        'نربط أحداث اليوم بكلمات الترتيب. اضغط على أي بطاقة لتسمع الكلمة، وانظر إلى الجملة التي تحتها.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          tone: 'primary',
+          items: [
+            { mark: '1', de: 'zuerst', ar: 'أولاً', exampleDe: 'Zuerst stehe ich auf.', tone: 'accent' },
+            { mark: '2', de: 'dann', ar: 'ثم', exampleDe: 'Dann frühstücke ich.', tone: 'primary' },
+            { mark: '3', de: 'danach', ar: 'بعد ذلك', exampleDe: 'Danach arbeite ich.', tone: 'highlight' },
+          ],
+        },
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'Zuerst', tone: 'accent', noteAr: 'المرتبة 1' },
+            { text: 'stehe', tone: 'primary', noteAr: 'الفعل: المرتبة 2' },
+            { text: 'ich', tone: 'highlight', noteAr: 'الفاعل' },
+            { text: 'auf.', tone: 'plum', noteAr: 'البادئة' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'بعد كلمة الترتيب يأتي الفعل ثم الفاعل',
+          bodyAr:
+            'عندما تبدأ الجملة بـ [[zuerst]] أو [[dann]] أو [[danach]] يبقى الفعل في **المرتبة الثانية**، ويتأخر الفاعل بعده: [[Dann frühstücke ich.]] وليس [[Dann ich frühstücke.]]',
+        },
+      ],
     },
   ],
   examples: [

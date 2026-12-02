@@ -1,8 +1,9 @@
-import { ArrowLeft, BookOpenText, ClipboardCheck, Clock, Drama, Ellipsis, Keyboard, MessagesSquare } from 'lucide-react'
+import { ArrowLeft, BookOpenText, ClipboardCheck, Clock, Drama, Keyboard, Lightbulb, MessagesSquare } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 
 import { Badge } from '@/components/ui'
+import { StoryGrammarLegend } from '@/features/grammarHints/StoryGrammarLegend'
 import { useGrammarHintsEnabled } from '@/features/grammarHints/useGrammarHints'
 import { categoryTone } from '@/features/reading/categoryTone'
 import { LevelMark } from '@/features/levels/LevelMark'
@@ -15,7 +16,6 @@ import { useSettingsStore } from '@/store/settingsStore'
 import type { Story } from '@/types'
 
 import { AudioPlayerBar } from './AudioPlayerBar'
-import { ShadowingPanel } from './ShadowingPanel'
 import { StoryBody } from './StoryBody'
 import { StoryCover } from './StoryCover'
 import { StoryWords } from './StoryWords'
@@ -120,7 +120,7 @@ export function StoryView({ story }: StoryViewProps) {
                 hintsEnabled ? 'border-accent bg-accent-muted text-accent' : 'border-border-strong text-ink hover:bg-surface-sunken',
               )}
             >
-              <Ellipsis size={18} aria-hidden="true" />
+              <Lightbulb size={18} aria-hidden="true" />
               <span dir="rtl">تلميحات القواعد</span>
             </button>
           ) : null}
@@ -129,6 +129,8 @@ export function StoryView({ story }: StoryViewProps) {
 
       <StoryCover story={story} progress={player.progress} playing={playing} disabled={!player.isSupported} onTogglePlay={player.toggle} />
 
+      <StoryGrammarLegend story={story} />
+
       <StoryBody
         story={story}
         currentIndex={player.status === 'idle' ? null : player.index}
@@ -136,8 +138,6 @@ export function StoryView({ story }: StoryViewProps) {
         range={player.loop === 'range' ? player.range : null}
         onPlayFrom={player.selectSegment}
       />
-
-      <ShadowingPanel story={story} onBeforeListen={player.pause} />
 
       <StoryWords story={story} />
 

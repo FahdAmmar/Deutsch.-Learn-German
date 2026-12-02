@@ -26,7 +26,7 @@ export default function ProgressPage() {
 
   return (
     <div className="space-y-10 pb-6">
-      <PageHeader title="التقدّم" description="نظرة عامة على مسيرتك في تعلّم الألمانية." />
+      <PageHeader art={{ scene: 'chart', hue: 'violet' }} title="التقدّم" description="نظرة عامة على مسيرتك في تعلّم الألمانية." />
 
       <section aria-label="ملخص" className="grid gap-4 sm:grid-cols-3">
         <StatCard

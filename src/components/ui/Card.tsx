@@ -18,7 +18,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const toneClasses: Record<CardTone, string> = {
-  surface: 'border border-border bg-surface',
+  surface: 'border border-border bg-surface shadow-sm',
   tint: 'bg-surface-sunken',
   brand: 'border border-primary/25 bg-primary-muted',
 }
@@ -29,7 +29,7 @@ export function Card({ className, children, interactive, tone = 'surface', ...pr
       className={cn(
         'rounded-lg transition-colors duration-200',
         toneClasses[tone],
-        interactive && 'hover:border-border-strong',
+        interactive && 'hover:border-border-strong hover:shadow-md',
         interactive && tone === 'brand' && 'hover:border-primary/50',
         className,
       )}

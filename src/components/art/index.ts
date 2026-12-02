@@ -1,0 +1,7 @@
+export { IconPlate } from './IconPlate'
+export { HUE_BORDER, HUE_SOFT, HUE_SOLID } from './hueClasses'
+export { Illustration } from './Illustration'
+export { DEFAULT_HUE, HUES, SCENE_NAMES } from './sceneData'
+export type { Hue, SceneName } from './sceneData'
+export { themeForChapter, themeForModule, themeForName } from './themes'
+export type { Theme } from './themes'

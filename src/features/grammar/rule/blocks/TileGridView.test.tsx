@@ -18,6 +18,7 @@ const block: TileGridBlock = {
   items: [
     { mark: 'Mo', de: 'Montag', ar: 'الاثنين' },
     { mark: '3.', de: 'dritte', ar: 'الثالث', exampleDe: 'am dritten Juli' },
+    { mark: 'Cc', de: 'ce', speakDe: 'tse', ar: 'حرف C' },
   ],
 }
 
@@ -37,6 +38,18 @@ describe('TileGridView', () => {
     render(<TileGridView block={block} />)
     await userEvent.click(screen.getByRole('button', { name: /Montag/ }))
     expect(speak).toHaveBeenCalledWith('Montag', 'de-DE')
+  })
+
+  it('speaks the respelling when a tile has one, while still showing the written name', async () => {
+    render(<TileGridView block={block} />)
+    expect(screen.getByText('ce')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /حرف C/ }))
+    expect(speak).toHaveBeenCalledWith('tse', 'de-DE')
+  })
+
+  it('lays tiles out left to right when the block asks for it, so a Latin sequence keeps its order', () => {
+    render(<TileGridView block={{ ...block, ltr: true }} />)
+    expect(screen.getAllByRole('list')[0]).toHaveAttribute('dir', 'ltr')
   })
 
   it('gives each tile an accessible name that includes the meaning', () => {

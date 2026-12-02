@@ -11,7 +11,6 @@ import {
   Hash,
   ListOrdered,
   MessagesSquare,
-  Mic,
   PenLine,
   Scale,
   Shuffle,
@@ -24,7 +23,6 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { Button, EmptyState, LevelTabs, PageHeader } from '@/components/ui'
 import { getExamSetsForLevel } from '@/data/exam'
-import { getSpeakingTasksForLevel } from '@/data/speaking'
 import { getWritingTasksForLevel } from '@/data/writing'
 import { ExerciseRunner } from '@/features/exercises/ExerciseRunner'
 import { buildCompoundDrill, getCompoundsForLevel } from '@/features/practice/compoundDrill'
@@ -167,6 +165,7 @@ export default function PracticePage() {
   return (
     <div className="space-y-8 pb-6">
       <PageHeader
+        art={{ scene: 'write', hue: 'leaf' }}
         title="التمارين"
         description="اختر طريقة التدريب: أسئلة متنوعة، أو الكلمات (الأداة والجمع والأفعال)، أو المواضيع التي تحتاج مراجعة."
       />
@@ -298,7 +297,7 @@ export default function PracticePage() {
             <ModeCard
               icon={AudioLines}
               title="أزواج صوتية"
-              description="schon أم schön؟ Tür أم Tier؟ استمع إلى كلمة واحدة من زوج، ثم اختر ما سمعته. بعدها تجد في صفحة النطق الأزواج كلها مع شرح كل صوت."
+              description="schon أم schön؟ Tür أم Tier؟ استمع إلى كلمة واحدة من زوج، ثم اختر ما سمعته."
               meta={`${pairCount} زوجاً في ${level}`}
               actionLabel="ابدأ التدريب"
               onStart={startMinimalPairs}
@@ -353,14 +352,6 @@ export default function PracticePage() {
               meta={`${getWritingTasksForLevel(level).length} مهام في ${level}`}
               actionLabel="افتح مهام الكتابة"
               onStart={() => navigate('/practice/writing')}
-            />
-            <ModeCard
-              icon={Mic}
-              title="تدريب المحادثة"
-              description="تحدّث من كلمات مفتاحية، أو كوّن سؤالاً من بطاقة، أو اطلب شيئاً بأدب: بصوتك أو بالكتابة، مع فحص للنقاط ونموذج تسمعه."
-              meta={`${getSpeakingTasksForLevel(level).length} مهمة في ${level}`}
-              actionLabel="افتح مهام المحادثة"
-              onStart={() => navigate('/practice/speaking')}
             />
             <ModeCard
               icon={ClipboardCheck}

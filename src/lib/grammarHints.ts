@@ -1,5 +1,6 @@
 import {
   ACCUSATIVE_MASCULINE,
+  ADJECTIVE_AFTER,
   ACCUSATIVE_PREPOSITIONS,
   CONTRACTIONS,
   DATIVE_FEMININE,
@@ -9,6 +10,9 @@ import {
   FIXED_PHRASES,
   GENITIVE_MASC_NEUT,
   GENITIVE_PREPOSITIONS,
+  GERN_FORMS,
+  HINT_TOPICS,
+  KONJUNKTIV_FORMS,
   MOTION_VERB_FORMS,
   NOTE,
   PLURAL_NUMERALS,
@@ -16,7 +20,7 @@ import {
   TWO_WAY_PREPOSITIONS,
 } from '@/data/grammarHints'
 import { stripMarkup } from '@/lib/richText'
-import type { ArticleLookup, GermanArticle, GrammarHint, HintCase } from '@/types'
+import type { AdjectiveLookup, AdjectiveNote, ArticleLookup, GermanArticle, GrammarHint, HintCase, HintTopic } from '@/types'
 
 /**
  * Finds the forms in a German sentence that make a learner ask "why?" — a
@@ -118,14 +122,17 @@ function buildHint(
   noteAr: string,
   grammarCase?: HintCase,
   noun?: GrammarHint['noun'],
+  topic: HintTopic | undefined = grammarCase,
 ): GrammarHint {
-  return { ruleId, start: first.start, end: last.end, phrase: text.slice(first.start, last.end), formula, grammarCase, noteAr, noun }
+  return { ruleId, start: first.start, end: last.end, phrase: text.slice(first.start, last.end), formula, grammarCase, topic, noteAr, noun }
 }
 
 interface Context {
   text: string
   tokens: readonly Token[]
   lookup: ArticleLookup | undefined
+  /** Tells whether a word is an adjective; without it no adjective ending is explained. */
+  adjective: AdjectiveLookup | undefined
   /** The sentence has a verb of movement or placing ("gehen", "stellen"). */
   hasMotionVerb: boolean
   /** The sentence has a verb that binds its own preposition ("denken an"). */
@@ -200,7 +207,7 @@ function matchContraction(context: Context, index: number): Match | undefined {
   const { text, tokens, lookup } = context
   const token = tokens[index]
   const rule = CONTRACTIONS[token.lower]
-  if (!rule || (token.word !== token.lower && index > 0)) return undefined
+  if (!rule || (token.word !== token.lower && !startsSentence(text, tokens, index))) return undefined
 
   // "am" also builds the superlative ("am besten"), so it is only a contraction directly before a noun.
   const following = tokens[index + 1]
@@ -386,6 +393,29 @@ function matchEnForms(context: Context, index: number): Match | undefined {
     return undefined
   }
 
+  // "den Weg", "meinen Freund": with no preposition it is the object of a verb. Masculine singular is the one place the
+  // Akkusativ shows, and the vocabulary decides: a noun it knows as "der" (a plural in -n would not be found) is
+  // singular. Where the noun is unknown, or after a two-way or dative preposition, the word is left alone — "den"
+  // may be a Dativ plural ("den Kindern") and "in den Ferien" is no movement.
+  if (accusativeSource && token.lower !== 'einen' && !dativePreposition && !twoWayPreposition) {
+    const masculine = nounInfo(noun, ['der'], lookup)
+    if (masculine) {
+      return {
+        hint: buildHint(
+          text,
+          'accusative-masculine',
+          token,
+          noun,
+          `${accusativeSource} → ${token.lower} (Akkusativ)`,
+          NOTE.accusativeMasculine(token.lower, accusativeSource),
+          'Akkusativ',
+          masculine,
+        ),
+        next: phrase.nounIndex + 1,
+      }
+    }
+  }
+
   // "einen" has no other reading: it is always masculine Akkusativ.
   if (token.lower === 'einen' && !dativePreposition) {
     const directlyBefore = previousToken(context, index)
@@ -471,8 +501,174 @@ function matchNumberPlural(context: Context, index: number): Match | undefined {
   }
 }
 
+// ---- adjective endings --------------------------------------------------------
+
+const ADJECTIVE_ENDINGS = ['en', 'er', 'es', 'e'] as const
+
+/** "neuen" → { stem: "neu", ending: "en" }, when the stem is a known adjective ("dunkle" → "dunkel", "hohe" → "hoch"). */
+function splitAdjective(context: Context, token: Token): { stem: string; ending: string } | undefined {
+  const known = context.adjective
+  if (!known || STARTS_UPPERCASE.test(token.word)) return undefined
+
+  for (const ending of ADJECTIVE_ENDINGS) {
+    if (!token.lower.endsWith(ending)) continue
+    const stem = token.lower.slice(0, -ending.length)
+    if (stem.length < 2) continue
+    // "teuer" → "teure", "dunkel" → "dunkle": the e before the last letter drops out when an ending follows.
+    const withDroppedE = `${stem.slice(0, -1)}e${stem.slice(-1)}`
+    if (known(stem) || known(withDroppedE) || (stem === 'hoh' && known('hoch'))) return { stem, ending }
+  }
+  return undefined
+}
+
+interface AdjectiveReading {
+  note: AdjectiveNote
+  /** The articles the noun may have, when the determiner and the ending say so. */
+  articles: readonly GermanArticle[] | undefined
+}
+
+/**
+ * What the ending of the adjective(s) between a determiner and its noun says. Every adjective has to be a known
+ * one with the same ending, and the pair determiner + ending has to be one the table is sure of.
+ */
+function readAdjectives(
+  context: Context,
+  determiner: string,
+  label: string,
+  adjectives: readonly Token[],
+  phrase: string,
+): AdjectiveReading | undefined {
+  const rules = ADJECTIVE_AFTER[determiner]
+  if (!rules || adjectives.length === 0 || adjectives.length > MAX_ADJECTIVES) return undefined
+
+  const parts = adjectives.map((token) => splitAdjective(context, token))
+  const ending = parts[0]?.ending
+  if (!ending || parts.some((part) => part?.ending !== ending)) return undefined
+
+  const rule = rules.find((candidate) => candidate.ending === ending)
+  if (!rule) return undefined
+
+  const note = rule.carriesGender
+    ? NOTE.adjectiveCarriesGender(label, ending, rule.whoAr, phrase)
+    : NOTE.adjectiveLightEnding(label, ending, rule.whoAr, phrase)
+  return {
+    note: { word: adjectives.map((token) => token.word).join(' '), ending, formula: `${label} + -${ending} → ${phrase}`, noteAr: note },
+    articles: rule.articles,
+  }
+}
+
+/** The determiner a phrase starts with: "im" is "in + dem", so it is read as "dem"; the label keeps what was written. */
+function determinerOf(token: Token): { key: string; label: string } {
+  const contraction = CONTRACTIONS[token.lower]
+  return contraction
+    ? { key: contraction.article, label: `${token.lower} (${contraction.preposition} + ${contraction.article})` }
+    : { key: token.lower, label: token.lower }
+}
+
+/**
+ * Whether the word starts a sentence: it is the first of the text, or a full stop, question mark or exclamation mark
+ * (maybe with a quotation mark) comes just before it. A conversation line holds several sentences, and a capital
+ * letter is the only clue a word is a verb ("Könnten Sie …?") and not a noun, a name or a pronoun.
+ */
+function startsSentence(text: string, tokens: readonly Token[], index: number): boolean {
+  if (index === 0) return true
+  const before = text.slice(tokens[index - 1].end, tokens[index].start)
+  return /[.!?…:]["„“”»«]?\s*$/.test(before)
+}
+
+/** "der neue Lehrer", "ein neues Handy": a determiner, one or two adjectives with the ending that fits, the noun. */
+function matchAdjectivePhrase(context: Context, index: number): Match | undefined {
+  const { text, tokens, lookup } = context
+  const determiner = tokens[index]
+  if (!context.adjective || !ADJECTIVE_AFTER[determiner.lower] || (determiner.word !== determiner.lower && !startsSentence(text, tokens, index))) return undefined
+
+  const adjectives: Token[] = []
+  let position = index + 1
+  while (adjectives.length <= MAX_ADJECTIVES) {
+    const token = tokens[position]
+    if (!token || !isAdjacent(text, tokens[position - 1], token)) return undefined
+    if (isNoun(token)) break
+    adjectives.push(token)
+    position += 1
+  }
+
+  const noun = tokens[position]
+  if (!noun || !isNoun(noun)) return undefined
+
+  const phrase = text.slice(determiner.start, noun.end)
+  const reading = readAdjectives(context, determiner.lower, determiner.lower, adjectives, phrase)
+  if (!reading) return undefined
+
+  // A noun the vocabulary knows with another article than the pair implies: the sentence is not what we read, so say nothing.
+  const article = lookup?.(noun.word)
+  if (article && reading.articles && !reading.articles.includes(article)) return undefined
+
+  return {
+    hint: buildHint(
+      text,
+      'adjective-ending',
+      determiner,
+      noun,
+      reading.note.formula,
+      reading.note.noteAr,
+      undefined,
+      article && reading.articles ? { word: noun.word, article } : undefined,
+      'Adjektivdeklination',
+    ),
+    next: position + 1,
+  }
+}
+
+/** Adds the ending of the adjective to a case hint whose phrase holds one: "dem neuen Haus" is Dativ, and "-en" has a reason too. */
+function withAdjective(context: Context, hint: GrammarHint): GrammarHint {
+  if (hint.topic === 'Adjektivdeklination' || hint.topic === 'Konjunktiv') return hint
+
+  const inside = context.tokens.filter((token) => token.start >= hint.start && token.end <= hint.end)
+  if (inside.length < 3) return hint
+
+  const { key, label } = determinerOf(inside[0])
+  const reading = readAdjectives(context, key, label, inside.slice(1, -1), hint.phrase)
+  return reading ? { ...hint, adjective: reading.note } : hint
+}
+
+// ---- Konjunktiv II -------------------------------------------------------------
+
+/** "Könnten Sie …?", "Ich hätte gern …": the polite forms of haben, können, werden and sein. */
+function matchKonjunktiv(context: Context, index: number): Match | undefined {
+  const { text, tokens } = context
+  const token = tokens[index]
+  const rule = KONJUNKTIV_FORMS[token.lower]
+  // A capital letter is only the start of the sentence ("Könnten Sie …?") — anywhere else the word is something else.
+  if (!rule || (token.word !== token.lower && !startsSentence(text, tokens, index))) return undefined
+
+  const following = tokens[index + 1]
+  const withGern = GERN_FORMS.includes(token.lower) && following && isAdjacent(text, token, following) && (following.lower === 'gern' || following.lower === 'gerne')
+  if (withGern) {
+    return {
+      hint: buildHint(
+        text,
+        'konjunktiv',
+        token,
+        following,
+        rule.verb === 'haben' ? `haben → ${token.lower} gern (Konjunktiv II)` : `werden → ${token.lower} gern + Infinitiv (Konjunktiv II)`,
+        rule.verb === 'haben' ? NOTE.gernHaben(token.lower) : NOTE.gernWerden(token.lower),
+        undefined,
+        undefined,
+        'Konjunktiv',
+      ),
+      next: index + 2,
+    }
+  }
+
+  return {
+    hint: buildHint(text, 'konjunktiv', token, token, `${rule.verb} → ${token.lower} (Konjunktiv II)`, rule.noteAr, undefined, undefined, 'Konjunktiv'),
+    next: index + 1,
+  }
+}
+
 const MATCHERS: readonly ((context: Context, index: number) => Match | undefined)[] = [
   matchFixedPhrase,
+  matchKonjunktiv,
   matchContraction,
   matchGenitive,
   matchDativeMasculineNeutral,
@@ -480,6 +676,8 @@ const MATCHERS: readonly ((context: Context, index: number) => Match | undefined
   matchEnForms,
   matchDirection,
   matchNumberPlural,
+  // Last: a phrase a case hint already explains keeps that hint (and gets the ending added by `withAdjective`).
+  matchAdjectivePhrase,
 ]
 
 /**
@@ -487,12 +685,13 @@ const MATCHERS: readonly ((context: Context, index: number) => Match | undefined
  * order, never overlapping. `lookupArticle` is optional: with it a hint also
  * names the noun's article ("das Frühstück"), which is what makes "dem" clear.
  */
-export function findGrammarHints(text: string, lookupArticle?: ArticleLookup): GrammarHint[] {
+export function findGrammarHints(text: string, lookupArticle?: ArticleLookup, lookupAdjective?: AdjectiveLookup): GrammarHint[] {
   const tokens = tokenize(text)
   const context: Context = {
     text,
     tokens,
     lookup: lookupArticle,
+    adjective: lookupAdjective,
     hasMotionVerb: tokens.some((token) => MOTION_VERB_FORMS.includes(token.lower)),
     hasPrepositionalVerb: tokens.some((token) => PREPOSITIONAL_VERB_STEMS.some((stem) => token.lower.startsWith(stem))),
   }
@@ -512,7 +711,14 @@ export function findGrammarHints(text: string, lookupArticle?: ArticleLookup): G
       index += 1
     }
   }
-  return hints
+  return hints.map((hint) => withAdjective(context, hint))
+}
+
+/** The rules a hint touches: its own, and the adjective ending's when the phrase has one. */
+export function topicsOfHint(hint: GrammarHint): HintTopic[] {
+  const topics: HintTopic[] = hint.topic ? [hint.topic] : []
+  if (hint.adjective && !topics.includes('Adjektivdeklination')) topics.push('Adjektivdeklination')
+  return topics
 }
 
 export type HintedPart = { type: 'text'; text: string } | { type: 'hint'; text: string; hint: GrammarHint }
@@ -530,7 +736,13 @@ export function splitByHints(text: string, hints: readonly GrammarHint[]): Hinte
   return parts
 }
 
-/** The hints as plain text, for a screen reader: "dem Frühstück: …". */
+/** The hints as plain text, for a screen reader: "dem Frühstück (Dativ): …". */
 export function describeHints(hints: readonly GrammarHint[]): string {
-  return hints.map((hint) => `${hint.phrase}: ${stripMarkup(hint.noteAr)}`).join(' ')
+  return hints
+    .map((hint) => {
+      const rule = hint.topic ? ` (${HINT_TOPICS[hint.topic].labelDe})` : ''
+      const adjective = hint.adjective ? ` وفيها أيضًا نهاية صفة (${HINT_TOPICS.Adjektivdeklination.labelDe}): ${stripMarkup(hint.adjective.noteAr)}` : ''
+      return `${hint.phrase}${rule}: ${stripMarkup(hint.noteAr)}${adjective}`
+    })
+    .join(' ')
 }

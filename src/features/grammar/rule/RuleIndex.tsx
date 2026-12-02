@@ -11,7 +11,7 @@ interface RuleIndexProps {
   currentNumber: number
 }
 
-/** The rules of the current level in learning order, with the open one marked and the learner's completed count. */
+/** The rules of the current level in learning order, with the open one marked and the learner's completed count. Closes the page at full width, not beside it. */
 export function RuleIndex({ level, currentNumber }: RuleIndexProps) {
   const progress = useGrammarProgressStore((state) => state.rules)
   const entries = getRoadmapEntries(level)
@@ -19,9 +19,9 @@ export function RuleIndex({ level, currentNumber }: RuleIndexProps) {
   const completed = published.filter((entry) => progress[entry.number]?.completed).length
 
   return (
-    <nav aria-labelledby="rule-index-title" dir="rtl" className="space-y-4 rounded-lg border border-border bg-surface p-5 shadow-sm lg:sticky lg:top-24">
+    <nav aria-labelledby="rule-index-title" dir="rtl" className="space-y-4 rounded-xl border-2 border-border-strong bg-surface p-5 shadow-sm sm:p-7">
       <div className="space-y-1">
-        <h2 id="rule-index-title" className="text-lg font-bold text-ink">
+        <h2 id="rule-index-title" className="font-heading text-xl font-extrabold text-ink">
           فهرس القواعد
         </h2>
         <p className="tnum text-sm text-ink-muted">
@@ -36,7 +36,7 @@ export function RuleIndex({ level, currentNumber }: RuleIndexProps) {
         </p>
       </div>
 
-      <ol className="max-h-[26rem] space-y-1 overflow-y-auto">
+      <ol className="grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map((entry) => {
           const isCurrent = entry.number === currentNumber
           const isPublished = isRulePublished(entry.number)

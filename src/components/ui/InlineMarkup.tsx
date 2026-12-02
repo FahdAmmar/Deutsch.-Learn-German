@@ -24,7 +24,7 @@ interface InlineMarkupProps {
 export function InlineMarkup({ text, boldAs = 'strong', markClassName, german = false }: InlineMarkupProps) {
   return (
     <>
-      {parseRichText(text).map((segment, index) => {
+      {parseRichText(text).map((segment, index, segments) => {
         if (segment.type === 'text' && german) {
           return (
             <span key={index}>
@@ -60,8 +60,22 @@ export function InlineMarkup({ text, boldAs = 'strong', markClassName, german = 
         }
 
         if (boldAs === 'mark') {
+          // A highlight that touches the text next to it — a verb ending in `lern**e**`, or a full stop right
+          // after it — gives up the padding on that side: padding would split the word or detach the dot.
+          const before = segments[index - 1]
+          const after = segments[index + 1]
+          const touchesBefore = before?.type === 'text' && /\S$/u.test(before.text)
+          const touchesAfter = after?.type === 'text' && /^\S/u.test(after.text)
           return (
-            <mark key={index} className={cn('rounded-sm bg-transparent px-1 font-bold', markClassName)}>
+            <mark
+              key={index}
+              className={cn(
+                'rounded-sm bg-transparent font-bold',
+                touchesBefore ? 'ps-0' : 'ps-1',
+                touchesAfter ? 'pe-0' : 'pe-1',
+                markClassName,
+              )}
+            >
               {segment.text}
             </mark>
           )

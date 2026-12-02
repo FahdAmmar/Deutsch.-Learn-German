@@ -20,9 +20,9 @@ export const readingMeinGeburtstag: ReadingText = {
       sentencesAr: ['يتصل بي والداي.', 'يقولان: عيد ميلاد سعيد!', 'هذا جميل.'],
     },
     {
-      de: 'Am Nachmittag kommen meine Freunde. Ich lade sieben Freunde ein. Wir trinken Kaffee und essen Kuchen.',
-      ar: 'بعد الظهر يأتي أصدقائي. أدعو سبعة أصدقاء. نشرب القهوة ونأكل الكعكة.',
-      sentencesAr: ['بعد الظهر يأتي أصدقائي.', 'أدعو سبعة أصدقاء.', 'نشرب القهوة ونأكل الكعكة.'],
+      de: 'Am Nachmittag kommen meine Freunde. Ich lade sieben Freunde ein. Ich backe einen Kuchen. Wir trinken Kaffee und essen den Kuchen zusammen.',
+      ar: 'بعد الظهر يأتي أصدقائي. أدعو سبعة أصدقاء. أخبز كعكة. نشرب القهوة ونأكل الكعكة معًا.',
+      sentencesAr: ['بعد الظهر يأتي أصدقائي.', 'أدعو سبعة أصدقاء.', 'أخبز كعكة.', 'نشرب القهوة ونأكل الكعكة معًا.'],
     },
     {
       de: 'Mein Freund Tim schenkt mir ein Buch. Meine Freundin Mia gibt mir eine Tasche. Ich finde die Geschenke toll.',

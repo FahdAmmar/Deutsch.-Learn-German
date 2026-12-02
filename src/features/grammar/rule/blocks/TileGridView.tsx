@@ -28,7 +28,7 @@ function Tile({ item, tone }: { item: TileItem; tone: RuleTone }) {
       <button
         type="button"
         disabled={!isSupported}
-        onClick={() => speak(item.de, GERMAN_LOCALE)}
+        onClick={() => speak(item.speakDe ?? item.de, GERMAN_LOCALE)}
         aria-label={`الاستماع إلى نطق: ${item.de} — ${item.ar}`}
         className={cn(
           'relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface px-2 py-3.5 text-center shadow-sm transition',
@@ -74,7 +74,7 @@ export function TileGridView({ block }: { block: TileGridBlock }) {
   return (
     <div className="space-y-3">
       {block.titleAr ? <h3 className={cn('text-base font-bold', TONE_CLASSES[tone].text)}>{block.titleAr}</h3> : null}
-      <ul className={cn('grid gap-2.5 sm:gap-3', COLUMN_CLASSES[block.columns ?? 4])}>
+      <ul dir={block.ltr ? 'ltr' : undefined} className={cn('grid gap-2.5 sm:gap-3', COLUMN_CLASSES[block.columns ?? 4])}>
         {block.items.map((item, index) => (
           <Tile key={`${item.mark}-${item.de}-${index}`} item={item} tone={tone} />
         ))}

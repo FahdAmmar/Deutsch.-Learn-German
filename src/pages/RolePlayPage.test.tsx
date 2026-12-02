@@ -23,11 +23,6 @@ vi.mock('@/services/speech', () => ({
   },
 }))
 
-vi.mock('@/services/recognition', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/services/recognition')>()
-  return { ...original, speechRecognizer: { isSupported: () => false, listen: vi.fn() } }
-})
-
 const dialogue = getStoriesForLevel('A1').find((story) => story.kind === 'dialogue')!
 const reading = getStoriesForLevel('A1').find((story) => story.kind === 'reading')!
 const lines = getDialogueLines(dialogue)

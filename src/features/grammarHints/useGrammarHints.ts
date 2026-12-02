@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 
+import { lookupAdjectiveStem } from '@/lib/adjectives'
 import { findGrammarHints } from '@/lib/grammarHints'
 import { lookupNounArticle } from '@/lib/nounArticles'
 import { useSettingsStore } from '@/store/settingsStore'
@@ -15,5 +16,5 @@ export function useGrammarHintsEnabled(): boolean {
 /** The grammar hints of a German sentence — none when the learner has switched them off. */
 export function useGrammarHints(text: string): readonly GrammarHint[] {
   const enabled = useGrammarHintsEnabled()
-  return useMemo(() => (enabled ? findGrammarHints(text, lookupNounArticle) : NONE), [enabled, text])
+  return useMemo(() => (enabled ? findGrammarHints(text, lookupNounArticle, lookupAdjectiveStem) : NONE), [enabled, text])
 }

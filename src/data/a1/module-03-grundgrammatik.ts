@@ -16,14 +16,93 @@ export const lessonSein: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'فعل شاذ أساسي',
+      icon: 'sparkles',
+      kickerDe: 'Konjugation',
+      tone: 'accent',
+      titleAr: 'تصريف [[sein]] (يكون)',
       bodyAr:
-        'فعل "sein" (يكون) من أهم الأفعال الشاذة في الألمانية ولا يتبع نمط التصريف المنتظم، لذا يجب حفظ تصريفه كاملاً عن ظهر قلب لأنه يظهر في كل مكان تقريباً.',
+        'فعل [[sein]] من أهم الأفعال الشاذة، وتصريفه لا يشبه أي فعل آخر، فاحفظه كاملاً لأنه يظهر في كل مكان تقريباً. اضغط على أي صيغة لتسمعها.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'sein في المضارع',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'sein', lang: 'de', tone: 'accent' },
+            { header: 'Beispiel', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['ich', 'bin', 'Ich bin Sara.'],
+            ['du', 'bist', 'Du bist mein Freund.'],
+            ['er / sie / es', 'ist', 'Er ist Arzt.'],
+            ['wir', 'sind', 'Wir sind müde.'],
+            ['ihr', 'seid', 'Ihr seid hier.'],
+            ['sie / Sie', 'sind', 'Sie sind Lehrer.'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'لا بد من sein في الجملة',
+          bodyAr:
+            'في العربية نقول «أنا طالب» بلا فعل، أما في الألمانية فلا بد من [[sein]] حتى في هذه الجملة البسيطة: [[Ich bin Student.]]',
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Ich Student.',
+              correct: 'Ich bin Student.',
+              explanationAr: 'الجملة الألمانية تحتاج فعلاً، ولا تُحذف [[bin]] / [[ist]] / [[sind]] كما يُحذف «يكون» في العربية.',
+            },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'استخدامات sein',
+      icon: 'compass',
+      kickerDe: 'Verwendung',
+      tone: 'primary',
+      titleAr: 'متى نستخدم [[sein]]؟',
       bodyAr:
-        'يُستخدم "sein" لوصف الهوية (Ich bin Sara)، الجنسية والمهنة (Er ist Arzt)، الصفات (Das Wetter ist schön)، والحالة (Wir sind müde).',
+        'نستخدم [[sein]] لنقول من نحن، وما مهنتنا، وكيف الأشياء، وكيف حالنا. والجملة تتبع الصيغة: الفاعل ثم [[sein]] ثم الخبر.',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'Subjekt', tone: 'accent', noteAr: 'الفاعل' },
+            { text: 'sein', tone: 'primary', noteAr: 'مصرّف: المرتبة 2' },
+            { text: 'Aussage', tone: 'highlight', noteAr: 'الخبر' },
+          ],
+        },
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'الهوية',
+              tone: 'accent',
+              items: [{ de: 'Ich bin Sara.', ar: 'أنا سارة.' }],
+            },
+            {
+              titleAr: 'المهنة',
+              tone: 'primary',
+              items: [{ de: 'Er ist Arzt.', ar: 'هو طبيب.' }],
+            },
+            {
+              titleAr: 'الصفة',
+              tone: 'highlight',
+              items: [{ de: 'Das Wetter ist schön.', ar: 'الطقس جميل.' }],
+            },
+            {
+              titleAr: 'الحالة',
+              tone: 'plum',
+              items: [{ de: 'Wir sind müde.', ar: 'نحن متعبون.' }],
+            },
+          ],
+        },
+      ],
     },
   ],
   grammarTopics: [
@@ -134,14 +213,92 @@ export const lessonHaben: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'فعل haben',
+      icon: 'sparkles',
+      kickerDe: 'Konjugation',
+      tone: 'accent',
+      titleAr: 'تصريف [[haben]] (يملك / لديه)',
       bodyAr:
-        'مثل sein، فعل "haben" (يملك) شاذ جزئياً: تصريفه منتظم في معظم الصيغ لكنه يفقد حرف "b" مع "du" و"er/sie/es": "du hast" وليس "du habst"، و"er hat" وليس "er habt".',
+        'فعل [[haben]] شبه منتظم: معظم صيغه عادية، لكنه **يفقد حرف b** مع [[du]] و[[er / sie / es]]. اضغط على أي صيغة لتسمعها.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'haben في المضارع',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'haben', lang: 'de', tone: 'accent' },
+            { header: 'Beispiel', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['ich', 'habe', 'Ich habe ein Auto.'],
+            ['du', 'hast', 'Du hast Zeit.'],
+            ['er / sie / es', 'hat', 'Er hat Hunger.'],
+            ['wir', 'haben', 'Wir haben Zeit.'],
+            ['ihr', 'habt', 'Ihr habt ein Auto.'],
+            ['sie / Sie', 'haben', 'Sie haben Hunger.'],
+          ],
+          emphasisRows: [1, 2],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            { wrong: 'du habst', correct: 'du hast', explanationAr: 'يسقط الحرف b مع [[du]]: [[du hast]].' },
+            { wrong: 'er habt', correct: 'er hat', explanationAr: 'ويسقط مع [[er / sie / es]] أيضاً: [[er hat]]. أما [[habt]] فمع [[ihr]] فقط.' },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'استخدامات haben',
+      icon: 'compass',
+      kickerDe: 'Verwendung',
+      tone: 'primary',
+      titleAr: 'متى نستخدم [[haben]]؟',
       bodyAr:
-        'يُستخدم haben للتعبير عن الامتلاك (Ich habe ein Auto)، والحاجة (Ich habe Zeit / Ich habe Hunger). تنبيه: للتعبير عن العمر تُستخدم "sein" وليس "haben" (Ich bin zwanzig Jahre alt)، خلافاً لبعض اللغات الأخرى.',
+        'نستخدم [[haben]] للامتلاك، ومع كلمات مثل [[Hunger]] و[[Durst]] و[[Zeit]]. أما العمر فنقوله بـ [[sein]] لا بـ [[haben]].',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'الامتلاك',
+              tone: 'accent',
+              items: [{ de: 'Ich habe ein Auto.', ar: 'عندي سيارة.' }],
+            },
+            {
+              titleAr: 'الإحساس والوقت',
+              tone: 'primary',
+              items: [
+                { de: 'Ich habe Hunger.', ar: 'أنا جائع.' },
+                { de: 'Ich habe Zeit.', ar: 'عندي وقت.' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: العمر مع أي فعل؟',
+          modes: [
+            {
+              labelAr: 'sein — صحيح',
+              captionAr: 'العمر يُقال بـ sein.',
+              parts: [
+                { text: 'Ich', tone: 'accent' },
+                { text: 'bin', tone: 'success' },
+                { text: 'zwanzig Jahre alt.' },
+              ],
+            },
+            {
+              labelAr: 'haben — خطأ',
+              captionAr: 'لا نقول «لدي عشرون سنة» في الألمانية.',
+              parts: [
+                { text: 'Ich', tone: 'accent' },
+                { text: 'habe', tone: 'error' },
+                { text: 'zwanzig Jahre.' },
+              ],
+            },
+          ],
+        },
+      ],
     },
   ],
   grammarTopics: [
@@ -251,14 +408,111 @@ export const lessonRegelmaessigeVerben: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'النمط العام',
+      icon: 'sparkles',
+      kickerDe: 'Regelmäßige Verben',
+      tone: 'accent',
+      titleAr: 'النمط العام: الجذع + النهاية',
       bodyAr:
-        'تُصرَّف معظم الأفعال الألمانية بإضافة نهايات ثابتة إلى جذع الفعل: -e (ich)، -st (du)، -t (er/sie/es)، -en (wir)، -t (ihr)، -en (sie/Sie). مثال بفعل "lernen": ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen.',
+        'نحذف [[-en]] من المصدر فيبقى **الجذع**، ثم نضيف نهاية تتبع الضمير. فمن [[lernen]] يبقى الجذع [[lern-]]. النهاية الملوَّنة هي ما يتغيّر.',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'lernen', tone: 'primary', noteAr: 'المصدر' },
+            { text: 'lern-', tone: 'accent', noteAr: 'الجذع' },
+            { text: '+ النهاية', tone: 'highlight', noteAr: 'حسب الضمير' },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'النهايات الثابتة',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'Endung', lang: 'de', tone: 'plum' },
+            { header: 'lernen', lang: 'de', tone: 'accent' },
+            { header: 'wohnen', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['ich', '-e', 'lern**e**', 'wohn**e**'],
+            ['du', '-st', 'lern**st**', 'wohn**st**'],
+            ['er / sie / es', '-t', 'lern**t**', 'wohn**t**'],
+            ['wir', '-en', 'lern**en**', 'wohn**en**'],
+            ['ihr', '-t', 'lern**t**', 'wohn**t**'],
+            ['sie / Sie', '-en', 'lern**en**', 'wohn**en**'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'success',
+          icon: 'check',
+          titleAr: 'wir وsie / Sie تساوي المصدر',
+          bodyAr:
+            'مع [[wir]] و[[sie / Sie]] يبقى الفعل كما هو في المصدر: [[Wir lernen Deutsch.]] [[Sie wohnen in Köln.]]',
+        },
+      ],
     },
     {
+      icon: 'compass',
+      kickerDe: 'Ausnahmen',
+      tone: 'highlight',
       titleAr: 'استثناءات التهجئة',
       bodyAr:
-        'إذا انتهى جذع الفعل بحرف t أو d (مثل arbeiten)، تُضاف "e" إضافية قبل نهايات du وer/ihr لتسهيل النطق: "du arbeitest"، "er arbeitet". وإذا انتهى الجذع بـ s أو ß أو z (مثل heißen)، تُحذف الـs من نهاية "du" فتصبح "du heißt" بدلاً من "du heißst".',
+        'في بعض الأفعال يتغيّر الجذع قليلاً لتسهيل النطق. لا يتغيّر المعنى ولا القاعدة، بل التهجئة فقط.',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'جذع ينتهي بـ t أو d',
+              subAr: 'مثل arbeiten وfinden',
+              formula: 'جذع + e + st / t',
+              tone: 'accent',
+              items: [
+                { de: 'du arbeitest', ar: 'أنت تعمل' },
+                { de: 'er arbeitet', ar: 'هو يعمل' },
+                { de: 'ihr arbeitet', ar: 'أنتم تعملون' },
+              ],
+            },
+            {
+              titleAr: 'جذع ينتهي بـ s أو ß أو z',
+              subAr: 'مثل heißen',
+              formula: 'تسقط s من st',
+              tone: 'primary',
+              items: [
+                { de: 'du heißt', ar: 'اسمك' },
+                { de: 'du tanzt', ar: 'أنت ترقص' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'arbeiten وheißen',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'arbeiten', lang: 'de', tone: 'accent' },
+            { header: 'heißen', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['ich', 'arbeit**e**', 'heiß**e**'],
+            ['du', 'arbeit**est**', 'heiß**t**'],
+            ['er / sie / es', 'arbeit**et**', 'heiß**t**'],
+            ['wir', 'arbeit**en**', 'heiß**en**'],
+            ['ihr', 'arbeit**et**', 'heiß**t**'],
+            ['sie / Sie', 'arbeit**en**', 'heiß**en**'],
+          ],
+          emphasisRows: [1, 2, 4],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            { wrong: 'du arbeitst', correct: 'du arbeitest', explanationAr: 'بعد جذع ينتهي بـ t نضيف [[e]] قبل [[st]]: [[du arbeitest]].' },
+            { wrong: 'du heißst', correct: 'du heißt', explanationAr: 'الجذع ينتهي بـ ß، فتسقط الـ s من [[st]]: [[du heißt]].' },
+          ],
+        },
+      ],
     },
   ],
   examples: [
@@ -382,14 +636,79 @@ export const lessonArtikel: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'ثلاثة أجناس نحوية',
+      icon: 'book',
+      kickerDe: 'Drei Genera',
+      tone: 'accent',
+      titleAr: 'ثلاثة أجناس نحوية: [[der]] و[[die]] و[[das]]',
       bodyAr:
-        'لكل اسم ألماني جنس نحوي ثابت: مذكر (der)، مؤنث (die)، أو محايد (das). هذا الجنس لا يرتبط دائماً بالمعنى الطبيعي للكلمة، ولا توجد قاعدة شاملة تحدده، لذا يُنصح بحفظ الأداة مع كل اسم جديد كوحدة واحدة منذ البداية.',
+        'لكل اسم ألماني جنس ثابت: مذكر [[der]]، أو مؤنث [[die]]، أو محايد [[das]]. وليس هناك قاعدة تحدده دائماً، لذلك **احفظ الأداة مع كل اسم** كأنها جزء منه. الألوان هنا هي ألوان الأدوات في كل الموقع.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          items: [
+            { mark: 'der', de: 'Tisch', speakDe: 'der Tisch', ar: 'الطاولة', exampleDe: 'ein Tisch', tone: 'der' },
+            { mark: 'die', de: 'Lampe', speakDe: 'die Lampe', ar: 'المصباح', exampleDe: 'eine Lampe', tone: 'die' },
+            { mark: 'das', de: 'Buch', speakDe: 'das Buch', ar: 'الكتاب', exampleDe: 'ein Buch', tone: 'das' },
+            { mark: 'der', de: 'Mann', speakDe: 'der Mann', ar: 'الرجل', exampleDe: 'ein Mann', tone: 'der' },
+            { mark: 'die', de: 'Frau', speakDe: 'die Frau', ar: 'المرأة', exampleDe: 'eine Frau', tone: 'die' },
+            { mark: 'das', de: 'Kind', speakDe: 'das Kind', ar: 'الطفل', exampleDe: 'ein Kind', tone: 'das' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'alert',
+          titleAr: 'الجنس لا يتبع المعنى دائماً',
+          bodyAr:
+            'كلمة [[der Tisch]] مذكرة مع أن «الطاولة» مؤنثة في العربية، وكلمة [[das Mädchen]] (الفتاة) محايدة. لذلك لا تخمّن الجنس من الكلمة العربية.',
+        },
+      ],
     },
     {
-      titleAr: 'أدوات التنكير',
+      icon: 'hash',
+      kickerDe: 'Unbestimmter Artikel',
+      tone: 'primary',
+      titleAr: 'أدوات التنكير: [[ein]] و[[eine]]',
       bodyAr:
-        'أداة التنكير (a/an) تتبع نفس الجنس: "ein" مع المذكر والمحايد، "eine" مع المؤنث: "ein Mann" (رجل)، "eine Frau" (امرأة)، "ein Kind" (طفل). لا توجد أداة تنكير لصيغة الجمع في الألمانية.',
+        'في العربية نعرّف بـ «ال» وننكّر بالتنوين («رجل»). وفي الألمانية للمعرَّف [[der / die / das]] وللنكرة [[ein / eine]]. وهي تتبع الجنس نفسه، ولا توجد أداة نكرة للجمع.',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'der → ein',
+              subAr: 'مذكر',
+              formula: 'ein + اسم',
+              tone: 'der',
+              items: [{ de: 'der Mann → ein Mann', ar: 'رجل' }],
+            },
+            {
+              titleAr: 'die → eine',
+              subAr: 'مؤنث',
+              formula: 'eine + اسم',
+              tone: 'die',
+              items: [{ de: 'die Frau → eine Frau', ar: 'امرأة' }],
+            },
+            {
+              titleAr: 'das → ein',
+              subAr: 'محايد',
+              formula: 'ein + اسم',
+              tone: 'das',
+              items: [{ de: 'das Kind → ein Kind', ar: 'طفل' }],
+            },
+            {
+              titleAr: 'Plural → بلا أداة',
+              subAr: 'الجمع',
+              tone: 'plum',
+              items: [
+                { de: 'die Kinder', ar: 'الأطفال' },
+                { de: 'Kinder', ar: 'أطفال' },
+              ],
+            },
+          ],
+        },
+      ],
     },
   ],
   examples: [
@@ -491,14 +810,89 @@ export const lessonAkkusativ: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'ما هو الأكوزاتيف؟',
+      icon: 'compass',
+      kickerDe: 'Was ist der Akkusativ?',
+      tone: 'accent',
+      titleAr: 'الأكوزاتيف: المفعول به المباشر',
       bodyAr:
-        'الأكوزاتيف حالة نحوية تدل على المفعول به المباشر، أي الشيء الذي يقع عليه فعل الفاعل مباشرة. نسأل عنه بـ"Wen?" (من؟ للعاقل) أو "Was?" (ماذا؟ لغير العاقل)، بينما نسأل عن الفاعل (Nominativ) بـ"Wer?" أو "Was?".',
+        'الأكوزاتيف (Akkusativ) هو حالة المفعول به، أي الشيء أو الشخص الذي يقع عليه الفعل مباشرة. نسأل عن الفاعل بـ [[Wer?]] أو [[Was?]]، ونسأل عن المفعول بـ [[Wen?]] للعاقل أو [[Was?]] لغير العاقل.',
+      blocks: [
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Ich', role: 'الفاعل — Wer?' },
+            { text: 'sehe', role: 'الفعل' },
+            { text: 'den Mann.', role: 'المفعول — Wen?' },
+          ],
+          ar: 'أرى الرجل.',
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Ich', role: 'الفاعل — Wer?' },
+            { text: 'kaufe', role: 'الفعل' },
+            { text: 'einen Apfel.', role: 'المفعول — Was?' },
+          ],
+          ar: 'أشتري تفاحة.',
+        },
+        {
+          kind: 'examples',
+          titleAr: 'الأسئلة',
+          columns: 2,
+          items: [
+            { de: '**Wer** sieht den Mann?', ar: 'من يرى الرجل؟ — Ich.', badge: 'Nominativ', tone: 'accent' },
+            { de: '**Wen** sehe ich?', ar: 'من أرى؟ — den Mann.', badge: 'Akkusativ', tone: 'primary' },
+          ],
+        },
+      ],
     },
     {
+      icon: 'sparkles',
+      kickerDe: 'Nur Maskulin ändert sich',
+      tone: 'primary',
       titleAr: 'التغيير الوحيد: المذكر فقط',
       bodyAr:
-        'التغيير الوحيد الملموس يحدث مع الأسماء المذكرة فقط: "der" تصبح "den"، و"ein" تصبح "einen". أما المؤنث (die/eine) والمحايد (das/ein) والجمع (die) فتبقى بلا تغيير عن حالة الفاعل (Nominativ).',
+        'يتغيّر شيء واحد فقط: مع الاسم **المذكر** تصبح [[der]] إلى [[den]]، و[[ein]] إلى [[einen]]. أما المؤنث والمحايد والجمع فتبقى كما هي في حالة الفاعل (Nominativ).',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'من Nominativ إلى Akkusativ',
+          wrap: true,
+          columns: [
+            { header: 'الجنس', lang: 'ar' },
+            { header: 'Nominativ', lang: 'de', tone: 'accent' },
+            { header: 'Akkusativ', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['مذكر', 'der / ein', '**den** / **einen**'],
+            ['مؤنث', 'die / eine', 'die / eine'],
+            ['محايد', 'das / ein', 'das / ein'],
+            ['جمع', 'die', 'die'],
+          ],
+          emphasisRows: [0],
+        },
+        {
+          kind: 'examples',
+          titleAr: 'كل جنس في جملة',
+          columns: 1,
+          items: [
+            { de: 'Ich sehe **den** Mann.', ar: 'أرى الرجل.', badge: 'der → den', tone: 'der' },
+            { de: 'Ich sehe die Frau.', ar: 'أرى المرأة.', badge: 'die → die', tone: 'die' },
+            { de: 'Ich sehe das Kind.', ar: 'أرى الطفل.', badge: 'das → das', tone: 'das' },
+            { de: 'Ich habe **einen** Bruder.', ar: 'عندي أخ.', badge: 'ein → einen', tone: 'der' },
+          ],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Ich habe ein Bruder.',
+              correct: 'Ich habe einen Bruder.',
+              explanationAr: '[[Bruder]] مذكر وهو مفعول به بعد [[haben]]، فنقول [[einen]].',
+            },
+          ],
+        },
+      ],
     },
   ],
   examples: [

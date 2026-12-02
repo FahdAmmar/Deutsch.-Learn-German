@@ -2,7 +2,7 @@ import { CheckCheck, Eye, EyeOff, ListChecks, RotateCcw, Volume2 } from 'lucide-
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { Badge, Button, SpecialCharsBar } from '@/components/ui'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 import { useInsertAtCaret } from '@/hooks/useInsertAtCaret'
 import { useSpeech } from '@/hooks/useSpeech'
 import { cn } from '@/lib/cn'

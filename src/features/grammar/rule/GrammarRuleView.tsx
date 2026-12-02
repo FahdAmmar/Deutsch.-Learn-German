@@ -59,7 +59,7 @@ export function GrammarRuleView({ rule }: GrammarRuleViewProps) {
   }
 
   return (
-    <div className="gap-8 lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+    <div>
       <article dir="rtl" lang="ar" className="min-w-0 space-y-10 pb-12">
         <RuleHero rule={rule} onStart={startLesson} />
         <RuleSectionNav items={navItems} />
@@ -93,11 +93,11 @@ export function GrammarRuleView({ rule }: GrammarRuleViewProps) {
         <div className="print:hidden">
           <RuleNeighborNav number={rule.number} />
         </div>
-      </article>
 
-      <aside className="hidden lg:block print:hidden">
-        <RuleIndex level={rule.level} currentNumber={rule.number} />
-      </aside>
+        <div className="print:hidden">
+          <RuleIndex level={rule.level} currentNumber={rule.number} />
+        </div>
+      </article>
     </div>
   )
 }

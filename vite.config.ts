@@ -34,8 +34,8 @@ export default defineConfig(({ mode }) => {
           start_url: '/dashboard',
           scope: '/',
           display: 'standalone',
-          background_color: '#101216',
-          theme_color: '#172554',
+          background_color: '#11171a',
+          theme_color: '#0f4a46',
           icons: [
             { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
             { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

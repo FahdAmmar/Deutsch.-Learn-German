@@ -39,3 +39,25 @@ describe.each([
     expect(hue('--das')).toBeLessThan(35)
   })
 })
+
+/** The tint under a phrase with a grammar hint (`hint-mark`): article-coloured words sit on it, so every one has to stay readable. */
+describe.each([
+  ['light', ':root'],
+  ['dark', '.dark'],
+])('grammar-hint tints — %s theme', (_theme, selector) => {
+  const tokens = readBlock(selector)
+  const surface = parseColour(tokens.get('--surface') ?? '', [255, 255, 255])
+  const resolve = (name: string): string => {
+    const value = tokens.get(name) ?? ''
+    const reference = /^var\((--[\w-]+)\)$/.exec(value)
+    return reference ? (readBlock(':root').get(reference[1]) ?? tokens.get(reference[1]) ?? '') : value
+  }
+
+  it.each(['--hint-teal', '--hint-violet', '--hint-leaf', '--hint-marigold', '--hint-rose'])('%s keeps der, die, das and the ink readable', (hint) => {
+    const tint = parseColour(resolve(hint), surface)
+    for (const name of ['--der', '--die', '--das', '--ink', '--ink-muted']) {
+      const text = parseColour(tokens.get(name) ?? '', surface)
+      expect(contrast(text, tint), `${name} on ${hint}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+})

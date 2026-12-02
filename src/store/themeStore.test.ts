@@ -79,10 +79,10 @@ describe('themeStore', () => {
 
     mockMatchMedia(false) // the OS is light, the learner picks dark
     useThemeStore.getState().setPreference('dark')
-    expect(colors()).toEqual(['#101216', '#101216'])
+    expect(colors()).toEqual(['#11171a', '#11171a'])
 
     useThemeStore.getState().setPreference('light')
-    expect(colors()).toEqual(['#f8fafc', '#f8fafc'])
+    expect(colors()).toEqual(['#fbf6ec', '#fbf6ec'])
 
     document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove())
   })

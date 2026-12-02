@@ -28,7 +28,7 @@ export function RuleSectionNav({ items }: RuleSectionNavProps) {
   return (
     <nav
       aria-label="أقسام الدرس"
-      className="print:hidden sticky top-(--header-h) z-10 overflow-hidden rounded-lg border border-border bg-surface/90 shadow-sm backdrop-blur"
+      className="print:hidden sticky top-[calc(var(--header-h)+0.5rem)] z-10 overflow-hidden rounded-2xl border border-border bg-surface/90 shadow-md backdrop-blur"
     >
       <ul className="flex gap-1 overflow-x-auto p-1.5 [scrollbar-width:none]">
         {items.map((item) => {
@@ -41,7 +41,7 @@ export function RuleSectionNav({ items }: RuleSectionNavProps) {
                 aria-current={isActive ? 'true' : undefined}
                 className={cn(
                   'rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors pointer-coarse:py-3',
-                  isActive ? 'bg-primary text-primary-foreground' : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
+                  isActive ? 'bg-accent text-accent-foreground' : 'text-ink-muted hover:bg-surface-muted hover:text-ink',
                 )}
               >
                 {item.labelAr}

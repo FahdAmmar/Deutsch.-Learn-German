@@ -23,7 +23,7 @@ describe('NavList', () => {
 
     const practise = screen.getByRole('group', { name: 'تدريب' })
     expect(within(practise).getAllByRole('link').map((link) => link.textContent?.trim())).toEqual(
-      expect.arrayContaining(['القراءة', 'التمارين', 'النطق', 'نصوصي']),
+      expect.arrayContaining(['القراءة', 'التمارين', 'نصوصي']),
     )
   })
 

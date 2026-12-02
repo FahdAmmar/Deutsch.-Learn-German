@@ -80,7 +80,7 @@ export default function VocabularyPage() {
 
   return (
     <div className="space-y-8 pb-6">
-      <PageHeader title="المفردات" description="تصفّح مفردات كل مستوى، مصنّفة حسب الموضوع. تُعرض الأسماء مع أداة التعريف لأنها تُحفظ معاً." />
+      <PageHeader art={{ scene: 'cards', hue: 'coral' }} title="المفردات" description="تصفّح مفردات كل مستوى، مصنّفة حسب الموضوع. تُعرض الأسماء مع أداة التعريف لأنها تُحفظ معاً." />
 
       <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
         <LevelTabs

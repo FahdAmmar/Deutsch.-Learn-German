@@ -22,21 +22,17 @@ export const readingReiseNachBerlin: ReadingText = {
     {
       de: 'Meine Cousine hat mich abgeholt, und wir sind zusammen zu ihrer Wohnung gefahren. Sie wohnt in der Nähe des Alexanderplatzes. Von dort konnten wir viele Sehenswürdigkeiten zu Fuß erreichen.',
       ar: 'جاءت ابنة عمّي لاستقبالي، وذهبنا معًا إلى شقتها. تسكن بالقرب من ساحة ألكسندر. ومن هناك استطعنا أن نصل إلى كثير من المعالم السياحية سيرًا على الأقدام.',
-      sentencesAr: [
-        'جاءت ابنة عمّي لاستقبالي، وذهبنا معًا إلى شقتها.',
-        'تسكن بالقرب من ساحة ألكسندر.',
-        'ومن هناك استطعنا أن نصل إلى كثير من المعالم السياحية سيرًا على الأقدام.',
-      ],
+      sentencesAr: ['جاءت ابنة عمّي لاستقبالي، وذهبنا معًا إلى شقتها.', 'تسكن بالقرب من ساحة ألكسندر.', 'ومن هناك استطعنا أن نصل إلى كثير من المعالم السياحية سيرًا على الأقدام.'],
     },
     {
-      de: 'Wir haben das Brandenburger Tor, den Reichstag und die Museumsinsel besichtigt. Abends haben wir in einem kleinen Restaurant gegessen.',
-      ar: 'زرنا بوابة براندنبورغ ومبنى الرايخستاغ وجزيرة المتاحف. وفي المساء تناولنا العشاء في مطعم صغير.',
-      sentencesAr: ['زرنا بوابة براندنبورغ ومبنى الرايخستاغ وجزيرة المتاحف.', 'وفي المساء تناولنا العشاء في مطعم صغير.'],
+      de: 'Wir haben das Brandenburger Tor, den Reichstag und die Museumsinsel besichtigt. Am dritten Tag haben wir einen Ausflug nach Potsdam gemacht. Abends haben wir in einem kleinen Restaurant gegessen.',
+      ar: 'زرنا بوابة براندنبورغ ومبنى الرايخستاغ وجزيرة المتاحف. وفي اليوم الثالث قمنا برحلة قصيرة إلى بوتسدام. وفي المساء تناولنا العشاء في مطعم صغير.',
+      sentencesAr: ['زرنا بوابة براندنبورغ ومبنى الرايخستاغ وجزيرة المتاحف.', 'وفي اليوم الثالث قمنا برحلة قصيرة إلى بوتسدام.', 'وفي المساء تناولنا العشاء في مطعم صغير.'],
     },
     {
-      de: 'Nach vier Tagen musste ich leider wieder nach Hause fahren. Die Reise hat mir sehr gut gefallen, und ich möchte bald wieder nach Berlin fahren.',
-      ar: 'بعد أربعة أيام اضطُررتُ للأسف إلى العودة إلى البيت. أعجبتني الرحلة كثيرًا، وأريد أن أسافر إلى برلين مرة أخرى قريبًا.',
-      sentencesAr: ['بعد أربعة أيام اضطُررتُ للأسف إلى العودة إلى البيت.', 'أعجبتني الرحلة كثيرًا، وأريد أن أسافر إلى برلين مرة أخرى قريبًا.'],
+      de: 'Nach vier Tagen musste ich leider wieder nach Hause fahren. Die Reise hat mir sehr gut gefallen. Ich würde gern im Winter noch einmal nach Berlin fahren.',
+      ar: 'بعد أربعة أيام اضطُررتُ للأسف إلى العودة إلى البيت. أعجبتني الرحلة كثيرًا. وأودّ أن أسافر إلى برلين مرة أخرى في الشتاء.',
+      sentencesAr: ['بعد أربعة أيام اضطُررتُ للأسف إلى العودة إلى البيت.', 'أعجبتني الرحلة كثيرًا.', 'وأودّ أن أسافر إلى برلين مرة أخرى في الشتاء.'],
     },
   ],
 }

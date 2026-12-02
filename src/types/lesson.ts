@@ -13,7 +13,20 @@ export interface LessonExample {
 }
 
 /** The small picture in the tile beside a section's heading. */
-export type LessonSectionIcon = 'hash' | 'clock' | 'calendar' | 'sparkles' | 'book' | 'message' | 'globe' | 'compass'
+export type LessonSectionIcon =
+  | 'hash'
+  | 'clock'
+  | 'calendar'
+  | 'sparkles'
+  | 'book'
+  | 'message'
+  | 'globe'
+  | 'compass'
+  | 'users'
+  | 'type'
+  | 'phone'
+  | 'briefcase'
+  | 'home'
 
 export interface LessonSection {
   /** Heading shown for this explanation block (Arabic, since explanations are in Arabic). */

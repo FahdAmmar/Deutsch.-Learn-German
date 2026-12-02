@@ -1,10 +1,16 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render as renderPlain, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useSettingsStore } from '@/store/settingsStore'
 
 import { HintedSentenceButton } from './HintedSentenceButton'
+
+/** The popup links to the rule's page, so every render needs a router. */
+function render(ui: React.ReactElement) {
+  return renderPlain(<MemoryRouter>{ui}</MemoryRouter>)
+}
 
 const SENTENCE = 'Nach dem Frühstück gehe ich zur Arbeit.'
 
@@ -16,13 +22,13 @@ beforeEach(() => {
 })
 
 describe('HintedSentenceButton', () => {
-  it('stays one button named by the whole sentence, with a three-dot marker under each hinted phrase', () => {
+  it('stays one button named by the whole sentence, with a marker on each hinted phrase', () => {
     const { container } = render(<HintedSentenceButton text={SENTENCE} />)
 
     expect(screen.getAllByRole('button')).toHaveLength(1)
     expect(screen.getByRole('button', { name: SENTENCE })).toBeInTheDocument()
     expect(marks(container).map((mark) => mark.textContent)).toEqual(['dem Frühstück', 'zur Arbeit'])
-    expect(marks(container).every((mark) => mark.classList.contains('hint-dots'))).toBe(true)
+    expect(marks(container).every((mark) => mark.classList.contains('hint-mark'))).toBe(true)
   })
 
   it('describes the hints to a screen reader, so nothing depends on hovering', () => {
@@ -184,5 +190,36 @@ describe('HintedSentenceButton — coloured articles', () => {
   it('does not pass colorArticles on to the DOM button', () => {
     render(<HintedSentenceButton text="Das ist gut." colorArticles />)
     expect(screen.getByRole('button')).not.toHaveAttribute('colorarticles')
+  })
+
+  it('names the rule in words and colours the marker by it, so colour is never the only cue', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<HintedSentenceButton text={SENTENCE} />)
+
+    expect(marks(container).map((mark) => mark.dataset.topic)).toEqual(['Dativ', 'Dativ'])
+
+    await user.hover(marks(container)[0])
+    expect(popup()).toHaveTextContent('Dativ')
+    expect(popup()).toHaveTextContent('Wem?')
+    expect(popup()?.querySelector('a')).toHaveAttribute('href', '/grammar/a1/15-dativ')
+  })
+
+  it('shows the Akkusativ marker and link for "einen Kaffee", and the Konjunktiv one for "hätte gern"', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<HintedSentenceButton text="Ich hätte gern einen Kaffee." />)
+
+    expect(marks(container).map((mark) => `${mark.textContent}|${mark.dataset.topic}`)).toEqual(['hätte gern|Konjunktiv', 'einen Kaffee|Akkusativ'])
+
+    await user.hover(marks(container)[0])
+    expect(popup()).toHaveTextContent('Konjunktiv II')
+    expect(popup()?.querySelector('a')).toHaveAttribute('href', '/lessons/a2/hoefliche-bitten')
+  })
+
+  it('keeps the link out of the tab order: the popup is a pointer aid, and the story legend holds the links for the keyboard', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<HintedSentenceButton text={SENTENCE} />)
+
+    await user.hover(marks(container)[1])
+    expect(popup()?.querySelector('a')).toHaveAttribute('tabindex', '-1')
   })
 })

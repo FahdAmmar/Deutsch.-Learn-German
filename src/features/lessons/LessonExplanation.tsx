@@ -1,4 +1,18 @@
-import { BookOpen, CalendarDays, Clock3, Compass, Globe, Hash, MessageCircle, Sparkles } from 'lucide-react'
+import {
+  BookOpen,
+  Briefcase,
+  CalendarDays,
+  Clock3,
+  Compass,
+  Globe,
+  Hash,
+  House,
+  MessageCircle,
+  Phone,
+  Sparkles,
+  Type,
+  Users,
+} from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
 import { InlineMarkup } from '@/components/ui'
@@ -16,6 +30,11 @@ const SECTION_ICONS: Record<LessonSectionIcon, LucideIcon> = {
   message: MessageCircle,
   globe: Globe,
   compass: Compass,
+  users: Users,
+  type: Type,
+  phone: Phone,
+  briefcase: Briefcase,
+  home: House,
 }
 
 interface LessonExplanationProps {

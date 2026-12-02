@@ -1,6 +1,7 @@
 import { ArrowLeft, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import { Illustration, themeForModule } from '@/components/art'
 import { Badge, Button, Card, ProgressBar } from '@/components/ui'
 import { LevelMark } from '@/features/levels/LevelMark'
 import { getModuleById } from '@/lib/curriculum'
@@ -26,14 +27,20 @@ export function ContinueLearningCard({ lesson }: ContinueLearningCardProps) {
   }
 
   const module = getModuleById(lesson.moduleId)
+  const theme = themeForModule(lesson.moduleId)
   const moduleLessons = module?.lessons ?? []
   const positionInModule = moduleLessons.findIndex((entry) => entry.id === lesson.id) + 1
   const completedInModule = moduleLessons.filter((entry) => lessons[entry.id]?.completed).length
   const started = Boolean(lessons[lesson.id]) && !lessons[lesson.id]?.completed
 
   return (
-    <Card className="overflow-hidden shadow-sm">
-      <div dir="rtl" className="space-y-5 p-5 sm:p-8">
+    <Card className="relative overflow-hidden shadow-sm">
+      <Illustration
+        scene={theme.scene}
+        hue={theme.hue}
+        className="pointer-events-none absolute end-8 top-1/2 hidden h-44 w-56 -translate-y-1/2 lg:block"
+      />
+      <div dir="rtl" className="space-y-5 p-5 sm:p-8 lg:pe-72">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           <LevelMark level={lesson.level} size="sm" />
           <span className="font-semibold text-ink">{module?.titleAr}</span>

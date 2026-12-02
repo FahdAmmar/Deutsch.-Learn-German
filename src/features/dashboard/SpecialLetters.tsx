@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import { GERMAN_ALPHABET } from '@/data/alphabet'
-import { LetterTile } from '@/features/pronunciation/LetterTile'
+import { LetterTile } from '@/features/speech/LetterTile'
 import { useSpeech } from '@/hooks/useSpeech'
 
 const SPECIAL = GERMAN_ALPHABET.filter((letter) => letter.kind !== 'letter')

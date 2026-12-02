@@ -15,9 +15,9 @@ export const readingBeiMeinenGrosseltern: ReadingText = {
       sentencesAr: ['في العطلة الصيفية كنتُ كثيرًا عند جدّي وجدّتي.', 'كان عندهما بيت صغير في الريف.', 'وكانت القرية هادئة جدًا.'],
     },
     {
-      de: 'Meine Großmutter hat jeden Morgen frisches Brot gebacken. Der Duft hat das ganze Haus gefüllt.',
-      ar: 'كانت جدّتي تخبز خبزًا طازجًا كل صباح. وكانت رائحته تملأ البيت كله.',
-      sentencesAr: ['كانت جدّتي تخبز خبزًا طازجًا كل صباح.', 'وكانت رائحته تملأ البيت كله.'],
+      de: 'Meine Großmutter hat jeden Morgen frisches Brot gebacken. Der Duft des frischen Brotes hat das ganze Haus gefüllt.',
+      ar: 'كانت جدّتي تخبز خبزًا طازجًا كل صباح. ملأت رائحة الخبز الطازج البيت كله.',
+      sentencesAr: ['كانت جدّتي تخبز خبزًا طازجًا كل صباح.', 'ملأت رائحة الخبز الطازج البيت كله.'],
     },
     {
       de: 'Mein Großvater hatte einen großen Garten. Ich musste ihm jeden Tag beim Gießen helfen, aber das war nicht schlimm. Wir haben zusammen Tomaten und Bohnen gepflanzt.',
@@ -30,9 +30,9 @@ export const readingBeiMeinenGrosseltern: ReadingText = {
       sentencesAr: ['في المساء كنا نجلس كثيرًا في الخارج.', 'كان جدّي يروي قصصًا من شبابه، وكنتُ أستمع بسرور.', 'وأحيانًا كان يُسمح لي بالسهر أطول.'],
     },
     {
-      de: 'Heute wohnen meine Großeltern in einer Wohnung in der Stadt, weil das Haus zu groß für sie geworden ist. Ich besuche sie oft. Wenn ich frisches Brot rieche, denke ich an die schönen Sommer im Dorf.',
-      ar: 'اليوم يسكن جدّاي في شقة في المدينة لأن البيت صار كبيرًا عليهما. أزورهما كثيرًا. وكلما شممتُ رائحة خبز طازج تذكّرتُ الصيف الجميل في القرية.',
-      sentencesAr: ['اليوم يسكن جدّاي في شقة في المدينة لأن البيت صار كبيرًا عليهما.', 'أزورهما كثيرًا.', 'وكلما شممتُ رائحة خبز طازج تذكّرتُ الصيف الجميل في القرية.'],
+      de: 'Heute wohnen meine Großeltern in einer Wohnung in der Stadt, weil das Haus zu groß für sie geworden ist. Ich besuche sie oft. Wenn ich frisches Brot rieche, denke ich an die schönen Sommer im Dorf. Ich würde gern noch einmal einen Sommer dort verbringen.',
+      ar: 'اليوم يسكن جدّاي في شقة في المدينة لأن البيت صار كبيرًا عليهما. أزورهما كثيرًا. وكلما شممتُ رائحة خبز طازج تذكّرتُ الصيف الجميل في القرية. وأودّ أن أقضي صيفًا هناك مرة أخرى.',
+      sentencesAr: ['اليوم يسكن جدّاي في شقة في المدينة لأن البيت صار كبيرًا عليهما.', 'أزورهما كثيرًا.', 'وكلما شممتُ رائحة خبز طازج تذكّرتُ الصيف الجميل في القرية.', 'وأودّ أن أقضي صيفًا هناك مرة أخرى.'],
     },
   ],
 }

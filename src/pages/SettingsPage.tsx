@@ -115,7 +115,7 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-10 pb-6">
-      <PageHeader title="الإعدادات" description="خصّص طريقة تعلّمك." />
+      <PageHeader art={{ scene: 'settings', hue: 'sky' }} title="الإعدادات" description="خصّص طريقة تعلّمك." />
 
       <SettingsSection title="المظهر">
         <SettingGroup title="السمة">

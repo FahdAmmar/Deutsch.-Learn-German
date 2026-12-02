@@ -15,9 +15,9 @@ export const readingDeutschLernen: ReadingText = {
       sentencesAr: ['أتعلّم الألمانية منذ سنة.', 'أتعلّم اللغة لأنني أريد أن أعمل في ألمانيا.'],
     },
     {
-      de: 'Dreimal pro Woche besuche ich einen Sprachkurs. Der Unterricht beginnt um sechs Uhr abends, und wir sind nur zehn Personen im Kurs.',
-      ar: 'ثلاث مرات في الأسبوع أحضر دورة لغة. يبدأ الدرس في السادسة مساءً، ونحن عشرة أشخاص فقط في الدورة.',
-      sentencesAr: ['ثلاث مرات في الأسبوع أحضر دورة لغة.', 'يبدأ الدرس في السادسة مساءً، ونحن عشرة أشخاص فقط في الدورة.'],
+      de: 'Dreimal pro Woche besuche ich einen Sprachkurs. Der Unterricht beginnt um sechs Uhr abends, und wir sind nur zehn Personen im Kurs. Am Ende des Kurses machen wir einen Test.',
+      ar: 'ثلاث مرات في الأسبوع أحضر دورة لغة. يبدأ الدرس في السادسة مساءً، ونحن عشرة أشخاص فقط في الدورة. وفي نهاية الدورة نُجري اختبارًا.',
+      sentencesAr: ['ثلاث مرات في الأسبوع أحضر دورة لغة.', 'يبدأ الدرس في السادسة مساءً، ونحن عشرة أشخاص فقط في الدورة.', 'وفي نهاية الدورة نُجري اختبارًا.'],
     },
     {
       de: 'Am Anfang war Deutsch sehr schwer für mich, besonders die Artikel. Jetzt habe ich einen Trick: Ich lerne jedes Nomen zusammen mit dem Artikel.',
@@ -30,9 +30,9 @@ export const readingDeutschLernen: ReadingText = {
       sentencesAr: ['وأستمع كل يوم إلى بودكاست ألمانية لأحسّن نطقي.', 'وإذا لم أفهم كلمة أكتبها في دفتري.'],
     },
     {
-      de: 'Mein Deutsch ist noch nicht perfekt, aber ich mache jeden Monat Fortschritte. Im nächsten Jahr möchte ich die Prüfung B1 machen.',
-      ar: 'ألماني ليس مثاليًا بعد، لكنني أحرز تقدمًا كل شهر. وفي السنة القادمة أريد أن أُجري امتحان B1.',
-      sentencesAr: ['ألماني ليس مثاليًا بعد، لكنني أحرز تقدمًا كل شهر.', 'وفي السنة القادمة أريد أن أُجري امتحان B1.'],
+      de: 'Mein Deutsch ist noch nicht perfekt, aber ich mache jeden Monat Fortschritte. Im nächsten Jahr möchte ich die Prüfung B1 machen. Ich hätte gern mehr Zeit zum Üben.',
+      ar: 'ألماني ليس مثاليًا بعد، لكنني أحرز تقدمًا كل شهر. وفي السنة القادمة أريد أن أُجري امتحان B1. وأودّ لو كان عندي وقت أكثر للتمرّن.',
+      sentencesAr: ['ألماني ليس مثاليًا بعد، لكنني أحرز تقدمًا كل شهر.', 'وفي السنة القادمة أريد أن أُجري امتحان B1.', 'وأودّ لو كان عندي وقت أكثر للتمرّن.'],
     },
   ],
 }

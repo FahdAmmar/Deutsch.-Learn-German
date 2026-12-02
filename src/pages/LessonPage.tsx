@@ -15,7 +15,8 @@ import {
 } from 'lucide-react'
 import { Navigate, useParams } from 'react-router-dom'
 
-import { Button, Card, InlineMarkup } from '@/components/ui'
+import { Illustration } from '@/components/art'
+import { Band, Button, Card, InlineMarkup } from '@/components/ui'
 import { ExerciseRunner } from '@/features/exercises/ExerciseRunner'
 import { ComparisonLadder } from '@/features/grammar/ComparisonLadder'
 import { CanDoList } from '@/features/lessons/CanDoList'
@@ -31,7 +32,7 @@ import { PronunciationTips } from '@/features/lessons/PronunciationTips'
 import { ArabicSpeakerNotes } from '@/features/lessons/ArabicSpeakerNotes'
 import { SectionHeading } from '@/features/lessons/SectionHeading'
 import { getContrastiveNotes } from '@/data/contrastive'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 import { GrammarTopicCard } from '@/features/grammar/GrammarTopicCard'
 import { RelatedGrammarRules } from '@/features/grammar/links/RelatedGrammarRules'
 import { FlipVocabularyCard } from '@/features/vocabulary/FlipVocabularyCard'
@@ -129,13 +130,13 @@ export default function LessonPage() {
     <div className="pb-6">
       <LessonHero lesson={lesson} moduleTitleAr={module?.titleAr} completed={showCompleted} />
 
-      <LessonSectionNav sections={sections} variant="bar" />
+      <LessonSectionNav sections={sections} />
 
-      <div className="gap-14 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem]">
-        <div className="min-w-0 space-y-12">
+      <div className="pt-6">
+        <div className="min-w-0 space-y-10">
           {/* Objectives */}
-          <section aria-labelledby="lesson-objectives" className="space-y-4">
-            <SectionHeading id="lesson-objectives" icon={ListChecks} titleAr="أهداف الدرس" />
+          <Band aria-labelledby="lesson-objectives" tone="soft" hue="teal" className="space-y-4">
+            <SectionHeading id="lesson-objectives" icon={ListChecks} titleAr="أهداف الدرس" hue="teal" art="idea" />
             <Card tone="tint">
               <ul dir="rtl" className="space-y-3 p-4 sm:p-5">
                 {lesson.objectivesAr.map((objective, index) => (
@@ -147,40 +148,40 @@ export default function LessonPage() {
               </ul>
             </Card>
             <CanDoList lessonId={lesson.id} />
-          </section>
+          </Band>
 
           {/* Explanation: Arabic prose that explains the German concept */}
-          <section aria-labelledby="lesson-explanation" className="space-y-4">
-            <SectionHeading id="lesson-explanation" icon={BookOpen} titleAr="الشرح" />
+          <Band aria-labelledby="lesson-explanation" tone="plain" hue="violet" className="space-y-4">
+            <SectionHeading id="lesson-explanation" icon={BookOpen} titleAr="الشرح" hue="violet" />
             <LessonExplanation sections={lesson.explanation} />
-          </section>
+          </Band>
 
           {/* Visual grammar */}
           {hasGrammar ? (
-            <section aria-labelledby="lesson-grammar" className="space-y-4">
-              <SectionHeading id="lesson-grammar" icon={Sparkles} titleAr="القاعدة النحوية" />
+            <Band aria-labelledby="lesson-grammar" tone="outline" hue="violet" className="space-y-4">
+              <SectionHeading id="lesson-grammar" icon={Sparkles} titleAr="القاعدة النحوية" hue="violet" art="grammar" />
               <div className="space-y-4">
                 {lesson.grammarTopics?.map((topic) => <GrammarTopicCard key={topic.id} topic={topic} />)}
                 {lesson.adjectiveComparisons ? <ComparisonLadder adjectives={lesson.adjectiveComparisons} /> : null}
               </div>
               <RelatedGrammarRules rules={relatedRules} />
-            </section>
+            </Band>
           ) : (
             <RelatedGrammarRules rules={relatedRules} />
           )}
 
           {/* Interactive diagram: discover the rule visually before drilling examples */}
           {lesson.interactiveDiagram ? (
-            <section aria-labelledby="lesson-diagram" className="space-y-4">
-              <SectionHeading id="lesson-diagram" icon={MousePointerClick} titleAr="اكتشف القاعدة بصرياً" />
+            <Band aria-labelledby="lesson-diagram" tone="soft" hue="sky" className="space-y-4">
+              <SectionHeading id="lesson-diagram" icon={MousePointerClick} titleAr="اكتشف القاعدة بصرياً" hue="sky" art="home" />
               <InteractiveDiagram scene={lesson.interactiveDiagram} />
-            </section>
+            </Band>
           ) : null}
 
           {/* Examples */}
           {lesson.examples.length > 0 ? (
-            <section aria-labelledby="lesson-examples" className="space-y-4">
-              <SectionHeading id="lesson-examples" icon={Languages} titleAr="أمثلة" />
+            <Band aria-labelledby="lesson-examples" tone="plain" hue="marigold" className="space-y-4">
+              <SectionHeading id="lesson-examples" icon={Languages} titleAr="أمثلة" hue="marigold" art="greeting" />
               <Card>
                 <div className="divide-y divide-border">
                   {lesson.examples.map((example, index) => (
@@ -188,13 +189,13 @@ export default function LessonPage() {
                   ))}
                 </div>
               </Card>
-            </section>
+            </Band>
           ) : null}
 
           {/* Vocabulary */}
           {lesson.vocabulary.length > 0 ? (
-            <section aria-labelledby="lesson-vocabulary" className="space-y-4">
-              <SectionHeading id="lesson-vocabulary" icon={BookOpen} titleAr="المفردات" />
+            <Band aria-labelledby="lesson-vocabulary" tone="soft" hue="coral" className="space-y-4">
+              <SectionHeading id="lesson-vocabulary" icon={BookOpen} titleAr="المفردات" hue="coral" art="cards" />
               <p dir="rtl" className="text-sm text-ink-muted">
                 اضغط على البطاقة لترى المعنى، وعلى السماعة لتسمع النطق.
               </p>
@@ -203,23 +204,23 @@ export default function LessonPage() {
                   <FlipVocabularyCard key={item.id} item={item} />
                 ))}
               </div>
-            </section>
+            </Band>
           ) : null}
 
           {/* Practical-usage dialogues */}
           {hasDialogues ? (
-            <section aria-labelledby="lesson-dialogues" className="space-y-4">
-              <SectionHeading id="lesson-dialogues" icon={MessageCircle} titleAr="محادثة عملية" />
+            <Band aria-labelledby="lesson-dialogues" tone="soft" hue="rose" className="space-y-4">
+              <SectionHeading id="lesson-dialogues" icon={MessageCircle} titleAr="محادثة عملية" hue="rose" art="phone" />
               <div className="grid gap-4 xl:grid-cols-2">
                 {lesson.dialogues?.map((dialogue) => <DialogueDisplay key={dialogue.id} dialogue={dialogue} />)}
               </div>
-            </section>
+            </Band>
           ) : null}
 
           {/* Pronunciation practice */}
           {hasPronunciation ? (
-            <section aria-labelledby="lesson-pronunciation" className="space-y-4">
-              <SectionHeading id="lesson-pronunciation" icon={Volume2} titleAr="نصائح النطق والتدرّب" />
+            <Band aria-labelledby="lesson-pronunciation" tone="outline" hue="sky" className="space-y-4">
+              <SectionHeading id="lesson-pronunciation" icon={Volume2} titleAr="نصائح النطق والتدرّب" hue="sky" art="speak" />
               {lesson.pronunciationTips && lesson.pronunciationTips.length > 0 ? (
                 <PronunciationTips tips={lesson.pronunciationTips} />
               ) : null}
@@ -242,40 +243,41 @@ export default function LessonPage() {
                   </div>
                 </Card>
               ) : null}
-            </section>
+            </Band>
           ) : null}
 
           {/* Exercises */}
           {lesson.exercises.length > 0 ? (
-            <section aria-labelledby="lesson-exercises" className="space-y-4">
-              <SectionHeading id="lesson-exercises" icon={Dumbbell} titleAr="التمارين" />
+            <Band aria-labelledby="lesson-exercises" tone="soft" hue="leaf" className="space-y-4">
+              <SectionHeading id="lesson-exercises" icon={Dumbbell} titleAr="التمارين" hue="leaf" art="write" />
               <ExerciseRunner exercises={lesson.exercises} onComplete={setExerciseAccuracy} />
-            </section>
+            </Band>
           ) : null}
 
           {/* Where Arabic and German differ */}
           {arabicNotes.length > 0 ? (
-            <section aria-labelledby="lesson-arabic" className="space-y-4">
-              <SectionHeading id="lesson-arabic" icon={Globe} titleAr="للناطقين بالعربية" />
+            <Band aria-labelledby="lesson-arabic" tone="outline" hue="teal" className="space-y-4">
+              <SectionHeading id="lesson-arabic" icon={Globe} titleAr="للناطقين بالعربية" hue="teal" art="globe" />
               <ArabicSpeakerNotes notes={arabicNotes} />
-            </section>
+            </Band>
           ) : null}
 
           {/* Common mistakes */}
           {hasMistakes ? (
-            <section aria-labelledby="lesson-mistakes" className="space-y-4">
-              <SectionHeading id="lesson-mistakes" icon={AlertTriangle} titleAr="أخطاء شائعة" />
+            <Band aria-labelledby="lesson-mistakes" tone="soft" hue="marigold" className="space-y-4">
+              <SectionHeading id="lesson-mistakes" icon={AlertTriangle} titleAr="أخطاء شائعة" hue="marigold" art="question" />
               <Card>
                 <CommonMistakesList mistakes={lesson.commonMistakes ?? []} />
               </Card>
-            </section>
+            </Band>
           ) : null}
 
           {/* Completion */}
-          <section aria-labelledby="lesson-complete" className="space-y-4">
-            <SectionHeading id="lesson-complete" icon={CheckCircle2} titleAr="المراجعة والإكمال" />
+          <Band aria-labelledby="lesson-complete" tone="soft" hue="marigold" className="space-y-4">
+            <SectionHeading id="lesson-complete" icon={CheckCircle2} titleAr="المراجعة والإكمال" hue="marigold" art="trophy" />
             <Card tone={showCompleted ? 'surface' : 'brand'}>
               <div dir="rtl" className="flex flex-col items-center gap-4 px-5 py-8 text-center">
+                <Illustration scene={showCompleted ? 'trophy' : 'owl'} className="art-bob h-32 w-40" />
                 {showCompleted ? (
                   <>
                     <span className="flex h-14 w-14 items-center justify-center rounded-full bg-success text-success-foreground">
@@ -304,10 +306,8 @@ export default function LessonPage() {
                 )}
               </div>
             </Card>
-          </section>
+          </Band>
         </div>
-
-        <LessonSectionNav sections={sections} variant="rail" />
       </div>
     </div>
   )

@@ -20,23 +20,19 @@ export const readingFitBleiben: ReadingText = {
       sentencesAr: ['لذلك أذهب الآن ثلاث مرات في الأسبوع إلى النادي الرياضي.', 'وأذهب أيضًا كل يوم إلى العمل بالدراجة لأوفّر المال والوقت.'],
     },
     {
-      de: 'Ich achte auch auf mein Essen. Ich esse mehr Gemüse und Obst und trinke weniger Cola.',
-      ar: 'وأهتم أيضًا بطعامي. أتناول مزيدًا من الخضار والفاكهة وأشرب كمية أقل من الكولا.',
-      sentencesAr: ['وأهتم أيضًا بطعامي.', 'أتناول مزيدًا من الخضار والفاكهة وأشرب كمية أقل من الكولا.'],
+      de: 'Ich achte auch auf mein Essen. Zum Frühstück esse ich einen frischen Apfel. Ich esse mehr Gemüse und Obst und trinke weniger Cola.',
+      ar: 'وأهتم أيضًا بطعامي. في الفطور آكل تفاحة طازجة. أتناول مزيدًا من الخضار والفاكهة وأشرب كمية أقل من الكولا.',
+      sentencesAr: ['وأهتم أيضًا بطعامي.', 'في الفطور آكل تفاحة طازجة.', 'أتناول مزيدًا من الخضار والفاكهة وأشرب كمية أقل من الكولا.'],
     },
     {
       de: 'Am Wochenende gehe ich oft mit meiner Schwester im Park joggen. Wir unterhalten uns dabei und lachen viel. Wenn das Wetter schlecht ist, bleiben wir zu Hause und machen Yoga.',
       ar: 'في عطلة نهاية الأسبوع أذهب غالبًا مع أختي للركض في الحديقة. نتحدث أثناء ذلك ونضحك كثيرًا. وإذا كان الطقس سيئًا نبقى في البيت ونمارس اليوغا.',
-      sentencesAr: [
-        'في عطلة نهاية الأسبوع أذهب غالبًا مع أختي للركض في الحديقة.',
-        'نتحدث أثناء ذلك ونضحك كثيرًا.',
-        'وإذا كان الطقس سيئًا نبقى في البيت ونمارس اليوغا.',
-      ],
+      sentencesAr: ['في عطلة نهاية الأسبوع أذهب غالبًا مع أختي للركض في الحديقة.', 'نتحدث أثناء ذلك ونضحك كثيرًا.', 'وإذا كان الطقس سيئًا نبقى في البيت ونمارس اليوغا.'],
     },
     {
-      de: 'Seit drei Monaten fühle ich mich viel besser. Ich schlafe gut, und ich habe mehr Energie als früher.',
-      ar: 'منذ ثلاثة أشهر أشعر بتحسّن كبير. أنام جيدًا، وعندي طاقة أكثر من السابق.',
-      sentencesAr: ['منذ ثلاثة أشهر أشعر بتحسّن كبير.', 'أنام جيدًا، وعندي طاقة أكثر من السابق.'],
+      de: 'Seit drei Monaten fühle ich mich viel besser. Wegen des Trainings schlafe ich gut, und ich habe mehr Energie als früher. Ich hätte gern mehr Zeit für den Sport.',
+      ar: 'منذ ثلاثة أشهر أشعر بتحسّن كبير. وبسبب التمرين أنام جيدًا، وعندي طاقة أكثر من السابق. وأودّ لو كان عندي وقت أكثر للرياضة.',
+      sentencesAr: ['منذ ثلاثة أشهر أشعر بتحسّن كبير.', 'وبسبب التمرين أنام جيدًا، وعندي طاقة أكثر من السابق.', 'وأودّ لو كان عندي وقت أكثر للرياضة.'],
     },
   ],
 }

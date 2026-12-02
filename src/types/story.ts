@@ -47,6 +47,8 @@ export interface Story {
   estimatedMinutes?: number
   /** The lesson a conversation belongs to, if any. */
   lessonId?: string
+  /** The module a conversation belongs to; it gives the cover its picture and colour. */
+  moduleId?: string
   image?: StoryImage
   blocks: StoryBlock[]
   /** Every segment in playback order — what the audio player walks through. */

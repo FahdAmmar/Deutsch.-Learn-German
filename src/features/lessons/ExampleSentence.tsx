@@ -1,4 +1,4 @@
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 
 interface ExampleSentenceProps {
   de: string

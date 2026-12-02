@@ -161,8 +161,13 @@ export interface PracticeBlock {
 export interface TileItem {
   /** The large symbol, e.g. `7`, `Mo`, `3.`. */
   mark: string
-  /** The German word; it is what the tile speaks when tapped. */
+  /** The German word; it is what the tile shows, and speaks when tapped unless `speakDe` says otherwise. */
   de: string
+  /**
+   * What the tile speaks when it must differ from what it shows — a letter's name is written `ce` but a
+   * speech engine reads `tse` reliably (the same respelling `data/alphabet.ts` uses).
+   */
+  speakDe?: string
   ar: string
   /** Optional German phrase in small italics, e.g. `am ersten Mai`. */
   exampleDe?: string
@@ -176,6 +181,11 @@ export interface TileGridBlock {
   tone?: RuleTone
   /** Columns on a wide screen; narrow screens always show fewer. Defaults to 4. */
   columns?: 2 | 3 | 4 | 5 | 6
+  /**
+   * Lay the tiles out left to right even inside the Arabic page. For a Latin sequence the reader must follow
+   * — the alphabet A→Z, 100→900 — where a right-to-left grid would run the order backwards.
+   */
+  ltr?: boolean
   items: TileItem[]
 }
 

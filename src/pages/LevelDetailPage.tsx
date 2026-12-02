@@ -25,7 +25,7 @@ export default function LevelDetailPage() {
 
   return (
     <div className="space-y-8 pb-6">
-      <PageHeader title={`نصوص ومحادثات: ${info.titleAr}`} titleDe={`Texte und Gespräche ${normalizedLevel}`} />
+      <PageHeader art={{ scene: 'reading', hue: 'rose' }} title={`نصوص ومحادثات: ${info.titleAr}`} titleDe={`Texte und Gespräche ${normalizedLevel}`} />
       {stories.length === 0 ? (
         <EmptyState title="محتوى هذا المستوى قيد الإعداد">نعمل على إضافة النصوص والمحادثات، وسيظهر المحتوى هنا فور جاهزيته.</EmptyState>
       ) : (

@@ -20,9 +20,9 @@ export const readingFreundinAnna: ReadingText = {
       sentencesAr: ['آنا طويلة ونحيفة.', 'شعرها طويل وداكن، وعيناها بنيتان.'],
     },
     {
-      de: 'Sie ist sehr freundlich und lustig. Wir lachen viel zusammen.',
-      ar: 'هي لطيفة جدًا ومرحة. نضحك كثيرًا معًا.',
-      sentencesAr: ['هي لطيفة جدًا ومرحة.', 'نضحك كثيرًا معًا.'],
+      de: 'Sie ist sehr freundlich und lustig. Wir lachen viel zusammen. Ich kenne auch ihren Bruder und ihren Vater.',
+      ar: 'هي لطيفة جدًا ومرحة. نضحك كثيرًا معًا. وأعرف أيضًا أخاها وأباها.',
+      sentencesAr: ['هي لطيفة جدًا ومرحة.', 'نضحك كثيرًا معًا.', 'وأعرف أيضًا أخاها وأباها.'],
     },
     {
       de: 'Anna arbeitet in einem Restaurant. Sie ist Kellnerin und arbeitet am Abend. Am Vormittag studiert sie Kunst an der Universität.',

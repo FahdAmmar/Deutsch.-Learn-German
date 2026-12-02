@@ -445,14 +445,182 @@ export const lessonAlphabet: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'الأبجدية والحروف الخاصة',
+      icon: 'type',
+      kickerDe: 'Das Alphabet',
+      tone: 'accent',
+      titleAr: 'الأبجدية الألمانية: 26 حرفاً',
       bodyAr:
-        'تتكون الأبجدية الألمانية من الحروف اللاتينية الـ26 نفسها بالإضافة إلى ثلاثة حروف متحولة (Umlaute): ä، ö، ü، وحرف الإس-تسيت (ß) الذي يُنطق مثل "s" مشدَّدة ولا يظهر أبداً في بداية الكلمة.',
+        'تستخدم الألمانية الحروف اللاتينية الـ26 نفسها، ولكل حرف اسم نقوله عند التهجئة. اضغط على أي بطاقة لتسمع اسم الحرف، وانظر إلى الكلمة التي تبدأ به. الحروف المصوِّتة ([[a e i o u]]) لها لون مختلف عن بقية الحروف.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 5,
+          ltr: true,
+          tone: 'primary',
+          items: [
+            { mark: 'Aa', de: 'a', ar: 'تفاحة', exampleDe: 'der Apfel', tone: 'highlight' },
+            { mark: 'Bb', de: 'be', ar: 'كرة', exampleDe: 'der Ball' },
+            { mark: 'Cc', de: 'ce', speakDe: 'tse', ar: 'حاسوب', exampleDe: 'der Computer' },
+            { mark: 'Dd', de: 'de', ar: 'سقف', exampleDe: 'das Dach' },
+            { mark: 'Ee', de: 'e', ar: 'بيضة', exampleDe: 'das Ei', tone: 'highlight' },
+            { mark: 'Ff', de: 'ef', ar: 'سمكة', exampleDe: 'der Fisch' },
+            { mark: 'Gg', de: 'ge', ar: 'حديقة', exampleDe: 'der Garten' },
+            { mark: 'Hh', de: 'ha', ar: 'بيت', exampleDe: 'das Haus' },
+            { mark: 'Ii', de: 'i', ar: 'جزيرة', exampleDe: 'die Insel', tone: 'highlight' },
+            { mark: 'Jj', de: 'jot', ar: 'سنة', exampleDe: 'das Jahr' },
+            { mark: 'Kk', de: 'ka', ar: 'قطة', exampleDe: 'die Katze' },
+            { mark: 'Ll', de: 'el', ar: 'مصباح', exampleDe: 'die Lampe' },
+            { mark: 'Mm', de: 'em', ar: 'رجل', exampleDe: 'der Mann' },
+            { mark: 'Nn', de: 'en', ar: 'أنف', exampleDe: 'die Nase' },
+            { mark: 'Oo', de: 'o', ar: 'فاكهة', exampleDe: 'das Obst', tone: 'highlight' },
+            { mark: 'Pp', de: 'pe', ar: 'حديقة عامة', exampleDe: 'der Park' },
+            { mark: 'Qq', de: 'ku', ar: 'مربّع', exampleDe: 'das Quadrat' },
+            { mark: 'Rr', de: 'er', ar: 'راديو', exampleDe: 'das Radio' },
+            { mark: 'Ss', de: 'es', ar: 'شمس', exampleDe: 'die Sonne' },
+            { mark: 'Tt', de: 'te', ar: 'طاولة', exampleDe: 'der Tisch' },
+            { mark: 'Uu', de: 'u', ar: 'ساعة', exampleDe: 'die Uhr', tone: 'highlight' },
+            { mark: 'Vv', de: 'vau', speakDe: 'fau', ar: 'أب', exampleDe: 'der Vater' },
+            { mark: 'Ww', de: 'we', ar: 'ماء', exampleDe: 'das Wasser' },
+            { mark: 'Xx', de: 'ix', speakDe: 'iks', ar: 'إكسيليفون', exampleDe: 'das Xylophon' },
+            { mark: 'Yy', de: 'ypsilon', speakDe: 'Ypsilon', ar: 'يوغا', exampleDe: 'das Yoga' },
+            { mark: 'Zz', de: 'zett', speakDe: 'tset', ar: 'قطار', exampleDe: 'der Zug' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'اسم الحرف ليس صوته داخل الكلمة',
+          bodyAr:
+            'اسم الحرف [[v]] هو «فاو» (vau)، لكنه في [[Vater]] يُنطق كـ «ف»؛ واسم الحرف [[w]] هو «ڤه» (we) وهو في [[Wasser]] «ڤ». وفي [[Zug]] يُنطق [[z]] «تس». تعلّم الأسماء للتهجئة، وتعلّم الأصوات مع الكلمات.',
+        },
+      ],
     },
     {
-      titleAr: 'التهجئة',
+      icon: 'sparkles',
+      kickerDe: 'Umlaute und ß',
+      tone: 'highlight',
+      titleAr: 'الحروف الخاصة: [[ä]] و[[ö]] و[[ü]] و[[ß]]',
       bodyAr:
-        'تُستخدم التهجئة (Buchstabieren) لتوضيح الأسماء، خاصة عبر الهاتف: "Können Sie das buchstabieren?" (هل يمكنك تهجئتها؟).',
+        'هذه أربعة حروف إضافية لا مقابل لها في العربية. النقطتان فوق الحرف (Umlaut) تغيّران صوته، وقد تغيّران معنى الكلمة كلها. اضغط على كل حرف لتسمعه.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          ltr: true,
+          tone: 'highlight',
+          items: [
+            { mark: 'Ää', de: 'ä', ar: 'قريب من e', exampleDe: 'der Bär' },
+            { mark: 'Öö', de: 'ö', ar: 'e بشفتين مستديرتين', exampleDe: 'das Öl' },
+            { mark: 'Üü', de: 'ü', ar: 'i بشفتين مستديرتين', exampleDe: 'die Übung' },
+            { mark: 'ß', de: 'Eszett', ar: 'صوت «س»', exampleDe: 'die Straße' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'primary',
+          icon: 'compass',
+          titleAr: 'كيف تنطق ö وü؟',
+          bodyAr:
+            'لنطق [[ö]] قل [[e]] ثم دوِّر شفتيك كما تفعل عند قول «و» **دون أن يتغيّر الصوت**. ولنطق [[ü]] قل [[i]] وشفتاك مستديرتان بالطريقة نفسها. أما [[ä]] فيُنطق قريباً من [[e]].',
+        },
+        {
+          kind: 'table',
+          captionAr: 'النقطتان تغيّران المعنى',
+          wrap: true,
+          columns: [
+            { header: 'ohne Umlaut', lang: 'de' },
+            { header: 'المعنى', lang: 'ar' },
+            { header: 'mit Umlaut', lang: 'de', tone: 'highlight' },
+            { header: 'المعنى', lang: 'ar' },
+          ],
+          rows: [
+            ['schon', 'بالفعل', 'schön', 'جميل'],
+            ['zahlen', 'يدفع', 'zählen', 'يَعُدّ'],
+          ],
+        },
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'ß بعد صوت طويل',
+              subAr: 'الصوت قبله طويل أو مركّب (ei، au …)',
+              formula: 'طويل + ß',
+              tone: 'highlight',
+              items: [
+                { de: 'die Straße', ar: 'الشارع' },
+                { de: 'der Fuß', ar: 'القدم' },
+                { de: 'groß', ar: 'كبير' },
+                { de: 'heiß', ar: 'ساخن' },
+              ],
+            },
+            {
+              titleAr: 'ss بعد صوت قصير',
+              subAr: 'الصوت قبله قصير',
+              formula: 'قصير + ss',
+              tone: 'accent',
+              items: [
+                { de: 'das Wasser', ar: 'الماء' },
+                { de: 'er muss', ar: 'عليه أن' },
+                { de: 'der Fluss', ar: 'النهر' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'accent',
+          icon: 'alert',
+          titleAr: 'قواعد صغيرة عن ß',
+          bodyAr:
+            'يُنطق [[ß]] كحرف «س» المهموس، ولا يأتي **أبداً في أول الكلمة**. وفي سويسرا يُكتب [[ss]] دائماً بدلاً منه، فلا تستغرب إن رأيت [[Strasse]] هناك.',
+        },
+      ],
+    },
+    {
+      icon: 'phone',
+      kickerDe: 'Buchstabieren',
+      tone: 'primary',
+      titleAr: 'التهجئة: كيف تقول اسمك حرفاً حرفاً',
+      bodyAr:
+        'نستخدم التهجئة (Buchstabieren) لتوضيح الأسماء، خاصة عبر الهاتف وعند الحجز والتسجيل. نقرأ الحروف واحداً بعد الآخر بأسمائها، وإذا اختلط عليك حرفان متشابهان نقول اسماً لكل حرف.',
+      blocks: [
+        {
+          kind: 'examples',
+          titleAr: 'جمل التهجئة',
+          columns: 1,
+          items: [
+            { de: 'Wie schreibt man das?', ar: 'كيف تُكتب هذه الكلمة؟' },
+            { de: 'Können Sie das buchstabieren?', ar: 'هل يمكنك تهجئتها؟ (رسمي)', badge: 'Sie' },
+            { de: 'Kannst du das buchstabieren?', ar: 'هل يمكنك تهجئتها؟ (غير رسمي)', badge: 'du' },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'مثال: الاسم Müller',
+          wrap: true,
+          columns: [
+            { header: 'Buchstabe', lang: 'de', tone: 'primary' },
+            { header: 'wie …', lang: 'de' },
+          ],
+          rows: [
+            ['M', 'wie Martha'],
+            ['Ü', 'wie Übermut'],
+            ['L', 'wie Ludwig'],
+            ['L', 'wie Ludwig'],
+            ['E', 'wie Emil'],
+            ['R', 'wie Richard'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'جدولان للتهجئة، وكلاهما مستعمل',
+          bodyAr:
+            'الجدول التقليدي يستخدم أسماء أشخاص ([[A wie Anton]]، [[B wie Berta]]). وصدر في 2022 جدول رسمي جديد (DIN 5009) يستخدم أسماء مدن ([[A wie Aachen]]، [[B wie Berlin]]). كثيرون ما زالوا يقولون Anton وBerta، وإن سمعت اسماً لا تعرفه فاطلب منه أن يعيد الحرف.',
+        },
+      ],
     },
   ],
   examples: [
@@ -739,14 +907,191 @@ export const lessonPersonalpronomen: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'ضمائر الفاعل',
+      icon: 'users',
+      kickerDe: 'Personalpronomen',
+      tone: 'accent',
+      titleAr: 'ضمائر الفاعل ([[Personalpronomen]])',
       bodyAr:
-        'ich (أنا) — du (أنتَ/أنتِ، غير رسمي) — er (هو) — sie (هي) — es (هو/هي لغير العاقل حسب الجنس النحوي) — wir (نحن) — ihr (أنتم، جمع غير رسمي) — sie (هم/هن) — Sie (صيغة الاحترام، تُكتب دائماً بحرف كبير).',
+        'الضمير يحلّ محل الاسم ويقول من يقوم بالفعل. في الألمانية تسعة أشكال: المتكلم والمخاطب والغائب، في المفرد والجمع، وللمخاطب صيغة رسمية. اضغط على أي بطاقة لتسمع جملة بها.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'الأشخاص والعدد',
+          wrap: true,
+          columns: [
+            { header: 'الشخص', lang: 'ar' },
+            { header: 'Singular', lang: 'de', tone: 'accent' },
+            { header: 'Plural', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['المتكلم', 'ich', 'wir'],
+            ['المخاطب (غير رسمي)', 'du', 'ihr'],
+            ['الغائب', 'er / sie / es', 'sie'],
+            ['المخاطب (رسمي)', 'Sie', 'Sie'],
+          ],
+        },
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          items: [
+            { mark: 'ich', de: 'Ich lerne Deutsch.', ar: 'أنا', tone: 'accent' },
+            { mark: 'du', de: 'Du lernst Deutsch.', ar: 'أنتَ / أنتِ — غير رسمي', tone: 'primary' },
+            { mark: 'er', de: 'Er lernt Deutsch.', ar: 'هو', tone: 'der' },
+            { mark: 'sie', de: 'Sie lernt Deutsch.', ar: 'هي', tone: 'die' },
+            { mark: 'es', de: 'Es lernt Deutsch.', ar: 'ضمير المحايد (مثل das Kind)', tone: 'das' },
+            { mark: 'wir', de: 'Wir lernen Deutsch.', ar: 'نحن', tone: 'accent' },
+            { mark: 'ihr', de: 'Ihr lernt Deutsch.', ar: 'أنتم / أنتن — غير رسمي', tone: 'primary' },
+            { mark: 'sie', de: 'Sie wohnen in Köln.', ar: 'هم / هن', tone: 'plum' },
+            { mark: 'Sie', de: 'Wo wohnen Sie?', ar: 'حضرتك / حضراتكم — رسمي', tone: 'highlight' },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'du مقابل Sie',
+      icon: 'sparkles',
+      kickerDe: 'er · sie · es',
+      tone: 'primary',
+      titleAr: '[[er]] و[[sie]] و[[es]]: الضمير يتبع جنس الاسم',
       bodyAr:
-        'تُستخدم "du" مع الأصدقاء والعائلة والأطفال، بينما تُستخدم "Sie" (بحرف S كبير) في المواقف الرسمية مثل التحدث مع شخص غريب أو في بيئة العمل، وتُصرَّف الأفعال معها كما تُصرَّف مع "sie" (هم).',
+        'مثل العربية، تقول الألمانية «هو» للاسم المذكّر و«هي» للمؤنث حتى مع الأشياء، ولها جنس ثالث هو المحايد وضميره es. الجنس تحدّده أداة الاسم (der / die / das) وليس معنى الكلمة في العربية.',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            {
+              badge: 'der → er',
+              tone: 'der',
+              de: 'Der Tisch ist neu. **Er** ist groß.',
+              ar: 'الطاولة جديدة. هي كبيرة.',
+              noteAr: 'der Tisch مذكّر في الألمانية، مع أن «الطاولة» مؤنثة في العربية.',
+            },
+            {
+              badge: 'die → sie',
+              tone: 'die',
+              de: 'Die Lampe ist neu. **Sie** ist schön.',
+              ar: 'المصباح جديد. هو جميل.',
+              noteAr: 'die Lampe مؤنث في الألمانية، مع أن «المصباح» مذكّر في العربية.',
+            },
+            {
+              badge: 'das → es',
+              tone: 'das',
+              de: 'Das Buch ist neu. **Es** ist gut.',
+              ar: 'الكتاب جديد. هو جيد.',
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'alert',
+          titleAr: 'لا تعتمد على جنس الكلمة في العربية',
+          bodyAr:
+            'اسأل دائماً: ما أداة الاسم؟ [[der]] ← [[er]]، [[die]] ← [[sie]]، [[das]] ← [[es]]. لذلك تعلّم كل اسم مع أداته منذ الآن، وسنتعلم الأدوات بالتفصيل في درس «Artikel».',
+        },
+      ],
+    },
+    {
+      icon: 'message',
+      kickerDe: 'sie · sie · Sie',
+      tone: 'plum',
+      titleAr: 'ثلاث كلمات بالشكل نفسه: [[sie]] و[[sie]] و[[Sie]]',
+      bodyAr:
+        'تُكتب [[sie]] للمفردة المؤنثة (هي) وللجمع (هم / هن) بالشكل نفسه، وتُكتب [[Sie]] بحرف كبير للمخاطب الرسمي. الفرق يظهر في نهاية الفعل وفي الحرف الكبير.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: من المقصود؟',
+          modes: [
+            {
+              labelAr: 'هي',
+              captionAr: 'مفردة: الفعل ينتهي بـ -t.',
+              parts: [
+                { text: 'Sie', tone: 'die' },
+                { text: 'kommt', tone: 'primary' },
+                { text: 'aus Syrien.' },
+              ],
+            },
+            {
+              labelAr: 'هم / هن',
+              captionAr: 'جمع: الفعل ينتهي بـ -en.',
+              parts: [
+                { text: 'Sie', tone: 'plum' },
+                { text: 'kommen', tone: 'primary' },
+                { text: 'aus Syrien.' },
+              ],
+            },
+            {
+              labelAr: 'حضرتك (رسمي)',
+              captionAr: 'الفعل ينتهي بـ -en مثل «هم»، والحرف S كبير في كل مكان من الجملة.',
+              parts: [
+                { text: 'Kommen', tone: 'primary' },
+                { text: 'Sie', tone: 'highlight' },
+                { text: 'aus Syrien?' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'error',
+          icon: 'alert',
+          titleAr: 'في أول الجملة قد يلتبس الأمر',
+          bodyAr:
+            'كل جملة تبدأ بحرف كبير، فتبدو [[sie]] و[[Sie]] متشابهتين. هنا يحسم **الفعل** والسياق: [[Sie kommt]] تعني «هي تأتي»، أما [[Sie kommen]] فقد تعني «هم يأتون» أو «حضراتكم تأتون» حسب الموقف.',
+        },
+      ],
+    },
+    {
+      icon: 'compass',
+      kickerDe: 'du oder Sie?',
+      tone: 'highlight',
+      titleAr: '[[du]] أم [[Sie]]؟ اختر حسب الموقف',
+      bodyAr:
+        'العلاقة بين المتحدثين هي التي تحدّد الضمير. مع الأصدقاء والعائلة والأطفال نقول [[du]]، ومع الغرباء وفي المواقف الرسمية نقول [[Sie]]. ومع عدة أشخاص: [[ihr]] لمن نخاطبهم بـ du، و[[Sie]] لمن نخاطبهم بـ Sie.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'من تخاطب؟',
+          wrap: true,
+          columns: [
+            { header: 'الموقف', lang: 'ar' },
+            { header: 'Pronomen', lang: 'de', tone: 'accent' },
+            { header: 'Beispiel', lang: 'de' },
+          ],
+          rows: [
+            ['صديق أو فرد من العائلة أو طفل', 'du', 'Wie heißt du?'],
+            ['عدة أصدقاء أو أطفال', 'ihr', 'Wo wohnt ihr?'],
+            ['شخص غريب أو موظف أو طبيب', 'Sie', 'Wie heißen Sie?'],
+            ['عدة أشخاص في موقف رسمي', 'Sie', 'Woher kommen Sie?'],
+          ],
+          emphasisRows: [2, 3],
+        },
+        {
+          kind: 'compare',
+          titleAr: 'الفعل يتغيّر مع الضمير',
+          modes: [
+            {
+              labelAr: 'du — غير رسمي',
+              captionAr: 'مع du ينتهي الفعل بـ -st أو -t.',
+              parts: [{ text: 'Wie' }, { text: 'heißt', tone: 'primary' }, { text: 'du?', tone: 'accent' }],
+            },
+            {
+              labelAr: 'Sie — رسمي',
+              captionAr: 'مع Sie ينتهي الفعل بـ -en.',
+              parts: [{ text: 'Wie' }, { text: 'heißen', tone: 'primary' }, { text: 'Sie?', tone: 'highlight' }],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'success',
+          icon: 'check',
+          titleAr: 'إذا لم تكن متأكداً فابدأ بـ Sie',
+          bodyAr:
+            'استخدام [[du]] مع شخص غريب قد يبدو غير مهذَّب، أما [[Sie]] فلا يزعج أحداً. وعادةً يعرض عليك الطرف الأكبر سناً أو الأعلى مقاماً الانتقال إلى [[du]] متى أراد.',
+        },
+      ],
     },
   ],
   examples: [
@@ -781,7 +1126,7 @@ export const lessonPersonalpronomen: Lesson = {
           rows: [
             { label: 'ich', values: ['أنا'] },
             { label: 'du', values: ['أنتَ/أنتِ (غير رسمي)'] },
-            { label: 'er / sie / es', values: ['هو / هي / هو-هي (غير عاقل)'] },
+            { label: 'er / sie / es', values: ['هو / هي / ضمير المحايد — حسب جنس الاسم، أشخاصاً كان أو شيئاً'] },
             { label: 'wir', values: ['نحن'] },
             { label: 'ihr', values: ['أنتم (جمع، غير رسمي)'] },
             { label: 'sie', values: ['هم/هن'] },

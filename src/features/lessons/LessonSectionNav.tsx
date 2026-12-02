@@ -10,8 +10,6 @@ export interface LessonSectionLink {
 
 interface LessonSectionNavProps {
   sections: LessonSectionLink[]
-  /** `bar` — scrolling chips under the header (phones/tablets). `rail` — sticky list beside the content (large screens). */
-  variant: 'bar' | 'rail'
 }
 
 /** Which section heading is currently nearest the top of the viewport. Falls back to the first section where IntersectionObserver is unavailable (jsdom). */
@@ -48,53 +46,26 @@ function useActiveSection(ids: string[]): string | undefined {
 }
 
 /**
- * "In this lesson" — jump links to each section, marking the one in view. Render the `bar`
- * variant above the lesson body and the `rail` variant in a sticky side column; each
- * variant hides itself at the breakpoint where the other takes over.
+ * "In this lesson" — a floating bar of jump chips under the header, marking the section in view. It is a bar, not a
+ * column: the page keeps one sidebar (the navigation) and gives the whole width to the lesson.
  */
-export function LessonSectionNav({ sections, variant }: LessonSectionNavProps) {
+export function LessonSectionNav({ sections }: LessonSectionNavProps) {
   const active = useActiveSection(sections.map((section) => section.id))
 
-  if (variant === 'bar') {
-    return (
-      <nav
-        aria-label="أقسام الدرس"
-        className="sticky top-(--header-h) z-10 -mx-4 border-b border-border bg-bg/95 backdrop-blur lg:hidden"
-      >
-        <ul className="flex gap-2 overflow-x-auto px-4 py-2.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {sections.map((section) => (
-            <li key={section.id} className="shrink-0">
-              <a
-                href={`#${section.id}`}
-                aria-current={active === section.id ? 'location' : undefined}
-                className={cn(
-                  'block rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors',
-                  active === section.id ? 'bg-ink text-bg' : 'bg-surface-sunken text-ink-muted hover:text-ink',
-                )}
-              >
-                {section.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
-
   return (
-    <nav aria-label="أقسام الدرس" className="sticky top-8 hidden self-start lg:block">
-      <p dir="rtl" className="mb-3 text-sm font-bold text-ink">
-        في هذا الدرس
-      </p>
-      <ul dir="rtl" className="space-y-0.5 border-s-2 border-rail">
+    <nav
+      aria-label="أقسام الدرس"
+      className="sticky top-[calc(var(--header-h)+0.5rem)] z-10 rounded-full border border-border bg-surface/90 shadow-md backdrop-blur"
+    >
+      <ul className="flex gap-1.5 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {sections.map((section) => (
-          <li key={section.id}>
+          <li key={section.id} className="shrink-0">
             <a
               href={`#${section.id}`}
               aria-current={active === section.id ? 'location' : undefined}
               className={cn(
-                '-ms-0.5 block border-s-2 py-1.5 ps-4 text-sm transition-colors',
-                active === section.id ? 'border-accent font-bold text-ink' : 'border-transparent text-ink-muted hover:text-ink',
+                'block rounded-full px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors',
+                active === section.id ? 'bg-accent text-accent-foreground' : 'text-ink-muted hover:bg-surface-sunken hover:text-ink',
               )}
             >
               {section.label}

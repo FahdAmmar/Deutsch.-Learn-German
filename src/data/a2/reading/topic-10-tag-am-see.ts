@@ -10,14 +10,14 @@ export const readingTagAmSee: ReadingText = {
   estimatedMinutes: 5,
   paragraphs: [
     {
-      de: 'Am Sonntag war das Wetter endlich wieder schön. Meine Freunde und ich sind früh zum See gefahren.',
-      ar: 'يوم الأحد كان الطقس جميلًا أخيرًا من جديد. ذهبتُ أنا وأصدقائي باكرًا إلى البحيرة.',
-      sentencesAr: ['يوم الأحد كان الطقس جميلًا أخيرًا من جديد.', 'ذهبتُ أنا وأصدقائي باكرًا إلى البحيرة.'],
+      de: 'Am Sonntag war das Wetter endlich wieder schön. Meine Freunde und ich sind früh zum See gefahren. Am Ufer des Sees haben wir einen schönen Platz gefunden.',
+      ar: 'يوم الأحد كان الطقس جميلًا أخيرًا من جديد. ذهبتُ أنا وأصدقائي باكرًا إلى البحيرة. وجدنا على ضفة البحيرة مكانًا جميلًا.',
+      sentencesAr: ['يوم الأحد كان الطقس جميلًا أخيرًا من جديد.', 'ذهبتُ أنا وأصدقائي باكرًا إلى البحيرة.', 'وجدنا على ضفة البحيرة مكانًا جميلًا.'],
     },
     {
-      de: 'Wir haben etwas zu essen mitgebracht: Brot, Obst, Salat und viel Wasser. Die Sonne hat stark geschienen, deshalb haben wir einen Sonnenschirm aufgestellt.',
-      ar: 'أحضرنا معنا شيئًا للأكل: خبزًا وفاكهة وسلطة وكثيرًا من الماء. كانت الشمس قوية، ولذلك نصبنا مظلة شمسية.',
-      sentencesAr: ['أحضرنا معنا شيئًا للأكل: خبزًا وفاكهة وسلطة وكثيرًا من الماء.', 'كانت الشمس قوية، ولذلك نصبنا مظلة شمسية.'],
+      de: 'Wir haben etwas zu essen mitgebracht: Brot, Obst, Salat und viel Wasser. Die Sonne hat stark geschienen, deshalb haben wir einen großen Sonnenschirm aufgestellt.',
+      ar: 'أحضرنا معنا شيئًا للأكل: خبزًا وفاكهة وسلطة وكثيرًا من الماء. كانت الشمس قوية، ولذلك نصبنا مظلة شمسية كبيرة.',
+      sentencesAr: ['أحضرنا معنا شيئًا للأكل: خبزًا وفاكهة وسلطة وكثيرًا من الماء.', 'كانت الشمس قوية، ولذلك نصبنا مظلة شمسية كبيرة.'],
     },
     {
       de: 'Das Wasser war ziemlich kalt, aber wir sind trotzdem geschwommen. Danach haben wir uns in die Sonne gelegt.',
@@ -30,9 +30,9 @@ export const readingTagAmSee: ReadingText = {
       sentencesAr: ['بعد الظهر لعبنا الكرة الطائرة وضحكنا كثيرًا.', 'وللأسف أضاع صديقي باول هاتفه في الماء.'],
     },
     {
-      de: 'Am Abend waren wir müde, aber glücklich. Wir sind mit dem Bus nach Hause gefahren und haben gleich geschlafen.',
-      ar: 'في المساء كنا متعبين لكن سعداء. عدنا إلى البيت بالحافلة ونمنا فورًا.',
-      sentencesAr: ['في المساء كنا متعبين لكن سعداء.', 'عدنا إلى البيت بالحافلة ونمنا فورًا.'],
+      de: 'Am Abend waren wir müde, aber glücklich. Wir sind mit dem Bus nach Hause gefahren und haben gleich geschlafen. Wir würden gern bald wieder zum See fahren.',
+      ar: 'في المساء كنا متعبين لكن سعداء. عدنا إلى البيت بالحافلة ونمنا فورًا. ونودّ أن نعود إلى البحيرة قريبًا.',
+      sentencesAr: ['في المساء كنا متعبين لكن سعداء.', 'عدنا إلى البيت بالحافلة ونمنا فورًا.', 'ونودّ أن نعود إلى البحيرة قريبًا.'],
     },
   ],
 }

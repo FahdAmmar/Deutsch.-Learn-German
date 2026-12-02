@@ -10,9 +10,9 @@ export const readingMuellTrennen: ReadingText = {
   estimatedMinutes: 5,
   paragraphs: [
     {
-      de: 'Viele Menschen sagen, dass die Deutschen den Müll sehr genau trennen. Das stimmt: In fast jedem Haus stehen mehrere Mülltonnen.',
-      ar: 'يقول كثيرون إن الألمان يفرزون النفايات بدقة شديدة. وهذا صحيح: في كل بيت تقريبًا عدة حاويات.',
-      sentencesAr: ['يقول كثيرون إن الألمان يفرزون النفايات بدقة شديدة.', 'وهذا صحيح: في كل بيت تقريبًا عدة حاويات.'],
+      de: 'Viele Menschen sagen, dass die Deutschen den Müll sehr genau trennen. Das stimmt: In fast jedem Haus stehen mehrere Mülltonnen. Wegen des Umweltschutzes ist das den Menschen wichtig.',
+      ar: 'يقول كثيرون إن الألمان يفرزون النفايات بدقة شديدة. وهذا صحيح: في كل بيت تقريبًا عدة حاويات. وبسبب حماية البيئة يُعدّ ذلك مهمًا للناس.',
+      sentencesAr: ['يقول كثيرون إن الألمان يفرزون النفايات بدقة شديدة.', 'وهذا صحيح: في كل بيت تقريبًا عدة حاويات.', 'وبسبب حماية البيئة يُعدّ ذلك مهمًا للناس.'],
     },
     {
       de: 'Die Mülltonnen haben in vielen Städten verschiedene Farben. In die blaue Tonne kommt Papier, in die gelbe Tonne kommen Verpackungen aus Plastik und Metall, und in die braune Tonne kommen Essensreste.',
@@ -30,9 +30,9 @@ export const readingMuellTrennen: ReadingText = {
       sentencesAr: ['مقابل كثير من الزجاجات والعلب يدفع المرء في السوبرماركت وديعة (Pfand)، مثلًا ٢٥ سنتًا.', 'وعندما يُعيد الزجاجات الفارغة يسترد المبلغ.', 'ولهذا توجد آلات تطبع قسيمة (Bon).'],
     },
     {
-      de: 'Am Anfang habe ich oft Fehler gemacht, weil ich nicht gewusst habe, welcher Müll wohin gehört. Heute ist es für mich normal. Ich finde es gut, dass die Menschen die Umwelt schützen.',
-      ar: 'في البداية ارتكبتُ أخطاء كثيرة لأنني لم أكن أعرف أيّ نفاية تذهب إلى أين. أما اليوم فالأمر عادي بالنسبة لي. وأرى أنه جيد أن الناس يحمون البيئة.',
-      sentencesAr: ['في البداية ارتكبتُ أخطاء كثيرة لأنني لم أكن أعرف أيّ نفاية تذهب إلى أين.', 'أما اليوم فالأمر عادي بالنسبة لي.', 'وأرى أنه جيد أن الناس يحمون البيئة.'],
+      de: 'Am Anfang habe ich oft Fehler gemacht, weil ich nicht gewusst habe, welcher Müll wohin gehört. Heute ist es für mich normal. Ich finde es gut, dass die Menschen die Umwelt schützen. Ich würde gern mehr über das Recycling lernen.',
+      ar: 'في البداية ارتكبتُ أخطاء كثيرة لأنني لم أكن أعرف أيّ نفاية تذهب إلى أين. أما اليوم فالأمر عادي بالنسبة لي. وأرى أنه جيد أن الناس يحمون البيئة. وأودّ أن أتعلّم أكثر عن إعادة التدوير.',
+      sentencesAr: ['في البداية ارتكبتُ أخطاء كثيرة لأنني لم أكن أعرف أيّ نفاية تذهب إلى أين.', 'أما اليوم فالأمر عادي بالنسبة لي.', 'وأرى أنه جيد أن الناس يحمون البيئة.', 'وأودّ أن أتعلّم أكثر عن إعادة التدوير.'],
     },
   ],
 }

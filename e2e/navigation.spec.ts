@@ -18,7 +18,6 @@ const ROUTES: ReadonlyArray<{ path: string; heading: RegExp | string }> = [
   { path: '/practice/writing/a1-write-01-einladung', heading: 'دعوة صديق إلى عيد ميلادك' },
   { path: '/practice/exam', heading: 'تدريب بنمط الامتحان' },
   { path: '/practice/exam/a1-lesen-1', heading: 'القراءة A1: لافتات ورسائل وإعلانات' },
-  { path: '/pronunciation', heading: 'تدريب النطق' },
   { path: '/my-text/weak-words', heading: 'لا توجد كلمات صعبة الآن' },
   { path: '/progress', heading: 'التقدّم' },
   { path: '/settings', heading: 'الإعدادات' },

@@ -1,0 +1,55 @@
+/*
+ * Illustration styling. Every scene in `components/art` is drawn from plain shapes and takes all of its colour
+ * from these classes, so one set of scenes works in both themes and the learner can change nothing by accident:
+ * outlines and paper stay fixed (a sticker look), fills come from the spot colours in tokens.css.
+ *
+ * `hue-*` picks the scene's main colour (`k-main`) and its soft backdrop (`k-soft`); the other fills are fixed
+ * accents, so a scene never turns into one flat colour.
+ */
+@layer components {
+  .hue-teal { --h: var(--spot-teal); --hs: var(--spot-teal-soft); }
+  .hue-violet { --h: var(--spot-violet); --hs: var(--spot-violet-soft); }
+  .hue-marigold { --h: var(--spot-marigold); --hs: var(--spot-marigold-soft); }
+  .hue-coral { --h: var(--spot-coral); --hs: var(--spot-coral-soft); }
+  .hue-sky { --h: var(--spot-sky); --hs: var(--spot-sky-soft); }
+  .hue-rose { --h: var(--spot-rose); --hs: var(--spot-rose-soft); }
+  .hue-leaf { --h: var(--spot-leaf); --hs: var(--spot-leaf-soft); }
+
+  .art { overflow: visible; }
+  .art .ln { stroke: var(--ill-line); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .art .no { fill: none; }
+  .art .k-main { fill: var(--h); }
+  .art .k-soft { fill: var(--hs); }
+  .art .k-teal { fill: var(--spot-teal); }
+  .art .k-violet { fill: var(--spot-violet); }
+  .art .k-gold { fill: var(--spot-marigold); }
+  .art .k-coral { fill: var(--spot-coral); }
+  .art .k-sky { fill: var(--spot-sky); }
+  .art .k-rose { fill: var(--spot-rose); }
+  .art .k-leaf { fill: var(--spot-leaf); }
+  .art .k-paper { fill: var(--ill-paper); }
+  .art .k-ink { fill: var(--ill-ink); }
+  .art .bl { stroke: var(--ill-bg-line); }
+  .art .st-leaf { stroke: var(--spot-leaf); }
+  .art .st-sky { stroke: var(--spot-sky); }
+  .art .st-gold { stroke: var(--spot-marigold); }
+  .art .tx {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-anchor: middle;
+    fill: var(--ill-line);
+    direction: ltr;
+  }
+  .art .tx-paper { fill: var(--ill-paper); }
+}
+
+/* A gentle bob for the one illustration on a screen that is allowed to move (reduced-motion turns it off). */
+@keyframes art-bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@utility art-bob {
+  animation: art-bob 4.5s ease-in-out infinite;
+}

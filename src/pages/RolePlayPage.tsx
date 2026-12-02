@@ -46,7 +46,7 @@ export default function RolePlayPage() {
           <div dir="rtl" className="space-y-4 p-5 sm:p-6">
             <h2 className="font-sans text-xl font-bold text-ink">من تريد أن تكون؟</h2>
             <p className="text-ink-muted">
-              ستجيب عن جمل دورك بالألمانية: كتابةً أو بصوتك. وتُقارن إجابتك بالجملة الصحيحة كلمةً كلمة.
+              ستجيب عن جمل دورك بالألمانية: كتابةً. وتُقارن إجابتك بالجملة الصحيحة كلمةً كلمة.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {roles.map((candidate) => (

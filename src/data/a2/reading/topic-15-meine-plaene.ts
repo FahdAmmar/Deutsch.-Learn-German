@@ -25,14 +25,14 @@ export const readingMeinePlaene: ReadingText = {
       sentencesAr: ['كما سأحصل على رخصة قيادة لأصل إلى العمل أسرع.', 'سيكون الامتحان غاليًا، لكنني أدّخر منذ شهور.'],
     },
     {
-      de: 'Im Sommer werde ich meine Familie besuchen. Wir werden zusammen ans Meer fahren, und ich werde viele Fotos machen. Das wird sicher wunderschön.',
-      ar: 'في الصيف سأزور عائلتي. سنسافر معًا إلى البحر، وسألتقط صورًا كثيرة. سيكون ذلك رائعًا بالتأكيد.',
-      sentencesAr: ['في الصيف سأزور عائلتي.', 'سنسافر معًا إلى البحر، وسألتقط صورًا كثيرة.', 'سيكون ذلك رائعًا بالتأكيد.'],
+      de: 'Am Anfang des Sommers werde ich meine Familie besuchen. Wir werden zusammen ans Meer fahren, und ich werde viele Fotos machen. Das wird sicher wunderschön.',
+      ar: 'في بداية الصيف سأزور عائلتي. سنسافر معًا إلى البحر، وسألتقط صورًا كثيرة. سيكون ذلك رائعًا بالتأكيد.',
+      sentencesAr: ['في بداية الصيف سأزور عائلتي.', 'سنسافر معًا إلى البحر، وسألتقط صورًا كثيرة.', 'سيكون ذلك رائعًا بالتأكيد.'],
     },
     {
-      de: 'Natürlich weiß ich nicht, ob alles klappen wird. Aber ich glaube, dass man mit Geduld viel erreichen kann. Ich werde nicht aufgeben.',
-      ar: 'بالطبع لا أعرف إن كان كل شيء سينجح. لكنني أؤمن بأن المرء يستطيع بالصبر أن يحقق الكثير. لن أستسلم.',
-      sentencesAr: ['بالطبع لا أعرف إن كان كل شيء سينجح.', 'لكنني أؤمن بأن المرء يستطيع بالصبر أن يحقق الكثير.', 'لن أستسلم.'],
+      de: 'Natürlich weiß ich nicht, ob alles klappen wird. Ein bisschen Glück wäre auch schön. Aber ich glaube, dass man mit Geduld viel erreichen kann. Ich werde nicht aufgeben.',
+      ar: 'بالطبع لا أعرف إن كان كل شيء سينجح. وقليل من الحظ سيكون جميلًا أيضًا. لكنني أؤمن بأن المرء يستطيع بالصبر أن يحقق الكثير. لن أستسلم.',
+      sentencesAr: ['بالطبع لا أعرف إن كان كل شيء سينجح.', 'وقليل من الحظ سيكون جميلًا أيضًا.', 'لكنني أؤمن بأن المرء يستطيع بالصبر أن يحقق الكثير.', 'لن أستسلم.'],
     },
   ],
 }

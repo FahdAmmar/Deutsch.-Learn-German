@@ -41,8 +41,9 @@ function renderText(text: string, colorArticles: boolean | undefined) {
 }
 
 /**
- * A sentence (or conversation line) as a button, with a three-dot marker under
- * each phrase that has a grammar hint ("zur Arbeit", "dem Frühstück").
+ * A sentence (or conversation line) as a button, with a tinted, dotted underline
+ * under each phrase that has a grammar hint ("zur Arbeit", "dem Frühstück"), in the
+ * colour of its rule.
  *
  * - Mouse: hovering a marked phrase shows why; clicking still reads the sentence.
  * - Touch: tapping a marked phrase shows or hides the hint (it does not start the audio).
@@ -139,12 +140,14 @@ function HintedButton({ text, colorArticles, hints, onFocus, onBlur, ...buttonPr
         {parts.map((part, position) => {
           if (part.type === 'text') return <Fragment key={position}>{renderText(part.text, colorArticles)}</Fragment>
 
-          const index = hints.indexOf(part.hint)
+          const hint = part.hint
+          const index = hints.indexOf(hint)
           return (
             <span
               key={position}
               data-hint-owner={owner}
-              className="hint-dots"
+              data-topic={hint.topic}
+              className="hint-mark"
               onPointerDown={(event: PointerEvent<HTMLSpanElement>) => {
                 pointerType.current = event.pointerType || 'mouse'
               }}

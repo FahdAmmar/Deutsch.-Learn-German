@@ -44,8 +44,10 @@ describe('vercel.json', () => {
     expect(headerValue('Content-Security-Policy'), `expected script-src to contain ${hash}`).toContain(hash)
   })
 
-  it('keeps the microphone available to the app (speech recognition)', () => {
-    expect(headerValue('Permissions-Policy')).toContain('microphone=(self)')
+  it('keeps the microphone and the camera shut: the app takes no voice or video input', () => {
+    const policy = headerValue('Permissions-Policy')
+    expect(policy).toContain('microphone=()')
+    expect(policy).toContain('camera=()')
   })
 
   it('serves index.html for app routes but never for assets or files', () => {

@@ -20,6 +20,7 @@ export default function GrammarPage() {
   return (
     <div className="space-y-8 pb-6">
       <PageHeader
+        art={{ scene: 'grammar', hue: 'violet' }}
         title="القواعد"
         description={`خارطة طريق متسلسلة من A1 إلى B2 — ${getRoadmapEntries().length} قاعدة، مرتّبة بالترتيب الذي يُنصح بدراستها به.`}
       />

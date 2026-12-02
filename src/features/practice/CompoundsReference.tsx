@@ -2,7 +2,7 @@ import { ChevronDown } from 'lucide-react'
 
 import { ArticleText } from '@/components/ui'
 import { COMPOUNDS } from '@/data/compounds'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 
 /**
  * Compound nouns taken apart: each row shows the two parts with their articles and the compound they

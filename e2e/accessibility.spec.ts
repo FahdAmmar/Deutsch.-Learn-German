@@ -16,7 +16,6 @@ const PAGES = [
   '/practice/writing/a1-write-01-einladung',
   '/practice/exam',
   '/practice/exam/a1-lesen-1',
-  '/pronunciation',
   '/progress',
   '/review',
   '/settings',

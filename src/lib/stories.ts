@@ -47,6 +47,7 @@ function buildDialogueStory(dialogue: Dialogue): Story {
     titleAr: dialogue.titleAr,
     register: dialogue.register,
     lessonId: dialogue.lessonId,
+    moduleId: dialogue.moduleId,
     image: dialogue.image,
     blocks,
     segments,

@@ -32,6 +32,7 @@ export default function HardWordsPage() {
   return (
     <div className="space-y-8 pb-6">
       <PageHeader
+        art={{ scene: 'cards', hue: 'coral' }}
         title="كلماتي الصعبة"
         description="الكلمات التي تخطئ فيها مراراً في المراجعة والتمارين والإملاء. تخرج الكلمة من القائمة وحدها حين تُجيب عنها صحيحاً."
       />

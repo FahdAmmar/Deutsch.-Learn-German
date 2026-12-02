@@ -36,6 +36,7 @@ export default function WeakWordsPage() {
     return (
       <EmptyState
         icon={SearchCheck}
+        as="h1"
         title="لا توجد كلمات صعبة الآن"
         action={
           <Link to="/my-text" className={primaryLinkClass}>

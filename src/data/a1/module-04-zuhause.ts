@@ -16,14 +16,180 @@ export const lessonWohnung: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'لماذا المنزل بوّابة لأصعب قواعد الألمانية؟',
+      icon: 'home',
+      kickerDe: 'Die Zimmer',
+      tone: 'accent',
+      titleAr: 'غرف البيت',
       bodyAr:
-        'تسعة حروف جر مثل in وauf وunter تُغيّر حالتها النحوية حسب سؤال بسيط: هل تصف الجملة مكاناً ثابتاً (Wo؟) أم حركة واتجاهاً (Wohin؟). عندما تصف موقعاً ثابتاً بلا حركة تستخدم حالة الجر Dativ، وعندما تصف حركة نحو وجهة تستخدم حالة النصب Akkusativ. لا مكان أفضل من المنزل لفهم هذا الفرق بصرياً: "Die Lampe ist auf dem Tisch" (المصباح على الطاولة، بلا حركة، Dativ) مقابل "Ich stelle die Lampe auf den Tisch" (أضع المصباح على الطاولة، حركة، Akkusativ).',
+        'نتعلم كل غرفة مع أداتها، فاللون يدلّ على الجنس. اضغط على أي بطاقة لتسمع الكلمة مع أداتها.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          ltr: true,
+          items: [
+            { mark: 'das', de: 'Wohnzimmer', speakDe: 'das Wohnzimmer', ar: 'غرفة المعيشة', tone: 'das' },
+            { mark: 'das', de: 'Schlafzimmer', speakDe: 'das Schlafzimmer', ar: 'غرفة النوم', tone: 'das' },
+            { mark: 'das', de: 'Badezimmer', speakDe: 'das Badezimmer', ar: 'الحمام', tone: 'das' },
+            { mark: 'das', de: 'Esszimmer', speakDe: 'das Esszimmer', ar: 'غرفة الطعام', tone: 'das' },
+            { mark: 'das', de: 'Arbeitszimmer', speakDe: 'das Arbeitszimmer', ar: 'غرفة المكتب', tone: 'das' },
+            { mark: 'die', de: 'Küche', speakDe: 'die Küche', ar: 'المطبخ', tone: 'die' },
+            { mark: 'der', de: 'Flur', speakDe: 'der Flur', ar: 'الممر / المدخل', tone: 'der' },
+            { mark: 'der', de: 'Balkon', speakDe: 'der Balkon', ar: 'الشرفة', tone: 'der' },
+            { mark: 'der', de: 'Garten', speakDe: 'der Garten', ar: 'الحديقة', tone: 'der' },
+            { mark: 'der', de: 'Keller', speakDe: 'der Keller', ar: 'القبو', tone: 'der' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'primary',
+          icon: 'lightbulb',
+          titleAr: 'كل كلمة تنتهي بـ -zimmer محايدة',
+          bodyAr:
+            'جنس الكلمة المركّبة يتبع **آخر كلمة فيها** دائماً. وبما أن [[das Zimmer]] محايدة، فكل غرفة اسمها ينتهي بـ [[-zimmer]] محايدة: [[das Wohnzimmer]]، [[das Schlafzimmer]]، [[das Arbeitszimmer]]. أما الغرف الأخرى فلها أجناس مختلفة، فاحفظ أداتها: [[die Küche]]، [[der Flur]]، [[der Keller]].',
+        },
+      ],
     },
     {
-      titleAr: 'أغلب الغرف محايدة الجنس',
+      icon: 'home',
+      kickerDe: 'Die Möbel',
+      tone: 'primary',
+      titleAr: 'أثاث البيت',
+      bodyAr: 'وهذه أشياء نراها في الغرف. انظر إلى الجمع تحت كل كلمة.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          ltr: true,
+          items: [
+            { mark: 'der', de: 'Tisch', speakDe: 'der Tisch', ar: 'الطاولة', exampleDe: 'die Tische', tone: 'der' },
+            { mark: 'der', de: 'Stuhl', speakDe: 'der Stuhl', ar: 'الكرسي', exampleDe: 'die Stühle', tone: 'der' },
+            { mark: 'der', de: 'Schrank', speakDe: 'der Schrank', ar: 'الخزانة', exampleDe: 'die Schränke', tone: 'der' },
+            { mark: 'der', de: 'Fernseher', speakDe: 'der Fernseher', ar: 'التلفاز', exampleDe: 'die Fernseher', tone: 'der' },
+            { mark: 'der', de: 'Kühlschrank', speakDe: 'der Kühlschrank', ar: 'الثلاجة', exampleDe: 'die Kühlschränke', tone: 'der' },
+            { mark: 'das', de: 'Bett', speakDe: 'das Bett', ar: 'السرير', exampleDe: 'die Betten', tone: 'das' },
+            { mark: 'das', de: 'Sofa', speakDe: 'das Sofa', ar: 'الأريكة', exampleDe: 'die Sofas', tone: 'das' },
+            { mark: 'das', de: 'Regal', speakDe: 'das Regal', ar: 'الرف', exampleDe: 'die Regale', tone: 'das' },
+            { mark: 'das', de: 'Fenster', speakDe: 'das Fenster', ar: 'النافذة', exampleDe: 'die Fenster', tone: 'das' },
+            { mark: 'die', de: 'Lampe', speakDe: 'die Lampe', ar: 'المصباح', exampleDe: 'die Lampen', tone: 'die' },
+            { mark: 'die', de: 'Tür', speakDe: 'die Tür', ar: 'الباب', exampleDe: 'die Türen', tone: 'die' },
+          ],
+        },
+      ],
+    },
+    {
+      icon: 'compass',
+      kickerDe: 'Wechselpräpositionen',
+      tone: 'highlight',
+      titleAr: 'تسعة حروف جر لوصف مكان الأشياء',
       bodyAr:
-        'لاحظ النمط: أغلب أسماء الغرف المنتهية بـ -zimmer محايدة الجنس (das) لأن das Zimmer نفسها محايدة — مثل das Wohnzimmer وdas Schlafzimmer وdas Badezimmer. هذا النمط يسهّل عليك تخمين جنس أي كلمة مركّبة جديدة تنتهي بـ -zimmer.',
+        'هذه [[Wechselpräpositionen]] التسعة تصف أين يوجد الشيء. بعدها يأتي الاسم بحالة [[Dativ]] عندما نصف مكاناً ثابتاً. اضغط على أي بطاقة لتسمع الجملة.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          tone: 'highlight',
+          items: [
+            { mark: 'in', de: 'Das Bett steht im Schlafzimmer.', ar: 'في / داخل', tone: 'accent' },
+            { mark: 'an', de: 'Das Bild hängt an der Wand.', ar: 'عند / على سطح رأسي', tone: 'primary' },
+            { mark: 'auf', de: 'Die Lampe steht auf dem Regal.', ar: 'على سطح أفقي', tone: 'highlight' },
+            { mark: 'unter', de: 'Der Teppich liegt unter dem Tisch.', ar: 'تحت', tone: 'plum' },
+            { mark: 'über', de: 'Das Bild hängt über dem Sofa.', ar: 'فوق', tone: 'accent' },
+            { mark: 'vor', de: 'Der Stuhl steht vor dem Tisch.', ar: 'أمام', tone: 'primary' },
+            { mark: 'hinter', de: 'Der Balkon ist hinter dem Wohnzimmer.', ar: 'خلف', tone: 'highlight' },
+            { mark: 'neben', de: 'Das Sofa steht neben dem Regal.', ar: 'بجانب', tone: 'plum' },
+            { mark: 'zwischen', de: 'Der Tisch steht zwischen dem Sofa und dem Fenster.', ar: 'بين', tone: 'accent' },
+          ],
+        },
+      ],
+    },
+    {
+      icon: 'sparkles',
+      kickerDe: 'Wo? oder Wohin?',
+      tone: 'plum',
+      titleAr: '[[Wo?]] أم [[Wohin?]]: السؤال يحدد الحالة',
+      bodyAr:
+        'هذه الحروف التسعة هي الوحيدة التي تغيّر حالة الاسم بعدها. اسأل: هل الشيء **ثابت في مكانه** ([[Wo?]]) أم **يتحرك إلى وجهة** ([[Wohin?]])؟ الأول [[Dativ]]، والثاني [[Akkusativ]].',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: ثابت أم متحرك؟',
+          modes: [
+            {
+              labelAr: 'Wo? — مكان ثابت',
+              captionAr: 'بلا حركة: Dativ ← dem.',
+              parts: [
+                { text: 'Die Lampe' },
+                { text: 'ist', tone: 'primary' },
+                { text: 'auf', tone: 'accent' },
+                { text: 'dem', tone: 'success' },
+                { text: 'Tisch.' },
+              ],
+            },
+            {
+              labelAr: 'Wohin? — حركة نحو وجهة',
+              captionAr: 'حركة: Akkusativ ← den.',
+              parts: [
+                { text: 'Ich' },
+                { text: 'stelle', tone: 'primary' },
+                { text: 'die Lampe' },
+                { text: 'auf', tone: 'accent' },
+                { text: 'den', tone: 'highlight' },
+                { text: 'Tisch.' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'أداة التعريف بعد حرف الجر',
+          wrap: true,
+          columns: [
+            { header: 'الجنس', lang: 'ar' },
+            { header: 'Wo? — Dativ', lang: 'de', tone: 'success' },
+            { header: 'Wohin? — Akkusativ', lang: 'de', tone: 'highlight' },
+          ],
+          rows: [
+            ['مذكّر', 'auf **dem** Tisch', 'auf **den** Tisch'],
+            ['محايد', 'auf **dem** Bett', 'auf **das** Bett'],
+            ['مؤنث', 'an **der** Wand', 'an **die** Wand'],
+          ],
+        },
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'أفعال بلا حركة → Wo?',
+              subAr: 'ثابت في مكانه',
+              formula: 'Dativ',
+              tone: 'success',
+              items: [
+                { de: 'sein', ar: 'يكون / يوجد' },
+                { de: 'stehen', ar: 'يقف (شيء قائم)' },
+                { de: 'liegen', ar: 'يرقد (شيء مستلقٍ)' },
+              ],
+            },
+            {
+              titleAr: 'أفعال بحركة → Wohin?',
+              subAr: 'ينتقل إلى وجهة',
+              formula: 'Akkusativ',
+              tone: 'highlight',
+              items: [
+                { de: 'stellen', ar: 'يضع (قائماً)' },
+                { de: 'legen', ar: 'يضع (مستلقياً)' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'alert',
+          titleAr: 'الفعل يدلّك أيضاً',
+          bodyAr:
+            'أفعال مثل [[sein]] و[[stehen]] و[[liegen]] تأتي مع [[Dativ]] لأنها تصف مكاناً، وأفعال مثل [[stellen]] و[[legen]] تأتي مع [[Akkusativ]] لأنها تصف حركة. أما [[hängen]] فقد تأتي مع الحالتين حسب المعنى.',
+        },
+      ],
     },
   ],
   grammarTopics: [

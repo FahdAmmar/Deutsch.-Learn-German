@@ -70,7 +70,7 @@ describe('VocabularyPage — export and print', () => {
   async function captureDownload(act: () => Promise<void>): Promise<{ name: string; text: string }> {
     let blob: Blob | undefined
     let name = ''
-    vi.stubGlobal('URL', { ...URL, createObjectURL: (value: Blob) => ((blob = value), 'blob:vocabulary'), revokeObjectURL: vi.fn() })
+    vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL: (value: Blob) => ((blob = value), 'blob:vocabulary'), revokeObjectURL: vi.fn() }))
     const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
       name = this.download
     })

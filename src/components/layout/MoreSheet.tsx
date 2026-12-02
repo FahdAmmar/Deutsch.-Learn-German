@@ -2,6 +2,7 @@ import { X } from 'lucide-react'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 
+import { IconPlate } from '@/components/art'
 import { useDialogFocus } from '@/hooks/useDialogFocus'
 import { useDueCount } from '@/features/review/useDueCount'
 import { cn } from '@/lib/cn'
@@ -77,9 +78,7 @@ export function MoreSheet({ open, onClose }: MoreSheetProps) {
                         : 'border-border bg-bg-alt text-ink active:bg-surface-sunken',
                     )}
                   >
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-surface text-ink-muted">
-                      <item.icon size={19} aria-hidden="true" />
-                    </span>
+                    <IconPlate icon={item.icon} hue={item.hue} size="md" />
                     <span dir="rtl" className="min-w-0 flex-1 truncate text-[0.95rem] leading-snug">
                       {item.labelAr}
                     </span>

@@ -1,5 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
-import { BookOpen, BookText, Languages, Layers, LayoutDashboard, ListChecks, Mic, PenLine, Route, Settings, TrendingUp } from 'lucide-react'
+
+import type { Hue } from '@/components/art'
+import { BookOpen, BookText, Languages, Layers, LayoutDashboard, ListChecks, PenLine, Route, Settings, TrendingUp } from 'lucide-react'
 
 /** Items whose destination depends on the learner's progress rather than being a fixed route. */
 export type DynamicDestination = 'reading'
@@ -8,6 +10,8 @@ export interface NavItem {
   id: string
   labelAr: string
   icon: LucideIcon
+  /** The colour of the item's icon tile. */
+  hue: Hue
   /** Fixed route. Absent for dynamic items. */
   to?: string
   dynamic?: DynamicDestination
@@ -29,33 +33,32 @@ export interface NavGroup {
 export const NAV_GROUPS: NavGroup[] = [
   {
     id: 'today',
-    items: [{ id: 'dashboard', to: '/dashboard', labelAr: 'اليوم', icon: LayoutDashboard }],
+    items: [{ id: 'dashboard', to: '/dashboard', labelAr: 'اليوم', icon: LayoutDashboard, hue: 'marigold' }],
   },
   {
     id: 'learn',
     labelAr: 'تعلّم',
     items: [
-      { id: 'levels', to: '/levels', labelAr: 'المستويات', icon: Route },
-      { id: 'grammar', to: '/grammar', labelAr: 'القواعد', icon: BookOpen },
-      { id: 'vocabulary', to: '/vocabulary', labelAr: 'المفردات', icon: Languages },
+      { id: 'levels', to: '/levels', labelAr: 'المستويات', icon: Route, hue: 'teal' },
+      { id: 'grammar', to: '/grammar', labelAr: 'القواعد', icon: BookOpen, hue: 'violet' },
+      { id: 'vocabulary', to: '/vocabulary', labelAr: 'المفردات', icon: Languages, hue: 'coral' },
     ],
   },
   {
     id: 'practice',
     labelAr: 'تدريب',
     items: [
-      { id: 'review', to: '/review', labelAr: 'المراجعة', icon: Layers },
-      { id: 'reading', dynamic: 'reading', labelAr: 'القراءة', icon: BookText },
-      { id: 'practice', to: '/practice', labelAr: 'التمارين', icon: ListChecks },
-      { id: 'pronunciation', to: '/pronunciation', labelAr: 'النطق', icon: Mic },
-      { id: 'my-text', to: '/my-text', labelAr: 'نصوصي', icon: PenLine },
+      { id: 'review', to: '/review', labelAr: 'المراجعة', icon: Layers, hue: 'sky' },
+      { id: 'reading', dynamic: 'reading', labelAr: 'القراءة', icon: BookText, hue: 'rose' },
+      { id: 'practice', to: '/practice', labelAr: 'التمارين', icon: ListChecks, hue: 'leaf' },
+      { id: 'my-text', to: '/my-text', labelAr: 'نصوصي', icon: PenLine, hue: 'violet' },
     ],
   },
   {
     id: 'me',
     items: [
-      { id: 'progress', to: '/progress', labelAr: 'التقدّم', icon: TrendingUp },
-      { id: 'settings', to: '/settings', labelAr: 'الإعدادات', icon: Settings },
+      { id: 'progress', to: '/progress', labelAr: 'التقدّم', icon: TrendingUp, hue: 'marigold' },
+      { id: 'settings', to: '/settings', labelAr: 'الإعدادات', icon: Settings, hue: 'sky' },
     ],
   },
 ]

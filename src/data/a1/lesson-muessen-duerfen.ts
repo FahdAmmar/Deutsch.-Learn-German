@@ -20,29 +20,132 @@ export const lessonMuessenDuerfen: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'المشكلة: "لا يجب" بمعنيين',
+      icon: 'compass',
+      kickerDe: 'Das Problem',
+      tone: 'accent',
+      titleAr: 'المشكلة: «لا يجب» بمعنيين',
       bodyAr:
-        'بالعربية قد تعني "لا يجب أن تأتي" شيئين مختلفين: **ليس لازماً أن تأتي** (يمكنك أن تأتي أو لا)، أو **ممنوع أن تأتي**. الألمانية تفصل بينهما بفعلين مختلفين، وخلطهما يغيّر المعنى تماماً.',
+        'بالعربية قد تعني «لا يجب أن تأتي» شيئين مختلفين: **ليس لازماً أن تأتي**، أو **ممنوع أن تأتي**. الألمانية تفصل بينهما بفعلين مختلفين، وخلطهما يغيّر المعنى تماماً.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: أي فعل؟',
+          modes: [
+            {
+              labelAr: 'ليس لازماً',
+              captionAr: 'الأمر اختياري: لا أحد يطلب منك.',
+              parts: [
+                { text: 'Du', tone: 'accent' },
+                { text: 'musst', tone: 'success' },
+                { text: 'nicht', tone: 'highlight' },
+                { text: 'kommen.' },
+              ],
+            },
+            {
+              labelAr: 'ممنوع',
+              captionAr: 'هناك قاعدة أو أمر يمنعك.',
+              parts: [
+                { text: 'Du', tone: 'accent' },
+                { text: 'darfst', tone: 'error' },
+                { text: 'nicht', tone: 'highlight' },
+                { text: 'kommen.' },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'nicht müssen = ليس لازماً',
+      icon: 'book',
+      kickerDe: 'nicht müssen',
+      tone: 'success',
+      titleAr: '[[nicht müssen]] = ليس لازماً',
       bodyAr:
-        '**Du musst nicht kommen.** = ليس عليك أن تأتي (الأمر اختياري، لا أحد يطلب منك). نستعملها عندما لا يوجد إلزام: **Morgen ist Sonntag. Ich muss nicht arbeiten.** و**Der Eintritt ist kostenlos. Sie müssen nicht bezahlen.**',
+        'نستعملها عندما **لا يوجد إلزام**: يمكنك أن تفعل الشيء ويمكنك ألا تفعله.',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Du **musst nicht** kommen.', ar: 'ليس عليك أن تأتي. (اختياري)' },
+            { de: 'Morgen ist Sonntag. Ich **muss nicht** arbeiten.', ar: 'غداً الأحد. ليس عليّ أن أعمل.' },
+            { de: 'Der Eintritt ist kostenlos. Sie **müssen nicht** bezahlen.', ar: 'الدخول مجاني. ليس عليكم أن تدفعوا.' },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'nicht dürfen = ممنوع',
+      icon: 'book',
+      kickerDe: 'nicht dürfen',
+      tone: 'error',
+      titleAr: '[[nicht dürfen]] = ممنوع',
       bodyAr:
-        '**Du darfst nicht kommen.** = ممنوع عليك أن تأتي (هناك قاعدة أو أمر يمنعك). نستعملها للمنع: **Hier darf man nicht rauchen.** و**Im Museum darfst du nicht fotografieren.**',
+        'نستعملها **للمنع**: هناك قاعدة أو أمر يمنعك من الفعل.',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Du **darfst nicht** kommen.', ar: 'ممنوع عليك أن تأتي.' },
+            { de: 'Hier **darf man nicht** rauchen.', ar: 'ممنوع التدخين هنا.' },
+            { de: 'Im Museum **darfst du nicht** fotografieren.', ar: 'ممنوع التصوير في المتحف.' },
+          ],
+        },
+      ],
     },
     {
+      icon: 'hash',
+      kickerDe: 'Im Überblick',
+      tone: 'primary',
       titleAr: 'جدول سريع',
       bodyAr:
-        '**Ich muss** = أنا مضطر (واجب). **Ich muss nicht** = لست مضطراً (اختياري). **Ich darf** = مسموح لي. **Ich darf nicht** = ممنوع عليّ. تذكّر: nicht **müssen** ليست عكس müssen بمعنى "ممنوع"؛ عكس "مسموح" هو nicht dürfen.',
+        'تذكّر: [[nicht müssen]] ليست عكس [[müssen]] بمعنى «ممنوع». فعكس «مسموح» هو [[nicht dürfen]].',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'أربع صيغ وأربعة معانٍ',
+          wrap: true,
+          columns: [
+            { header: 'Satz', lang: 'de', tone: 'primary' },
+            { header: 'المعنى', lang: 'ar' },
+          ],
+          rows: [
+            ['Ich muss.', 'أنا مضطر (واجب)'],
+            ['Ich muss nicht.', 'لست مضطراً (اختياري)'],
+            ['Ich darf.', 'مسموح لي'],
+            ['Ich darf nicht.', 'ممنوع عليّ'],
+          ],
+          emphasisRows: [1, 3],
+        },
+      ],
     },
     {
+      icon: 'message',
+      kickerDe: 'Fragen und Antworten',
+      tone: 'highlight',
       titleAr: 'الأسئلة والأجوبة',
       bodyAr:
-        '**Muss ich bezahlen؟** — **Nein, Sie müssen nicht.** (لا، ليس عليك) أو **Ja, Sie müssen.** **Darf ich hier parken؟** — **Nein, das dürfen Sie nicht.** (لا، ممنوع) أو **Ja, das dürfen Sie.** وعلى اللافتات تجد **verboten** (ممنوع) و**erlaubt** (مسموح): Rauchen verboten.',
+        'نسأل بـ [[Muss ich …?]] و[[Darf ich …?]]، ونجيب بـ [[müssen]] أو [[dürfen]] نفسه. وعلى اللافتات تجد [[verboten]] و[[erlaubt]].',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Muss ich bezahlen?', ar: 'هل عليّ أن أدفع؟', badge: 'Frage' },
+            { de: 'Nein, Sie **müssen nicht**.', ar: 'لا، ليس عليك. / Ja, Sie müssen.', badge: 'Antwort', tone: 'success' },
+            { de: 'Darf ich hier parken?', ar: 'هل يمكنني أن أركن هنا؟', badge: 'Frage' },
+            { de: 'Nein, das **dürfen** Sie **nicht**.', ar: 'لا، ممنوع. / Ja, das dürfen Sie.', badge: 'Antwort', tone: 'error' },
+          ],
+        },
+        {
+          kind: 'tileGrid',
+          columns: 2,
+          items: [
+            { mark: 'erlaubt', de: 'Parken erlaubt.', ar: 'مسموح', tone: 'success' },
+            { mark: 'verboten', de: 'Rauchen verboten.', ar: 'ممنوع', tone: 'error' },
+          ],
+        },
+      ],
     },
   ],
   examples: [

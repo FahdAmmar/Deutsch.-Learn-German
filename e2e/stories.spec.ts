@@ -18,7 +18,7 @@ test.describe('the study plan', () => {
     const dialog = page.getByRole('dialog', { name: 'خطة الدراسة' })
     await expect(dialog.getByRole('navigation', { name: 'خطة الدراسة من A1 إلى A2' })).toBeVisible()
     // The step being read is marked.
-    await expect(dialog.getByRole('link', { current: 'step' })).toContainText('Alphabet')
+    await expect(dialog.locator('a[aria-current="step"]')).toContainText('Alphabet')
     await page.keyboard.press('Escape')
     await expect(dialog).toHaveCount(0)
   })

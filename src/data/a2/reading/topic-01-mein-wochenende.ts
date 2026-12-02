@@ -25,9 +25,9 @@ export const readingMeinWochenende: ReadingText = {
       sentencesAr: ['شربنا هناك كاكاو ساخناً وتحدّثنا طويلاً.', 'للأسف كان الطقس سيئاً، لذلك لم نذهب للتنزّه.'],
     },
     {
-      de: 'Am Abend bin ich müde nach Hause gekommen. Ich habe noch einen Film gesehen und bin um elf Uhr eingeschlafen.',
-      ar: 'في المساء عدتُ إلى البيت متعباً. شاهدتُ فيلماً أيضاً ونمتُ في الساعة الحادية عشرة.',
-      sentencesAr: ['في المساء عدتُ إلى البيت متعباً.', 'شاهدتُ فيلماً أيضاً ونمتُ في الساعة الحادية عشرة.'],
+      de: 'Am Ende des Tages bin ich müde nach Hause gekommen. Ich habe noch einen Film gesehen und bin um elf Uhr eingeschlafen. Am liebsten würde ich jedes Wochenende so verbringen.',
+      ar: 'في نهاية اليوم عدتُ إلى البيت متعبًا. شاهدتُ فيلماً أيضاً ونمتُ في الساعة الحادية عشرة. وأودّ أن أقضي كل عطلة نهاية أسبوع هكذا.',
+      sentencesAr: ['في نهاية اليوم عدتُ إلى البيت متعبًا.', 'شاهدتُ فيلماً أيضاً ونمتُ في الساعة الحادية عشرة.', 'وأودّ أن أقضي كل عطلة نهاية أسبوع هكذا.'],
     },
   ],
 }

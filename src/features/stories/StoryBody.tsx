@@ -1,7 +1,11 @@
+import { Languages } from 'lucide-react'
+
 import { HintedSentenceButton } from '@/features/grammarHints/HintedSentenceButton'
 import { cn } from '@/lib/cn'
 import type { SegmentRange } from '@/hooks/useStoryPlayer'
 import type { Story, StoryBlock } from '@/types'
+
+import { SpeakerAvatar } from './SpeakerAvatar'
 
 interface StoryBodyProps {
   story: Story
@@ -24,19 +28,22 @@ const inRange = (range: SegmentRange | null | undefined, index: number) => range
 export function StoryBody({ story, currentIndex, showTranslations, range = null, onPlayFrom }: StoryBodyProps) {
   if (story.kind === 'dialogue') {
     return (
-      <ol className="space-y-4">
-        {story.blocks.map((block, position) => (
-          <DialogueLine key={position} block={block} currentIndex={currentIndex} showTranslations={showTranslations} range={range} onPlayFrom={onPlayFrom} />
-        ))}
-      </ol>
+      <div className="space-y-4 rounded-2xl border border-border bg-surface-sunken p-3 sm:p-5">
+        <Speakers story={story} />
+        <ol className="space-y-5">
+          {story.blocks.map((block, position) => (
+            <DialogueLine key={position} block={block} currentIndex={currentIndex} showTranslations={showTranslations} range={range} onPlayFrom={onPlayFrom} />
+          ))}
+        </ol>
+      </div>
     )
   }
 
   return (
-    <div className="space-y-9">
+    <div className="divide-y divide-border rounded-2xl border border-border bg-surface px-5 sm:px-8">
       {story.blocks.map((block, position) =>
         block.type === 'paragraph' ? (
-          <section key={position} className="space-y-3">
+          <section key={position} className="space-y-4 py-6 sm:py-7">
             <p dir="ltr" lang="de" className="display-de text-start text-[1.2rem] leading-[2.1] font-normal text-ink sm:text-[1.3rem]">
               {block.segments.map((segment) => (
                 <span key={segment.index}>
@@ -69,9 +76,32 @@ export function StoryBody({ story, currentIndex, showTranslations, range = null,
 
 function Translation({ text }: { text: string }) {
   return (
-    <p dir="rtl" className="border-s-2 border-border-strong ps-3 text-[0.97rem] leading-8 text-ink-muted">
-      {text}
+    <p dir="rtl" className="flex items-start gap-2.5 rounded-lg bg-surface-sunken px-3.5 py-3 text-[0.97rem] leading-8 text-ink-muted">
+      <Languages size={18} aria-hidden="true" className="mt-1.5 shrink-0 text-ink-faint" />
+      <span>{text}</span>
     </p>
+  )
+}
+
+/** Who is talking: the two portraits with their names, so a learner knows the voices before the first line. */
+function Speakers({ story }: { story: Story }) {
+  const speakers = new Map<'a' | 'b', string>()
+  for (const block of story.blocks) {
+    if (block.type === 'line' && !speakers.has(block.speaker)) speakers.set(block.speaker, block.name)
+  }
+
+  return (
+    <div dir="rtl" className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-border pb-3">
+      <span className="text-sm font-semibold text-ink-muted">المتحدثان</span>
+      {Array.from(speakers, ([speaker, name]) => (
+        <span key={speaker} className="flex items-center gap-2">
+          <SpeakerAvatar speaker={speaker} name={name} className="size-9" />
+          <span dir="ltr" lang="de" className="font-de text-base font-semibold text-ink">
+            {name}
+          </span>
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -90,14 +120,15 @@ function DialogueLine({ block, currentIndex, showTranslations, range, onPlayFrom
   const isInRange = inRange(range, block.segment.index)
 
   return (
-    // The two speakers sit on opposite sides, like a chat.
-    <li className={cn('flex', isFirstSpeaker ? 'justify-start' : 'justify-end')}>
+    // The two speakers sit on opposite sides, like a chat, each beside their portrait.
+    <li className={cn('flex items-end gap-2.5 sm:gap-3', isFirstSpeaker ? 'flex-row' : 'flex-row-reverse')}>
+      <SpeakerAvatar speaker={block.speaker} name={block.name} />
       <div
         className={cn(
-          'max-w-[92%] space-y-2 rounded-lg border p-3 sm:max-w-[82%] sm:p-4',
+          'max-w-[calc(100%-3.25rem)] space-y-2 rounded-2xl border p-3 sm:max-w-[82%] sm:p-4',
           isFirstSpeaker ? 'rounded-es-sm' : 'rounded-ee-sm',
           // One background and border per state — `cn` does not resolve clashing utilities for us.
-          isInRange ? 'border-plum bg-plum-muted' : isFirstSpeaker ? 'border-border bg-surface-sunken' : 'border-border bg-accent-muted',
+          isInRange ? 'border-plum bg-plum-muted' : isFirstSpeaker ? 'border-border bg-surface' : 'border-border bg-accent-muted',
           isCurrent && 'ring-2 ring-accent',
         )}
         data-in-range={isInRange ? '' : undefined}

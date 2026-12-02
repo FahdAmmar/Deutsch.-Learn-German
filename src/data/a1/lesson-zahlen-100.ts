@@ -20,29 +20,207 @@ export const lessonZahlen100: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'المئات: hundert + الرقم',
+      icon: 'hash',
+      kickerDe: 'Hunderter',
+      tone: 'accent',
+      titleAr: 'المئات: [[hundert]] + الرقم',
       bodyAr:
-        'المئة **(ein)hundert**، ومئتان **zweihundert**، وثلاثمئة **dreihundert** … إلى **neunhundert**. نكتب الرقم كله كلمة واحدة، ونضيف ما بعد المئة مباشرة بلا "und": 101 = **hunderteins**، 120 = **hundertzwanzig**، 250 = **zweihundertfünfzig**. وما دون المئة يبقى كما تعلّمت: الآحاد قبل العشرات، فـ 125 = **hundertfünfundzwanzig** (مئة + خمسة + و + عشرين).',
+        'المئة [[(ein)hundert]]، ومئتان [[zweihundert]]، وهكذا إلى [[neunhundert]]. نكتب الرقم كله كلمة واحدة، ونضيف ما بعد المئة مباشرة **بلا und**. أما ما دون المئة فيبقى كما تعلّمت: الآحاد قبل العشرات. اضغط على أي بطاقة لتسمع الرقم.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          ltr: true,
+          tone: 'accent',
+          items: [
+            { mark: '100', de: 'hundert', ar: 'مئة', exampleDe: 'einhundert' },
+            { mark: '200', de: 'zweihundert', ar: 'مئتان' },
+            { mark: '300', de: 'dreihundert', ar: 'ثلاثمئة' },
+            { mark: '400', de: 'vierhundert', ar: 'أربعمئة' },
+            { mark: '500', de: 'fünfhundert', ar: 'خمسمئة' },
+            { mark: '600', de: 'sechshundert', ar: 'ستمئة' },
+            { mark: '700', de: 'siebenhundert', ar: 'سبعمئة' },
+            { mark: '800', de: 'achthundert', ar: 'ثمانمئة' },
+            { mark: '900', de: 'neunhundert', ar: 'تسعمئة' },
+          ],
+        },
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'hundert', tone: 'accent', noteAr: 'مئة' },
+            { text: 'fünf', tone: 'primary', noteAr: 'الآحاد' },
+            { text: 'und', tone: 'highlight', noteAr: 'و' },
+            { text: 'zwanzig', tone: 'plum', noteAr: 'العشرات' },
+          ],
+        },
+        {
+          kind: 'examples',
+          titleAr: '125 = hundertfünfundzwanzig',
+          columns: 2,
+          items: [
+            { de: '**hundert**eins', ar: '101', badge: '101' },
+            { de: '**hundert**zwanzig', ar: '120', badge: '120' },
+            { de: '**zweihundert**fünfzig', ar: '250', badge: '250' },
+            { de: '**hundert**fünfundzwanzig', ar: '125', badge: '125' },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'الآلاف: tausend',
+      icon: 'hash',
+      kickerDe: 'Tausender',
+      tone: 'primary',
+      titleAr: 'الآلاف: [[tausend]]',
       bodyAr:
-        'الألف **(ein)tausend**، وألفان **zweitausend**، و10 000 = **zehntausend**. نقرأ 1500 هكذا: **eintausendfünfhundert** أو **tausendfünfhundert**. وللمليون: **eine Million**. والترتيب دائماً من الكبير إلى الصغير: 2350 = **zweitausenddreihundertfünfzig**.',
+        'الألف [[(ein)tausend]]، وألفان [[zweitausend]]. والترتيب دائماً **من الكبير إلى الصغير**: الآلاف ثم المئات ثم العشرات. وللمليون نقول [[eine Million]].',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          ltr: true,
+          tone: 'primary',
+          items: [
+            { mark: '1 000', de: 'tausend', ar: 'ألف', exampleDe: 'eintausend' },
+            { mark: '2 000', de: 'zweitausend', ar: 'ألفان' },
+            { mark: '10 000', de: 'zehntausend', ar: 'عشرة آلاف' },
+            { mark: '1 000 000', de: 'eine Million', ar: 'مليون' },
+          ],
+        },
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'zwei', tone: 'accent', noteAr: '2' },
+            { text: 'tausend', tone: 'primary', noteAr: '000' },
+            { text: 'drei', tone: 'highlight', noteAr: '3' },
+            { text: 'hundert', tone: 'plum', noteAr: '00' },
+            { text: 'fünfzig', tone: 'accent', noteAr: '50' },
+          ],
+        },
+        {
+          kind: 'examples',
+          titleAr: '2350 = zweitausenddreihundertfünfzig',
+          columns: 1,
+          items: [{ de: '**eintausendfünfhundert** oder **tausendfünfhundert**', ar: '1500 — بالصيغتين' }],
+        },
+      ],
     },
     {
-      titleAr: 'الأسعار: Euro وCent',
+      icon: 'hash',
+      kickerDe: 'Preise',
+      tone: 'highlight',
+      titleAr: 'الأسعار: [[Euro]] و[[Cent]]',
       bodyAr:
-        'نقول السعر بذكر الأورو ثم السنت، ولا ننطق الفاصلة: 2,50 € = **zwei Euro fünfzig**، و12,99 € = **zwölf Euro neunundneunzig**، و0,80 € = **achtzig Cent**. وكلمة **Euro** وكلمة **Cent** لا تأخذان "s" بعد الرقم: zwei Euro، وليس zwei Euros. والسؤال: **Wie viel kostet das؟** والجواب: **Das kostet fünf Euro.**',
+        'نقول السعر بذكر الأورو ثم السنت، ولا ننطق الفاصلة. وكلمتا [[Euro]] و[[Cent]] لا تأخذان s بعد الرقم.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'كيف نقول السعر؟',
+          wrap: true,
+          columns: [
+            { header: 'Preis', lang: 'de', tone: 'highlight' },
+            { header: 'Man sagt', lang: 'de' },
+          ],
+          rows: [
+            ['5 €', 'fünf Euro'],
+            ['2,50 €', 'zwei Euro fünfzig'],
+            ['12,99 €', 'zwölf Euro neunundneunzig'],
+            ['0,80 €', 'achtzig Cent'],
+          ],
+        },
+        {
+          kind: 'examples',
+          titleAr: 'السؤال والجواب',
+          columns: 1,
+          items: [
+            { de: 'Wie viel kostet das?', ar: 'كم يكلّف هذا؟', badge: 'Frage' },
+            { de: 'Das kostet **fünf Euro**.', ar: 'هذا يكلّف خمسة يورو.', badge: 'Antwort', tone: 'success' },
+          ],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'zwei Euros',
+              correct: 'zwei Euro',
+              explanationAr: 'بعد الرقم نقول [[Euro]] و[[Cent]] بلا s: [[zwei Euro]]، [[zwanzig Cent]].',
+            },
+          ],
+        },
+      ],
     },
     {
+      icon: 'phone',
+      kickerDe: 'Telefon und Adresse',
+      tone: 'plum',
       titleAr: 'أرقام الهاتف وأرقام البيوت',
       bodyAr:
-        'نقرأ رقم الهاتف **رقماً رقماً** أو بمجموعات من رقمين: 0171 234 56 78 = null eins sieben eins، zwei drei vier، fünf sechs، sieben acht. والصفر **null**. وفي المكالمات يقول كثيرون **zwo** بدل zwei حتى لا يُخلط بين zwei وdrei. أما رقم البيت فنقرأه رقماً عادياً: Goethestraße 12 = zwölf. والرمز البريدي (die Postleitzahl) نقرأه غالباً رقماً رقماً.',
+        'نقرأ رقم الهاتف **رقماً رقماً** أو بمجموعات صغيرة. والصفر [[null]]. أما رقم البيت فنقرأه رقماً عادياً، والرمز البريدي (die Postleitzahl) نقرأه غالباً رقماً رقماً.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'ماذا نقرأ وكيف؟',
+          wrap: true,
+          columns: [
+            { header: 'النوع', lang: 'ar' },
+            { header: 'Nummer', lang: 'de', tone: 'plum' },
+            { header: 'Man liest', lang: 'de' },
+          ],
+          rows: [
+            ['رقم الهاتف', '0171 234 56 78', 'null eins sieben eins, zwei drei vier, fünf sechs, sieben acht'],
+            ['رقم البيت', 'Goethestraße 12', 'Goethestraße zwölf'],
+            ['الرمز البريدي (PLZ)', '10115', 'eins null eins eins fünf'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'zwo بدل zwei على الهاتف',
+          bodyAr:
+            'في المكالمات يقول كثيرون [[zwo]] بدل [[zwei]]، حتى لا يختلط [[zwei]] بـ [[drei]] عبر الخط. إن سمعتها فهي الرقم 2.',
+        },
+      ],
     },
     {
-      titleAr: 'السنوات: neunzehnhundert …',
+      icon: 'calendar',
+      kickerDe: 'Jahreszahlen',
+      tone: 'accent',
+      titleAr: 'السنوات: [[neunzehnhundert]] …',
       bodyAr:
-        'السنوات بين 1100 و1999 تُقرأ بالمئات: 1995 = **neunzehnhundertfünfundneunzig** (تسعة عشر مئة وخمسة وتسعون). وبعد سنة 2000 نقرأ بالآلاف: 2026 = **zweitausendsechsundzwanzig**. لا نقول eintausendneunhundert لسنة الميلاد.',
+        'السنوات بين 1100 و1999 تُقرأ **بالمئات**: 1995 = «تسعة عشر مئة وخمسة وتسعون». وبعد سنة 2000 نقرأ بالآلاف كما في الأعداد العادية.',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'neunzehn', tone: 'accent', noteAr: '19' },
+            { text: 'hundert', tone: 'primary', noteAr: '00' },
+            { text: 'fünfundneunzig', tone: 'highlight', noteAr: '95' },
+          ],
+        },
+        {
+          kind: 'table',
+          captionAr: 'سنوات قبل 2000 وبعدها',
+          wrap: true,
+          columns: [
+            { header: 'Jahr', lang: 'de', tone: 'accent' },
+            { header: 'Man sagt', lang: 'de' },
+          ],
+          rows: [
+            ['1990', 'neunzehnhundertneunzig'],
+            ['1995', 'neunzehnhundertfünfundneunzig'],
+            ['2005', 'zweitausendfünf'],
+            ['2026', 'zweitausendsechsundzwanzig'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'error',
+          icon: 'alert',
+          titleAr: 'لا نقول eintausendneunhundert للسنة',
+          bodyAr:
+            'هذه الصيغة صحيحة للعدد العادي 1900، لكن **السنة** تُقال بالمئات: [[neunzehnhundert]]، ولا نقول [[eintausendneunhundert]] عند ذكر سنة الميلاد.',
+        },
+      ],
     },
   ],
   examples: [

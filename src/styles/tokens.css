@@ -1,99 +1,92 @@
 /*
- * Design tokens for LEARN GERMAN — "Bilingual Academic Prestige".
+ * Design tokens for LEARN GERMAN — "Fir & Marigold".
  *
- * Source: the DeutschWelt design files (`stitch_deutschwelt_edtech_platform`,
- * DESIGN.md). A deep scholastic navy carries the structural frame (shell,
- * headers, primary actions); pristine white working surfaces sit on a slate
- * canvas; royal blue marks interaction (links, audio, focus); amber gold
- * marks achievement and the intermediate CEFR levels.
+ * A warm paper canvas (cream, never pure white behind text), a deep fir-teal for structure and the one loud
+ * panel on a screen, a violet for everything the learner can act on (links, audio, focus marks), and marigold
+ * for achievement and the intermediate levels. Seven "spot" colours colour the illustrations and the topic
+ * cards, so every chapter has its own colour without the interface itself turning into a rainbow.
  *
- * Token slots keep their historical names because lesson and grammar-rule
- * DATA refers to them (`tone: 'plum'`): `primary` = navy, `accent` = royal
- * blue, `plum` = the design's tertiary amber, `highlight` = emerald. Do not
- * rename them without migrating `src/data/grammar/rules/`.
+ * Token slots keep their historical names because lesson and grammar-rule DATA refers to them
+ * (`tone: 'plum'`): `primary` = fir teal, `accent` = violet, `plum` = marigold/amber (text-safe), `highlight` =
+ * emerald-teal. Do not rename them without migrating `src/data/grammar/rules/`.
  *
- * Grammatical gender, everywhere in the app: der blue, die pink, das orange
- * (the learner's choice — it replaces the design's rose and green for die and
- * das; plural amber is unchanged and not used in the UI). Light-mode das is a
- * deep burnt orange, because a lighter orange fails 4.5:1 as text; dark mode
- * uses the bright orange. Each of the three is checked at 4.5:1 on white, on
- * its own tint, on the success/error tints and on the primary tint.
+ * Grammatical gender, everywhere in the app: der blue, die pink, das orange. Each of the three is checked at
+ * 4.5:1 on every surface it can sit on (`tokens.test.ts`). Violet was chosen for interaction precisely because
+ * it sits between der's blue and die's pink without being either.
  *
- * Dark mode is not specified by the design files. It is a neutral graphite
- * theme that keeps the design's blue as the single colour (accent, active
- * nav, hero); primary buttons invert to near-white on graphite.
+ * Dark mode is a deep night-teal, not grey: surfaces carry a trace of the brand hue and the violet lifts to a
+ * soft lavender. Primary buttons invert to near-white.
  *
  * Every text pairing below is contrast-checked at WCAG AA (4.5:1).
  *
- * Typography roles: Plus Jakarta Sans for headings, numbers and lesson
- * titles; Noto Sans Arabic (which carries its own Latin glyphs) for body text (Arabic is set 15–25%
- * looser than Latin); Inter for German specimens, so long compounds keep
- * clear letterforms at neutral tracking; IBM Plex Mono only for phonetics.
+ * Typography roles: Cairo for headings and numbers (Arabic and Latin in one family); Noto Sans Arabic for
+ * body text (Arabic is set 15–25% looser than Latin); Inter for German specimens, so long compounds keep clear
+ * letterforms at neutral tracking; IBM Plex Mono only for phonetics.
  *
- * Shape: 8px controls, 16px cards, 24px dialogs, pill badges. Elevation is a
- * thin slate border plus a low-opacity navy ambient shadow in three levels.
+ * Shape: 8px small controls, 12px controls, 20px cards, 28px dialogs and hero panels, pill badges. Elevation is
+ * a warm-brown ambient shadow in three levels plus `--shadow-pop`, the hard bottom edge of a pressable button.
  */
 
 :root {
-  /* Surfaces — slate canvas, crisp white working surfaces */
-  --bg: #f8fafc;
-  --bg-alt: #f1f5f9;
-  --surface: #ffffff;
-  --surface-glass: rgba(255, 255, 255, 0.85);
-  --surface-glass-border: rgba(255, 255, 255, 0.6);
-  --surface-sunken: #f1f5f9;
-  --rail: #cbd5e1;
+  /* Surfaces — warm paper */
+  --bg: #fbf6ec;
+  --bg-alt: #f5eddd;
+  --surface: #fffdf8;
+  --surface-glass: rgba(255, 253, 248, 0.88);
+  --surface-glass-border: rgba(255, 253, 248, 0.6);
+  --surface-sunken: #f3ebdb;
+  --rail: #d9ccb2;
 
-  /* Text — slate */
-  --ink: #0f172a;
-  --ink-muted: #475569;
-  --ink-faint: #5b6b82;
+  /* Text — warm near-black */
+  --ink: #1b2422;
+  --ink-muted: #46524f;
+  --ink-faint: #5a6663;
 
-  /* Structure — slate strokes */
-  --border: #e2e8f0;
-  --border-strong: #cbd5e1;
+  /* Structure — sand strokes */
+  --border: #e8dec9;
+  --border-strong: #d3c5a8;
 
-  /* Brand: deep navy (primary) → royal blue (accent) → amber gold (tertiary slot, "plum") */
-  --primary: #172554;
-  --primary-foreground: #ffffff;
-  --primary-muted: #e2e7ff;
-  --primary-glow: rgba(23, 37, 84, 0.22);
-  /* Navy surface used by the active nav item and the one emphasised panel on a screen */
-  --primary-container: #172554;
-  --on-primary-container: #dce1ff;
+  /* Brand: fir teal (primary) → violet (accent) → marigold (tertiary slot, "plum") */
+  --primary: #0f4a46;
+  --primary-foreground: #fffdf8;
+  --primary-muted: #dcefe8;
+  --primary-glow: rgba(15, 74, 70, 0.22);
+  /* Teal surface used by the active nav item and the one emphasised panel on a screen */
+  --primary-container: #0f4a46;
+  --on-primary-container: #d9f3ea;
 
-  --accent: #2563eb;
+  --accent: #6a43d8;
   --accent-foreground: #ffffff;
-  --accent-muted: #eff6ff;
-  --accent-glow: rgba(37, 99, 235, 0.2);
+  --accent-muted: #ece8ff;
+  --accent-glow: rgba(106, 67, 216, 0.2);
 
-  --plum: #b45309;
+  --plum: #9a5200;
   --plum-foreground: #ffffff;
-  --plum-muted: #fef3c7;
-  --plum-glow: rgba(180, 83, 9, 0.18);
+  --plum-muted: #ffefc9;
+  --plum-glow: rgba(154, 82, 0, 0.18);
 
   /* Vivid tier — brighter companions for decorative, non-text fills (progress, icon plates). Never text. */
-  --accent-vivid: #2563eb;
-  --plum-vivid: #f59e0b;
+  --accent-vivid: #7c5cf0;
+  --plum-vivid: #f5a524;
   --vivid-foreground: #ffffff;
 
-  /* Marker — a soft amber stroke behind ink text (weekend days, special letters). Never used as text colour. */
-  --marker: #fcd34d;
-  --marker-foreground: #0f172a;
+  /* Marker — a soft marigold stroke behind ink text (weekend days, special letters). Never used as text colour. */
+  --marker: #ffd45e;
+  --marker-foreground: #1b2422;
 
-  /* Highlight slot — emerald, the design's C1/C2 and success family */
-  --highlight: #047857;
+  /* Highlight slot — emerald-teal */
+  --highlight: #0a7058;
   --highlight-foreground: #ffffff;
-  --highlight-muted: #ecfdf5;
+  --highlight-muted: #def5ec;
 
   /* Feedback */
-  --success: #047857;
+  --success: #12733a;
   --success-foreground: #ffffff;
-  --success-muted: #ecfdf5;
+  --success-muted: #e1f5e7;
 
-  --error: #ba1a1a;
+  --error: #b42318;
   --error-foreground: #ffffff;
-  --error-muted: #fef2f2;
+  --error-muted: #fdeceb;
 
   /* Grammatical gender — der / die / das / plural */
   --der: #1d4ed8;
@@ -105,67 +98,102 @@
   --plural: #b45309;
   --plural-muted: #fffbeb;
 
-  /* Radius — controls 8px, cards 16px, dialogs 24px (pills use rounded-full) */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /*
+   * Spot colours — the seven topic hues. Fills for illustrations, chapter cards and icon plates; each has a
+   * soft tint for backdrops. Decorative only: text never uses them (the text-safe companions are above).
+   */
+  --spot-teal: #1f9d8a;
+  --spot-teal-soft: #d6f0ea;
+  --spot-violet: #7c5cf0;
+  --spot-violet-soft: #e7e0ff;
+  --spot-marigold: #f5a524;
+  --spot-marigold-soft: #ffe9bd;
+  --spot-coral: #f0644a;
+  --spot-coral-soft: #ffddd4;
+  --spot-sky: #3aa0e6;
+  --spot-sky-soft: #d9eefb;
+  --spot-rose: #ec5f9c;
+  --spot-rose-soft: #fcdcec;
+  --spot-leaf: #6cbf4c;
+  --spot-leaf-soft: #e1f4d6;
 
-  /* Elevation — navy ambient shadows, three levels */
-  --shadow-sm: 0 1px 3px 0 rgba(23, 37, 84, 0.04), 0 1px 2px -1px rgba(23, 37, 84, 0.04);
-  --shadow-md: 0 4px 6px -1px rgba(23, 37, 84, 0.07), 0 2px 4px -2px rgba(23, 37, 84, 0.05);
-  --shadow-lg: 0 20px 25px -5px rgba(23, 37, 84, 0.1), 0 8px 10px -6px rgba(23, 37, 84, 0.06);
+  /* The tint under a phrase that has a grammar hint (`hint-mark`): the rule's soft colour. */
+  --hint-teal: var(--spot-teal-soft);
+  --hint-violet: var(--spot-violet-soft);
+  --hint-leaf: var(--spot-leaf-soft);
+  --hint-marigold: var(--spot-marigold-soft);
+  --hint-rose: var(--spot-rose-soft);
+  /* Outline and paper of every illustration: a sticker look that stays the same in both themes */
+  --ill-line: #1b2422;
+  --ill-paper: #fffdf8;
+  /* Strokes that sit on the backdrop rather than on a filled shape, and the dark fill (pupils, mortarboard, rails) */
+  --ill-bg-line: #1b2422;
+  --ill-ink: #1b2422;
+
+  /* Radius — small controls 8px, controls 12px, cards 20px, dialogs and hero panels 28px (pills use rounded-full) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Elevation — warm ambient shadows, three levels, plus the hard "pop" edge under a pressable surface */
+  --shadow-sm: 0 1px 3px 0 rgba(70, 48, 12, 0.06), 0 1px 2px -1px rgba(70, 48, 12, 0.06);
+  --shadow-md: 0 6px 14px -3px rgba(70, 48, 12, 0.1), 0 2px 5px -2px rgba(70, 48, 12, 0.07);
+  --shadow-lg: 0 24px 34px -8px rgba(70, 48, 12, 0.16), 0 8px 12px -6px rgba(70, 48, 12, 0.08);
+  --shadow-pop: 0 3px 0 0 rgba(15, 74, 70, 0.28);
+  /* The same edge for a pressable thing on the fir-teal panel, where a teal edge would vanish */
+  --shadow-pop-panel: 0 3px 0 0 rgba(0, 0, 0, 0.3);
 }
 
 .dark {
-  /* Surfaces — neutral graphite, so the blue reads as the only colour on screen */
-  --bg: #101216;
-  --bg-alt: #151820;
-  --surface: #1a1d25;
-  --surface-glass: rgba(26, 29, 37, 0.85);
+  /* Surfaces — deep night-teal, so the violet and the spot colours are the only bright things on screen */
+  --bg: #11171a;
+  --bg-alt: #141c20;
+  --surface: #182125;
+  --surface-glass: rgba(24, 33, 37, 0.88);
   --surface-glass-border: rgba(255, 255, 255, 0.08);
-  --surface-sunken: #0b0c10;
-  --rail: #343946;
+  --surface-sunken: #0c1113;
+  --rail: #34454b;
 
-  --ink: #f1f3f8;
-  --ink-muted: #b9bfce;
-  --ink-faint: #9199ab;
+  --ink: #f3efe6;
+  --ink-muted: #c3c9c3;
+  --ink-faint: #9ba5a1;
 
-  --border: #2a2e3a;
-  --border-strong: #3b4150;
+  --border: #25343a;
+  --border-strong: #35484f;
 
-  /* Primary flips to a near-white button on graphite; the blue container carries navy's role (active nav, hero) */
-  --primary: #e8edff;
-  --primary-foreground: #0f1115;
-  --primary-muted: rgba(232, 237, 255, 0.1);
-  --primary-glow: rgba(232, 237, 255, 0.24);
-  --primary-container: #1d3573;
-  --on-primary-container: #dbe4ff;
+  /* Primary flips to a near-white button; the teal container carries the structural role (active nav, hero) */
+  --primary: #eaf7f1;
+  --primary-foreground: #0c1a17;
+  --primary-muted: rgba(234, 247, 241, 0.1);
+  --primary-glow: rgba(234, 247, 241, 0.24);
+  --primary-container: #14524c;
+  --on-primary-container: #d9f3ea;
 
-  --accent: #7fb0ff;
-  --accent-foreground: #0b1020;
-  --accent-muted: rgba(127, 176, 255, 0.14);
-  --accent-glow: rgba(127, 176, 255, 0.26);
+  --accent: #b9a6ff;
+  --accent-foreground: #1a0f3d;
+  --accent-muted: rgba(185, 166, 255, 0.15);
+  --accent-glow: rgba(185, 166, 255, 0.26);
 
   --plum: #fbbf24;
   --plum-foreground: #201100;
   --plum-muted: rgba(251, 191, 36, 0.14);
   --plum-glow: rgba(251, 191, 36, 0.22);
 
-  --accent-vivid: #5b9bff;
+  --accent-vivid: #9b84ff;
   --plum-vivid: #fbbf24;
-  --vivid-foreground: #0b1020;
+  --vivid-foreground: #170c38;
 
   --marker: #fbbf24;
-  --marker-foreground: #101216;
+  --marker-foreground: #11171a;
 
-  --highlight: #34d399;
+  --highlight: #4fd1ae;
   --highlight-foreground: #05150f;
-  --highlight-muted: rgba(52, 211, 153, 0.14);
+  --highlight-muted: rgba(79, 209, 174, 0.14);
 
-  --success: #34d399;
+  --success: #4ade80;
   --success-foreground: #05150f;
-  --success-muted: rgba(52, 211, 153, 0.14);
+  --success-muted: rgba(74, 222, 128, 0.14);
 
   --error: #ff8a80;
   --error-foreground: #2a0505;
@@ -180,9 +208,37 @@
   --plural: #fbbf24;
   --plural-muted: rgba(251, 191, 36, 0.14);
 
+  --spot-teal: #2bc0aa;
+  --spot-teal-soft: rgba(43, 192, 170, 0.2);
+  --spot-violet: #9b84ff;
+  --spot-violet-soft: rgba(155, 132, 255, 0.2);
+  --spot-marigold: #fbbf24;
+  --spot-marigold-soft: rgba(251, 191, 36, 0.2);
+  --spot-coral: #ff7f66;
+  --spot-coral-soft: rgba(255, 127, 102, 0.2);
+  --spot-sky: #5bb8f5;
+  --spot-sky-soft: rgba(91, 184, 245, 0.2);
+  --spot-rose: #f27bb0;
+  --spot-rose-soft: rgba(242, 123, 176, 0.2);
+  --spot-leaf: #8bd36a;
+  --spot-leaf-soft: rgba(139, 211, 106, 0.2);
+
+  /* Weaker than the soft tints: der / die / das text sits on these, and die's pink needs the lighter ground (tokens.test.ts). */
+  --hint-teal: rgba(43, 192, 170, 0.12);
+  --hint-violet: rgba(155, 132, 255, 0.12);
+  --hint-leaf: rgba(139, 211, 106, 0.12);
+  --hint-marigold: rgba(251, 191, 36, 0.12);
+  --hint-rose: rgba(242, 123, 176, 0.12);
+  --ill-line: #0b1113;
+  --ill-paper: #f3efe6;
+  --ill-bg-line: #d4dbd6;
+  --ill-ink: #2c3d44;
+
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 10px -2px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 20px 30px -8px rgba(0, 0, 0, 0.65);
+  --shadow-md: 0 6px 14px -2px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 24px 34px -8px rgba(0, 0, 0, 0.65);
+  --shadow-pop: 0 3px 0 0 rgba(0, 0, 0, 0.55);
+  --shadow-pop-panel: 0 3px 0 0 rgba(0, 0, 0, 0.45);
 }
 
 /*
@@ -191,11 +247,11 @@
  * information depends on a faint line or a grey caption.
  */
 html.high-contrast {
-  --ink-muted: #1e293b;
-  --ink-faint: #334155;
-  --border: #64748b;
-  --border-strong: #334155;
-  --rail: #64748b;
+  --ink-muted: #1f2a28;
+  --ink-faint: #33403d;
+  --border: #7d7258;
+  --border-strong: #4a432f;
+  --rail: #7d7258;
 }
 
 html.high-contrast.dark {
@@ -273,10 +329,29 @@ html.high-contrast.dark {
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
+  --shadow-pop: var(--shadow-pop);
+  --shadow-pop-panel: var(--shadow-pop-panel);
+
+  --color-spot-teal: var(--spot-teal);
+  --color-spot-teal-soft: var(--spot-teal-soft);
+  --color-spot-violet: var(--spot-violet);
+  --color-spot-violet-soft: var(--spot-violet-soft);
+  --color-spot-marigold: var(--spot-marigold);
+  --color-spot-marigold-soft: var(--spot-marigold-soft);
+  --color-spot-coral: var(--spot-coral);
+  --color-spot-coral-soft: var(--spot-coral-soft);
+  --color-spot-sky: var(--spot-sky);
+  --color-spot-sky-soft: var(--spot-sky-soft);
+  --color-spot-rose: var(--spot-rose);
+  --color-spot-rose-soft: var(--spot-rose-soft);
+  --color-spot-leaf: var(--spot-leaf);
+  --color-spot-leaf-soft: var(--spot-leaf-soft);
+  --color-ill-line: var(--ill-line);
+  --color-ill-paper: var(--ill-paper);
 
   --font-sans: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
   --font-arabic: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+  --font-heading: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
   --font-de: 'Inter', 'Noto Sans Arabic', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
 }

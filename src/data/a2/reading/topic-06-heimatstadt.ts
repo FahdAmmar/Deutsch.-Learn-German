@@ -15,19 +15,19 @@ export const readingHeimatstadt: ReadingText = {
       sentencesAr: ['أنا من الإسكندرية.', 'في طفولتي سكنتُ هناك مع عائلتي.'],
     },
     {
-      de: 'Alexandria liegt am Mittelmeer. Die Stadt ist sehr alt und hat eine berühmte Bibliothek.',
-      ar: 'تقع الإسكندرية على البحر المتوسط. المدينة قديمة جدًا وفيها مكتبة مشهورة.',
-      sentencesAr: ['تقع الإسكندرية على البحر المتوسط.', 'المدينة قديمة جدًا وفيها مكتبة مشهورة.'],
+      de: 'Alexandria liegt am Ufer des Mittelmeers. Die Stadt ist sehr alt und hat eine berühmte Bibliothek.',
+      ar: 'تقع الإسكندرية على شاطئ البحر المتوسط. المدينة قديمة جدًا وفيها مكتبة مشهورة.',
+      sentencesAr: ['تقع الإسكندرية على شاطئ البحر المتوسط.', 'المدينة قديمة جدًا وفيها مكتبة مشهورة.'],
     },
     {
-      de: 'Im Sommer ist es dort heiß, aber der Wind vom Meer ist angenehm. Am Abend gehen viele Menschen an der Strandpromenade spazieren.',
-      ar: 'في الصيف يكون الجو حارًا هناك، لكن الريح القادمة من البحر لطيفة. وفي المساء يتنزّه كثير من الناس على الكورنيش.',
-      sentencesAr: ['في الصيف يكون الجو حارًا هناك، لكن الريح القادمة من البحر لطيفة.', 'وفي المساء يتنزّه كثير من الناس على الكورنيش.'],
+      de: 'Im Sommer ist es dort heiß, aber der Wind vom Meer ist angenehm. Am Abend gehen viele Menschen an der Strandpromenade spazieren. Ich habe dort jeden Abend den Sonnenuntergang gesehen.',
+      ar: 'في الصيف يكون الجو حارًا هناك، لكن الريح القادمة من البحر لطيفة. وفي المساء يتنزّه كثير من الناس على الكورنيش. وكنتُ أرى هناك كل مساء غروب الشمس.',
+      sentencesAr: ['في الصيف يكون الجو حارًا هناك، لكن الريح القادمة من البحر لطيفة.', 'وفي المساء يتنزّه كثير من الناس على الكورنيش.', 'وكنتُ أرى هناك كل مساء غروب الشمس.'],
     },
     {
-      de: 'Ich vermisse meine Heimatstadt, besonders das Essen und das Meer. Meine Großeltern wohnen noch dort, und ich rufe sie jede Woche an.',
-      ar: 'أشتاق إلى مدينتي، وخاصة إلى الطعام والبحر. جدّاي ما زالا يسكنان هناك، وأتصل بهما كل أسبوع.',
-      sentencesAr: ['أشتاق إلى مدينتي، وخاصة إلى الطعام والبحر.', 'جدّاي ما زالا يسكنان هناك، وأتصل بهما كل أسبوع.'],
+      de: 'Ich vermisse meine Heimatstadt, besonders das Essen und das Meer. Meine Großeltern wohnen noch dort, und ich rufe sie jede Woche an. Ich würde sie gern öfter besuchen.',
+      ar: 'أشتاق إلى مدينتي، وخاصة إلى الطعام والبحر. جدّاي ما زالا يسكنان هناك، وأتصل بهما كل أسبوع. وأودّ أن أزورهما أكثر.',
+      sentencesAr: ['أشتاق إلى مدينتي، وخاصة إلى الطعام والبحر.', 'جدّاي ما زالا يسكنان هناك، وأتصل بهما كل أسبوع.', 'وأودّ أن أزورهما أكثر.'],
     },
     {
       de: 'Heute lebe ich in Deutschland, aber im nächsten Sommer werde ich meine Heimatstadt besuchen. Dann zeige ich meinen Freunden die Stadt.',

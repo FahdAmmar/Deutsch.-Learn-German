@@ -16,14 +16,163 @@ export const lessonKoerper: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'كيف نعبّر عن الألم في الألمانية؟',
+      icon: 'users',
+      kickerDe: 'Der Körper',
+      tone: 'accent',
+      titleAr: 'أجزاء الجسم',
       bodyAr:
-        'في الألمانية، جزء الجسم هو الفاعل النحوي عند الحديث عن الألم، والشخص المتألم يُذكر بضمير الجر (Dativpronomen) وليس بضمير الفاعل: "Der Kopf tut mir weh" — حرفياً "الرأس يؤلمني" حيث الرأس (der Kopf) فاعل والفعل tut يتصرّف حسب عدده، وmir هو ضمير الجر لـ ich. إن كان جزء الجسم جمعاً يجب أن يتفق الفعل معه: "Die Füße tun mir weh" (tun وليس tut).',
+        'نتعلم كل جزء مع أداته وجمعه. اللون يدلّ على الأداة، واضغط على أي بطاقة لتسمع الكلمة.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          ltr: true,
+          items: [
+            { mark: 'der', de: 'Kopf', speakDe: 'der Kopf', ar: 'الرأس', exampleDe: 'die Köpfe', tone: 'der' },
+            { mark: 'das', de: 'Auge', speakDe: 'das Auge', ar: 'العين', exampleDe: 'die Augen', tone: 'das' },
+            { mark: 'die', de: 'Nase', speakDe: 'die Nase', ar: 'الأنف', exampleDe: 'die Nasen', tone: 'die' },
+            { mark: 'der', de: 'Mund', speakDe: 'der Mund', ar: 'الفم', exampleDe: 'die Münder', tone: 'der' },
+            { mark: 'das', de: 'Ohr', speakDe: 'das Ohr', ar: 'الأذن', exampleDe: 'die Ohren', tone: 'das' },
+            { mark: 'der', de: 'Arm', speakDe: 'der Arm', ar: 'الذراع', exampleDe: 'die Arme', tone: 'der' },
+            { mark: 'die', de: 'Hand', speakDe: 'die Hand', ar: 'اليد', exampleDe: 'die Hände', tone: 'die' },
+            { mark: 'der', de: 'Bauch', speakDe: 'der Bauch', ar: 'البطن', exampleDe: 'die Bäuche', tone: 'der' },
+            { mark: 'das', de: 'Bein', speakDe: 'das Bein', ar: 'الساق', exampleDe: 'die Beine', tone: 'das' },
+            { mark: 'der', de: 'Fuß', speakDe: 'der Fuß', ar: 'القدم', exampleDe: 'die Füße', tone: 'der' },
+            { mark: 'der', de: 'Rücken', speakDe: 'der Rücken', ar: 'الظهر', exampleDe: 'die Rücken', tone: 'der' },
+            { mark: 'das', de: 'Herz', speakDe: 'das Herz', ar: 'القلب', exampleDe: 'die Herzen', tone: 'das' },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'sein مع الصفات، haben مع الأسماء',
+      icon: 'message',
+      kickerDe: 'Schmerzen',
+      tone: 'highlight',
+      titleAr: 'كيف نعبّر عن الألم؟',
       bodyAr:
-        'الصفات مثل krank وgesund تُستخدم دائماً مع الفعل sein: "Ich bin krank" (أنا مريض) تماماً مثل الإنجليزية I am sick. أما haben فيُستخدم فقط مع الأسماء مثل Fieber وSchmerzen: "Ich habe Fieber" (لدي حمّى). لا تقل أبداً "Ich habe krank" — هذا خطأ شائع لدى متحدثي العربية.',
+        'في الألمانية **جزء الجسم هو الفاعل**: نقول حرفياً «الرأس يؤلمني». ومن يتألم يُذكر بضمير [[Dativ]] مثل [[mir]]، لا بضمير الفاعل [[ich]].',
+      blocks: [
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Der Kopf', role: 'الفاعل: جزء الجسم' },
+            { text: 'tut', role: 'الفعل يتبع الفاعل' },
+            { text: 'mir', role: 'من يتألم: Dativ' },
+            { text: 'weh.', role: 'جزء الفعل' },
+          ],
+          ar: 'رأسي يؤلمني.',
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Die Füße', role: 'الفاعل: جمع' },
+            { text: 'tun', role: 'الفعل يتبع الجمع' },
+            { text: 'mir', role: 'من يتألم: Dativ' },
+            { text: 'weh.', role: 'جزء الفعل' },
+          ],
+          ar: 'قدماي تؤلمانني.',
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Die Füße tut mir weh.',
+              correct: 'Die Füße tun mir weh.',
+              explanationAr: 'الفاعل جمع ([[die Füße]])، فالفعل [[tun]] وليس [[tut]].',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      icon: 'users',
+      kickerDe: 'Dativpronomen',
+      tone: 'primary',
+      titleAr: 'من يتألم؟ ضمائر [[Dativ]]',
+      bodyAr:
+        'لكل ضمير فاعل ضمير [[Dativ]] يقابله. نستعمله هنا لنقول من يتألم، وسنراه لاحقاً في مواقف أخرى.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'من الفاعل إلى Dativ',
+          wrap: true,
+          columns: [
+            { header: 'Nominativ', lang: 'de', tone: 'accent' },
+            { header: 'Dativ', lang: 'de', tone: 'primary' },
+            { header: 'Beispiel', lang: 'de' },
+          ],
+          rows: [
+            ['ich', 'mir', 'Der Kopf tut mir weh.'],
+            ['du', 'dir', 'Der Rücken tut dir weh.'],
+            ['er', 'ihm', 'Der Arm tut ihm weh.'],
+            ['sie', 'ihr', 'Die Hand tut ihr weh.'],
+            ['wir', 'uns', 'Die Füße tun uns weh.'],
+            ['ihr', 'euch', 'Die Beine tun euch weh.'],
+            ['sie / Sie', 'ihnen / Ihnen', 'Was fehlt Ihnen?'],
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'accent',
+          icon: 'alert',
+          titleAr: 'mir وmich ليسا الشيء نفسه',
+          bodyAr:
+            'ضمير [[mir]] هو **Dativ** (من يتألم)، أما [[mich]] فهو **Akkusativ** (المفعول المباشر) كما في [[Ich fühle mich krank.]] لكل ضمير وظيفة مختلفة.',
+        },
+      ],
+    },
+    {
+      icon: 'compass',
+      kickerDe: 'krank sein, Fieber haben',
+      tone: 'success',
+      titleAr: '[[sein]] مع الصفات، و[[haben]] مع الأسماء',
+      bodyAr:
+        'نقول [[Ich bin krank.]] لأن [[krank]] صفة. ونقول [[Ich habe Fieber.]] لأن [[Fieber]] اسم.',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'sein + صفة',
+              formula: 'Ich bin + صفة',
+              tone: 'primary',
+              items: [
+                { de: 'Ich bin krank.', ar: 'أنا مريض.' },
+                { de: 'Ich bin gesund.', ar: 'أنا بصحة جيدة.' },
+              ],
+            },
+            {
+              titleAr: 'haben + اسم',
+              formula: 'Ich habe + اسم',
+              tone: 'accent',
+              items: [
+                { de: 'Ich habe Fieber.', ar: 'عندي حمّى.' },
+                { de: 'Ich habe Husten.', ar: 'عندي سعال.' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Ich habe krank.',
+              correct: 'Ich bin krank.',
+              explanationAr: 'خطأ شائع عند الناطقين بالعربية: [[krank]] صفة، فتأتي مع [[sein]] لا مع [[haben]].',
+            },
+          ],
+        },
+        {
+          kind: 'examples',
+          titleAr: 'عند الطبيب',
+          columns: 1,
+          items: [
+            { de: 'Was fehlt Ihnen?', ar: 'ما الذي يزعجكم؟ (سؤال الطبيب، رسمي)' },
+            { de: 'Mein Hals tut mir auch weh.', ar: 'حلقي يؤلمني أيضاً.' },
+            { de: 'Gute Besserung!', ar: 'سلامتك! (تمنٍّ بالشفاء)' },
+          ],
+        },
+      ],
     },
   ],
   grammarTopics: [

@@ -32,6 +32,7 @@ export default function ReviewPage() {
   return (
     <div className="space-y-8 pb-6">
       <PageHeader
+        art={{ scene: 'cards', hue: 'teal' }}
         title="المراجعة المتباعدة"
         description="كلمات من الدروس التي أكملتها، تُعاد لك في التوقيت الأنسب لترسيخها في الذاكرة طويلة الأمد."
       />

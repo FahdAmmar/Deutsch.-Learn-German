@@ -22,24 +22,140 @@ export const lessonUndOderAber: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'und = و، oder = أو',
+      icon: 'message',
+      kickerDe: 'und · oder · aber',
+      tone: 'accent',
+      titleAr: '[[und]] و[[oder]] و[[aber]]: ثلاث كلمات للربط',
       bodyAr:
-        '**und** تجمع شيئين: **Ich lerne Deutsch und Englisch.** (أتعلّم الألمانية والإنجليزية). و**oder** تعطي اختياراً: **Trinkst du Tee oder Kaffee?** (أتشرب الشاي أم القهوة؟). إن كان الفاعل واحداً في الجملتين فلا نكرّره بعد und: **Ich komme aus Syrien und wohne in Berlin.**',
+        'تربط [[und]] شيئين («و»)، وتعرض [[oder]] اختياراً («أو»)، وتقابل [[aber]] بين فكرتين («لكن»). اضغط على أي بطاقة لتسمع الجملة.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          items: [
+            { mark: 'und', de: 'Ich lerne Deutsch und Englisch.', ar: 'و — أتعلّم الألمانية والإنجليزية', tone: 'accent' },
+            { mark: 'oder', de: 'Trinkst du Tee oder Kaffee?', ar: 'أو — أتشرب الشاي أم القهوة؟', tone: 'primary' },
+            { mark: 'aber', de: 'Der Film ist lang, aber schön.', ar: 'لكن — طويل لكنه جميل', tone: 'highlight' },
+          ],
+        },
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: نكرّر الفاعل أم لا؟',
+          modes: [
+            {
+              labelAr: 'بتكرار الفاعل',
+              captionAr: 'صحيحة، لكنها ثقيلة.',
+              parts: [
+                { text: 'Ich komme aus Syrien' },
+                { text: 'und', tone: 'accent' },
+                { text: 'ich', tone: 'highlight' },
+                { text: 'wohne in Berlin.' },
+              ],
+            },
+            {
+              labelAr: 'بلا تكرار',
+              captionAr: 'إن كان الفاعل واحداً لا نكرّره بعد und.',
+              parts: [
+                { text: 'Ich komme aus Syrien' },
+                { text: 'und', tone: 'accent' },
+                { text: 'wohne in Berlin.' },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'aber = لكن',
+      icon: 'compass',
+      kickerDe: 'aber',
+      tone: 'highlight',
+      titleAr: '[[aber]] = لكن، وقبلها فاصلة',
       bodyAr:
-        '**aber** تقابل فكرتين مختلفتين، وقبلها فاصلة: **Der Film ist lang, aber schön.** (الفيلم طويل لكنه جميل). **Ich habe Hunger, aber ich habe kein Geld.** (أنا جائع لكن ليس عندي مال).',
+        'تقابل [[aber]] بين فكرتين مختلفتين، وتأتي قبلها **فاصلة** دائماً.',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Der Film ist lang**,** aber schön.', ar: 'الفيلم طويل لكنه جميل.' },
+            { de: 'Ich habe Hunger**,** aber ich habe kein Geld.', ar: 'أنا جائع لكن ليس عندي مال.' },
+          ],
+        },
+      ],
     },
     {
+      icon: 'sparkles',
+      kickerDe: 'Wortstellung',
+      tone: 'primary',
       titleAr: 'ترتيب الجملة بعدها لا يتغيّر',
       bodyAr:
-        'بعد **und** و**oder** و**aber** تبقى الجملة كما هي: الفاعل ثم الفعل في الموضع الثاني. **Ich habe Hunger, aber ich habe kein Geld.** وليس: ~~aber habe ich~~. هذه الكلمات تقف «خارج» الجملة، فلا تأخذ مكاناً فيها.',
+        'تقف [[und]] و[[oder]] و[[aber]] **خارج الجملة**، فلا تأخذ مكاناً فيها. بعدها يأتي الفاعل ثم الفعل في المرتبة الثانية، كما في أي جملة عادية.',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'Ich habe Hunger,', noteAr: 'الجملة الأولى' },
+            { text: 'aber', tone: 'highlight', noteAr: 'خارج الجملة' },
+            { text: 'ich', tone: 'accent', noteAr: 'الفاعل' },
+            { text: 'habe', tone: 'primary', noteAr: 'الفعل: المرتبة 2' },
+            { text: 'kein Geld.' },
+          ],
+        },
+        {
+          kind: 'mistakes',
+          items: [
+            {
+              wrong: 'Ich habe Hunger, aber habe ich kein Geld.',
+              correct: 'Ich habe Hunger, aber ich habe kein Geld.',
+              explanationAr: 'بعد [[aber]] لا نقلب الترتيب: الفاعل أولاً ثم الفعل.',
+            },
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'zuerst وdann وdanach: ماذا بعد ذلك؟',
+      icon: 'hash',
+      kickerDe: 'zuerst · dann · danach',
+      tone: 'plum',
+      titleAr: '[[zuerst]] و[[dann]] و[[danach]]: ماذا بعد ذلك؟',
       bodyAr:
-        'لنرتّب الأحداث نقول **zuerst** (أولاً) ثم **dann** أو **danach** (بعد ذلك). هذه الكلمات تحتلّ **المكان الأول** في الجملة، ولهذا يأتي **الفعل بعدها مباشرة** ثم الفاعل: **Ich frühstücke. Dann gehe ich zur Arbeit.** (وليس: Dann ich gehe). **Zuerst esse ich, danach lerne ich Deutsch.**',
+        'لنرتّب الأحداث نقول [[zuerst]] (أولاً) ثم [[dann]] أو [[danach]] (بعد ذلك). هذه الكلمات تحتل **المكان الأول** في الجملة، فيأتي الفعل بعدها مباشرة ثم الفاعل.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'جرّب بنفسك: أين الفعل؟',
+          modes: [
+            {
+              labelAr: 'صحيح',
+              captionAr: 'الفعل ثانياً، والفاعل بعده.',
+              parts: [
+                { text: 'Dann', tone: 'accent' },
+                { text: 'gehe', tone: 'success' },
+                { text: 'ich', tone: 'highlight' },
+                { text: 'zur Arbeit.' },
+              ],
+            },
+            {
+              labelAr: 'خطأ',
+              captionAr: 'الفاعل لا يسبق الفعل بعد dann.',
+              parts: [
+                { text: 'Dann', tone: 'accent' },
+                { text: 'ich', tone: 'error' },
+                { text: 'gehe', tone: 'error' },
+                { text: 'zur Arbeit.' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Ich frühstücke. **Dann** gehe ich zur Arbeit.', ar: 'أتناول الفطور. ثم أذهب إلى العمل.' },
+            { de: '**Zuerst** esse ich, **danach** lerne ich Deutsch.', ar: 'أولاً آكل، وبعد ذلك أتعلّم الألمانية.' },
+          ],
+        },
+      ],
     },
   ],
   grammarTopics: [

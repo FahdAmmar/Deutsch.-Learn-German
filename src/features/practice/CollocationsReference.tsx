@@ -1,5 +1,5 @@
 import { COLLOCATIONS } from '@/data/collocations'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 
 import { ReferenceDetails } from './ReferenceDetails'
 

@@ -25,14 +25,14 @@ export const readingMeinZimmer: ReadingText = {
       sentencesAr: ['أمام النافذة مكتبي.', 'أؤدّي هناك واجباتي المنزلية وأتعلّم الألمانية.', 'وفوق المكتب مصباح معلّق.'],
     },
     {
-      de: 'Rechts steht ein Schrank, und links ist die Tür. Hinter der Tür hängt meine Jacke.',
-      ar: 'على اليمين خزانة، وعلى اليسار الباب. وخلف الباب معلّقة سترتي.',
-      sentencesAr: ['على اليمين خزانة، وعلى اليسار الباب.', 'وخلف الباب معلّقة سترتي.'],
+      de: 'Rechts steht ein Schrank, und links ist die Tür. Hinter der Tür hängt meine Jacke. Ich habe auch einen Teppich auf dem Boden.',
+      ar: 'على اليمين خزانة، وعلى اليسار الباب. وخلف الباب معلّقة سترتي. وعندي أيضًا سجادة على الأرض.',
+      sentencesAr: ['على اليمين خزانة، وعلى اليسار الباب.', 'وخلف الباب معلّقة سترتي.', 'وعندي أيضًا سجادة على الأرض.'],
     },
     {
-      de: 'Am Abend lese ich im Bett. Ich mag mein Zimmer sehr.',
-      ar: 'في المساء أقرأ في السرير. غرفتي تعجبني كثيرًا.',
-      sentencesAr: ['في المساء أقرأ في السرير.', 'غرفتي تعجبني كثيرًا.'],
+      de: 'Am Abend mache ich den Computer aus. Dann lese ich im Bett. Ich mag mein Zimmer sehr.',
+      ar: 'في المساء أُطفئ الحاسوب. ثم أقرأ في السرير. غرفتي تعجبني كثيرًا.',
+      sentencesAr: ['في المساء أُطفئ الحاسوب.', 'ثم أقرأ في السرير.', 'غرفتي تعجبني كثيرًا.'],
     },
   ],
 }

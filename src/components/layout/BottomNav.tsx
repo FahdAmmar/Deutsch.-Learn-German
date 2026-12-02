@@ -22,7 +22,7 @@ function Pill({ active, children }: { active: boolean; children: React.ReactNode
     <span
       className={cn(
         'relative flex h-8 w-14 items-center justify-center rounded-full transition-colors duration-200',
-        active ? 'bg-primary-muted text-primary' : 'text-ink-muted group-active:bg-surface-sunken',
+        active ? 'bg-accent-muted text-accent' : 'text-ink-muted group-active:bg-surface-sunken',
       )}
     >
       {children}

@@ -41,7 +41,7 @@ export function AppShell() {
         <Header onOpenSearch={openSearch} onOpenPlan={openPlan} />
         <OfflineBanner />
         <main id="main" className="flex-1 pt-5 pr-[max(1rem,var(--safe-r))] pb-[calc(6rem+var(--safe-b))] pl-[max(1rem,var(--safe-l))] md:px-10 md:pt-8 md:pb-12 print:p-0">
-          <div className="mx-auto w-full max-w-6xl">
+          <div className="mx-auto w-full max-w-7xl">
             <Outlet />
           </div>
         </main>

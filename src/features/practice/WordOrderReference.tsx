@@ -1,6 +1,6 @@
 import { ORDER_PATTERNS, WORD_ORDER_SENTENCES } from '@/data/wordOrder'
 import { SentenceStructure } from '@/features/exercises/SentenceStructure'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 
 import { ReferenceDetails } from './ReferenceDetails'
 import { sentenceText } from './wordOrderDrill'

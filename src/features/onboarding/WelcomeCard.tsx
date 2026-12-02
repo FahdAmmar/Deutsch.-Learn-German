@@ -2,6 +2,7 @@ import { ClipboardCheck, Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+import { Illustration } from '@/components/art'
 import { Button, Card } from '@/components/ui'
 import { ChoiceGroup } from '@/features/settings/ChoiceGroup'
 import { useProgressStore } from '@/store/progressStore'
@@ -30,18 +31,21 @@ export function WelcomeCard() {
   return (
     <Card tone="brand">
       <section dir="rtl" aria-labelledby="welcome-title" className="space-y-6 p-5 sm:p-8">
-        <div className="space-y-2">
-          <p className="flex items-center gap-2 text-sm font-semibold text-accent">
-            <Sparkles size={16} aria-hidden="true" />
-            خطوة واحدة قبل أن نبدأ
-          </p>
-          <h2 id="welcome-title" className="font-sans text-2xl font-bold text-ink">
-            مرحباً بك في تعلّم الألمانية
-          </h2>
-          <p className="max-w-[60ch] text-ink-muted">
-            اختر كم سؤالاً تريد الإجابة عنه كل يوم، ثم ابدأ من الأساسيات أو جرّب اختباراً قصيراً يقترح عليك مستوى البداية. يمكنك تغيير
-            ذلك لاحقاً من الإعدادات.
-          </p>
+        <div className="flex items-center justify-between gap-6">
+          <div className="space-y-2">
+            <p className="flex items-center gap-2 text-sm font-semibold text-accent">
+              <Sparkles size={16} aria-hidden="true" />
+              خطوة واحدة قبل أن نبدأ
+            </p>
+            <h2 id="welcome-title" className="font-sans text-2xl font-bold text-ink">
+              مرحباً بك في تعلّم الألمانية
+            </h2>
+            <p className="max-w-[60ch] text-ink-muted">
+              اختر كم سؤالاً تريد الإجابة عنه كل يوم، ثم ابدأ من الأساسيات أو جرّب اختباراً قصيراً يقترح عليك مستوى البداية. يمكنك تغيير ذلك
+              لاحقاً من الإعدادات.
+            </p>
+          </div>
+          <Illustration scene="greeting" hue="marigold" className="art-bob hidden h-36 w-44 shrink-0 md:block" />
         </div>
 
         <div className="space-y-3">
@@ -59,7 +63,13 @@ export function WelcomeCard() {
           <Button size="lg" className="w-full sm:w-auto" onClick={() => finish('/levels', 'A1')}>
             ابدأ من الصفر (A1)
           </Button>
-          <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={() => finish('/placement-test')} icon={<ClipboardCheck size={18} aria-hidden="true" />}>
+          <Button
+            size="lg"
+            variant="outline"
+            className="w-full sm:w-auto"
+            onClick={() => finish('/placement-test')}
+            icon={<ClipboardCheck size={18} aria-hidden="true" />}
+          >
             حدّد مستواي باختبار قصير
           </Button>
           <Button variant="ghost" className="w-full sm:w-auto" onClick={() => finish('/dashboard')}>

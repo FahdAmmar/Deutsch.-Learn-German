@@ -41,7 +41,7 @@ export function HintPopup({ anchor, owner, children, onPointerEnter, onPointerLe
       onPointerLeave={onPointerLeave}
       style={position ? { top: position.top, left: position.left } : { top: 0, left: 0 }}
       className={cn(
-        'fixed z-50 w-max max-w-[min(22rem,calc(100vw-1rem))] space-y-3 rounded-lg border border-border-strong bg-surface p-3 text-start shadow-lg',
+        'fixed z-50 w-max max-w-[min(24rem,calc(100vw-1rem))] space-y-3 rounded-xl border border-border-strong bg-surface p-4 text-start shadow-lg',
         // Measured once, then shown: no flash at the wrong place.
         !position && 'invisible',
       )}

@@ -1,5 +1,5 @@
 import { WORD_FAMILIES } from '@/data/wordFamilies'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 
 import { ReferenceDetails } from './ReferenceDetails'
 import { displayWord } from './wordFamilyDrill'

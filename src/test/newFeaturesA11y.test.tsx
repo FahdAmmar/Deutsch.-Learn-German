@@ -8,7 +8,6 @@ import { CasesReference } from '@/features/practice/CasesReference'
 import { CollocationsReference } from '@/features/practice/CollocationsReference'
 import { WordFamiliesReference } from '@/features/practice/WordFamiliesReference'
 import { WordOrderReference } from '@/features/practice/WordOrderReference'
-import { ShadowingPanel } from '@/features/stories/ShadowingPanel'
 import { getDialogueLines, getRoles } from '@/lib/rolePlay'
 import { getStoriesForLevel } from '@/lib/stories'
 import PracticePage from '@/pages/PracticePage'
@@ -25,13 +24,7 @@ vi.mock('@/services/speech', () => ({
   speechService: { isSupported: () => true, speak: vi.fn(), stop: vi.fn(), getStatus: () => 'idle' },
 }))
 
-vi.mock('@/services/recognition', async (importOriginal) => {
-  const original = await importOriginal<typeof import('@/services/recognition')>()
-  return { ...original, speechRecognizer: { isSupported: () => true, listen: vi.fn() } }
-})
-
 const dialogue = getStoriesForLevel('A1').find((story) => story.kind === 'dialogue')!
-const reading = getStoriesForLevel('A1').find((story) => story.kind === 'reading' && story.segments.length > 2)!
 
 beforeEach(() => {
   useProgressStore.getState().resetProgress()
@@ -112,15 +105,6 @@ describe('structural accessibility of the new features', () => {
     // A level of vocabulary is a few hundred cards, and axe checks every one: it needs more than the default time
     // (about 30 s on a busy machine, and over a minute on a very busy one).
   }, 180_000)
-
-  it('the shadowing panel has no violations', async () => {
-    const { container } = render(
-      <MemoryRouter>
-        <ShadowingPanel story={reading} onBeforeListen={() => undefined} />
-      </MemoryRouter>,
-    )
-    expect(await structuralViolations(container)).toEqual([])
-  })
 
   it('the role-play page has no violations at its three stages: choosing, answering and the checked answer', async () => {
     const user = userEvent.setup()

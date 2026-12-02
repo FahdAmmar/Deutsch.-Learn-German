@@ -13,11 +13,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground active:scale-[0.98]',
-  secondary: 'bg-accent text-accent-foreground hover:brightness-110 active:brightness-95',
-  outline: 'border border-border-strong bg-transparent text-ink hover:bg-surface-sunken',
-  ghost: 'bg-transparent text-ink hover:bg-surface-sunken',
-  danger: 'bg-error text-error-foreground hover:brightness-110 active:brightness-95',
+  // The solid variants carry a hard bottom edge (`shadow-pop`) that the button presses down into.
+  primary: 'bg-primary text-primary-foreground shadow-pop hover:bg-accent hover:text-accent-foreground active:translate-y-[3px] active:shadow-none',
+  secondary: 'bg-accent text-accent-foreground shadow-pop hover:brightness-110 active:translate-y-[3px] active:shadow-none',
+  outline: 'border-2 border-border-strong bg-surface text-ink hover:bg-surface-sunken active:translate-y-px',
+  ghost: 'bg-transparent text-ink hover:bg-surface-sunken active:translate-y-px',
+  danger: 'bg-error text-error-foreground shadow-pop hover:brightness-110 active:translate-y-[3px] active:shadow-none',
 }
 
 // md and lg meet the 44px touch-target guideline. sm is for dense, secondary actions: 36px under a mouse, but it
@@ -41,8 +42,8 @@ export function Button({
     <button
       type="button"
       className={cn(
-        'inline-flex items-center justify-center rounded-md font-semibold transition-[background-color,filter,transform] duration-150',
-        'active:translate-y-px disabled:pointer-events-none disabled:opacity-45',
+        'inline-flex items-center justify-center rounded-md font-semibold transition-[background-color,filter,transform,box-shadow] duration-150',
+        'disabled:pointer-events-none disabled:opacity-45',
         variantClasses[variant],
         sizeClasses[size],
         className,

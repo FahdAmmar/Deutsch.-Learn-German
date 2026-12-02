@@ -1,5 +1,5 @@
 import { Card, InlineMarkup } from '@/components/ui'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 import type { ContrastiveNote } from '@/types'
 
 import { CommonMistakesList } from './CommonMistakesList'

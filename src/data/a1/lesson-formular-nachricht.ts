@@ -21,29 +21,225 @@ export const lessonFormularNachricht: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'حقول النموذج',
+      icon: 'briefcase',
+      kickerDe: 'Das Formular',
+      tone: 'accent',
+      titleAr: 'حقول النموذج ([[das Formular]])',
       bodyAr:
-        'في أي نموذج ألماني تجد هذه الحقول: **Vorname** (الاسم الأول)، **Nachname** أو Familienname (اسم العائلة)، **Geburtsdatum** (تاريخ الميلاد)، **Geburtsort** (مكان الولادة)، **Wohnort** (مكان السكن)، **Straße** و**Hausnummer** و**Postleitzahl** (PLZ)، **Telefon** أو Handynummer، **E-Mail**، **Familienstand** (الحالة الاجتماعية: ledig أعزب، verheiratet متزوج)، و**Unterschrift** (التوقيع). انتبه: Vorname هو اسمك الأول، وNachname هو اسم العائلة، فاكتب اسمك كما في جواز السفر.',
+        'في أي نموذج ألماني تجد الحقول نفسها تقريباً. اضغط على أي كلمة في الجدول لتسمعها، وانظر إلى المثال المكتوب أمام كل حقل.',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'نموذج مملوء: Omar Haddad',
+          wrap: true,
+          columns: [
+            { header: 'Feld', lang: 'de', tone: 'accent' },
+            { header: 'المعنى', lang: 'ar' },
+            { header: 'Beispiel', lang: 'de', tone: 'primary' },
+          ],
+          rows: [
+            ['Vorname', 'الاسم الأول', 'Omar'],
+            ['Nachname', 'اسم العائلة', 'Haddad'],
+            ['Geburtsdatum', 'تاريخ الميلاد', '12.03.1995'],
+            ['Wohnort', 'مكان السكن', 'Berlin'],
+            ['Straße', 'الشارع', 'Goethestraße'],
+            ['Hausnummer', 'رقم البيت', '12'],
+            ['Postleitzahl (PLZ)', 'الرمز البريدي', '10115'],
+            ['Telefon', 'الهاتف', '0171 234 56 78'],
+            ['E-Mail', 'البريد الإلكتروني', 'omar.haddad@mail.de'],
+            ['Familienstand', 'الحالة الاجتماعية', 'ledig'],
+            ['Unterschrift', 'التوقيع', '—'],
+          ],
+        },
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'Familienstand',
+              subAr: 'الحالة الاجتماعية',
+              tone: 'accent',
+              items: [
+                { de: 'ledig', ar: 'أعزب / عزباء' },
+                { de: 'verheiratet', ar: 'متزوج / متزوجة' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'alert',
+          titleAr: 'Vorname ليس اسم العائلة',
+          bodyAr:
+            '[[Vorname]] هو اسمك الأول، و[[Nachname]] (أو [[Familienname]]) هو اسم العائلة. اكتب اسمك كما هو مكتوب في جواز السفر.',
+        },
+      ],
     },
     {
+      icon: 'book',
+      kickerDe: 'Ausfüllen',
+      tone: 'primary',
       titleAr: 'ملء النموذج',
       bodyAr:
-        'مثال: Vorname: **Omar**، Nachname: **Haddad**، Geburtsdatum: **12.03.1995**، Wohnort: **Berlin**، Straße: **Goethestraße 12**، PLZ: **10115**. التاريخ يُكتب يوم.شهر.سنة بالنقاط. وإذا قيل لك "Bitte füllen Sie das Formular aus" فمعناه: املأ النموذج. والفعل **ausfüllen** منفصل: Ich fülle das Formular aus.',
+        'التاريخ يُكتب **يوم.شهر.سنة** بالنقاط. والفعل [[ausfüllen]] (يملأ) منفصل: يبقى جزؤه [[aus]] في آخر الجملة.',
+      blocks: [
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            { de: 'Bitte füllen Sie das Formular **aus**.', ar: 'من فضلك املأ النموذج. (رسمي)' },
+            { de: 'Ich fülle das Formular **aus**.', ar: 'أنا أملأ النموذج.' },
+          ],
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Ich', role: 'الفاعل' },
+            { text: 'fülle', role: 'الفعل' },
+            { text: 'das Formular', role: 'المفعول' },
+            { text: 'aus.', role: 'جزء الفعل' },
+          ],
+          ar: 'أنا أملأ النموذج.',
+        },
+        {
+          kind: 'table',
+          captionAr: 'كيف نكتب التاريخ؟',
+          wrap: true,
+          columns: [
+            { header: 'Tag', lang: 'de' },
+            { header: 'Monat', lang: 'de' },
+            { header: 'Jahr', lang: 'de' },
+          ],
+          rows: [['12.', '03.', '1995']],
+        },
+      ],
     },
     {
+      icon: 'phone',
+      kickerDe: 'Die E-Mail-Adresse',
+      tone: 'plum',
       titleAr: 'كيف نقرأ البريد الإلكتروني؟',
       bodyAr:
-        'نقرأ العنوان رمزاً رمزاً: **@** = **at**، **.** = **Punkt**، **-** = **Bindestrich**، **_** = **Unterstrich**. فالعنوان omar.haddad@mail.de نقرأه: "omar Punkt haddad at mail Punkt de". وهذا ما تحتاجه عندما تُملي بريدك على موظف.',
+        'نقرأ العنوان **رمزاً رمزاً**. هذا ما تحتاجه عندما تُملي بريدك على موظف أو عبر الهاتف.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 4,
+          tone: 'plum',
+          items: [
+            { mark: '@', de: 'at', ar: 'علامة @' },
+            { mark: '.', de: 'Punkt', ar: 'نقطة' },
+            { mark: '-', de: 'Bindestrich', ar: 'شرطة' },
+            { mark: '_', de: 'Unterstrich', ar: 'شرطة سفلية' },
+          ],
+        },
+        {
+          kind: 'examples',
+          columns: 1,
+          items: [
+            {
+              de: 'omar**.**haddad**@**mail**.**de',
+              ar: 'نقرأ: omar Punkt haddad at mail Punkt de',
+              noteAr: 'كل رمز يُقرأ بكلمته الألمانية، أما الأحرف فنقرؤها كاسم الكلمة أو نتهجّاها.',
+            },
+          ],
+        },
+      ],
     },
     {
+      icon: 'message',
+      kickerDe: 'Eine kurze Nachricht',
+      tone: 'highlight',
       titleAr: 'رسالة قصيرة غير رسمية',
       bodyAr:
-        'مع صديق نبدأ بـ **Hallo Anna,** أو **Liebe Anna,** ثم جملة أو جملتين، ثم نختم بـ **Bis bald!** أو **Liebe Grüße** وتختصر **LG**، أو **Viele Grüße** وتختصر **VG**. مثال: "Hallo Anna, ich bin um 18 Uhr da. Bis bald! LG Omar". قاعدة مهمة: بعد الفاصلة التي تلي التحية نبدأ **بحرف صغير** (ich، wir، das)، ما لم تكن الكلمة اسماً.',
+        'مع صديق نبدأ بتحية ثم جملة أو جملتين، ونختم بوداع. ولا ننسى قاعدة مهمة: بعد الفاصلة التي تلي التحية نبدأ **بحرف صغير** ما لم تكن الكلمة اسماً.',
+      blocks: [
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'البداية',
+              tone: 'accent',
+              items: [
+                { de: 'Hallo Anna,', ar: 'مرحباً آنا' },
+                { de: 'Liebe Anna,', ar: 'عزيزتي آنا' },
+              ],
+            },
+            {
+              titleAr: 'النهاية',
+              tone: 'primary',
+              items: [
+                { de: 'Bis bald!', ar: 'إلى اللقاء قريباً!' },
+                { de: 'Liebe Grüße', ar: 'تحياتي (تُختصر LG)' },
+                { de: 'Viele Grüße', ar: 'مع أطيب التحيات (تُختصر VG)' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Hallo Anna,', role: 'التحية' },
+            { text: 'ich', role: 'حرف صغير بعد الفاصلة' },
+            { text: 'bin um 18 Uhr da.', role: 'الرسالة' },
+            { text: 'Bis bald!', role: 'الوداع' },
+            { text: 'LG Omar', role: 'الاسم' },
+          ],
+          ar: 'مرحباً آنا، سأكون عندك في السادسة مساءً. إلى اللقاء قريباً! تحياتي، عمر.',
+        },
+      ],
     },
     {
+      icon: 'briefcase',
+      kickerDe: 'Eine formelle Nachricht',
+      tone: 'primary',
       titleAr: 'رسالة رسمية قصيرة',
       bodyAr:
-        'مع المعلمة أو الشركة نستعمل Sie: **Liebe Frau Klein,** (للمعلمة المألوفة) أو **Sehr geehrte Frau Klein,** (رسمي جداً)، ثم النص، ثم **Mit freundlichen Grüßen** مع الاسم الكامل. مثال: "Sehr geehrte Frau Klein, ich bin heute krank. Ich komme morgen. Mit freundlichen Grüßen, Omar Haddad". ولا نكتب LG في الرسائل الرسمية.',
+        'مع المعلمة أو الشركة نستعمل [[Sie]]. التحية أكثر رسمية، ونختم بعبارة كاملة ثم الاسم الكامل. ولا نكتب LG في الرسائل الرسمية.',
+      blocks: [
+        {
+          kind: 'compare',
+          titleAr: 'غير رسمي أم رسمي؟',
+          modes: [
+            {
+              labelAr: 'مع صديق',
+              captionAr: 'du، وتحية بسيطة، واختصار LG.',
+              parts: [
+                { text: 'Hallo Anna,', tone: 'accent' },
+                { text: 'ich komme morgen.' },
+                { text: 'LG Omar', tone: 'primary' },
+              ],
+            },
+            {
+              labelAr: 'مع المعلمة',
+              captionAr: 'Sie، وتحية رسمية، وختام كامل.',
+              parts: [
+                { text: 'Sehr geehrte Frau Klein,', tone: 'accent' },
+                { text: 'ich komme morgen.' },
+                { text: 'Mit freundlichen Grüßen Omar Haddad', tone: 'primary' },
+              ],
+            },
+          ],
+        },
+        {
+          kind: 'patternCards',
+          cards: [
+            {
+              titleAr: 'التحية الرسمية',
+              tone: 'accent',
+              items: [
+                { de: 'Liebe Frau Klein,', ar: 'للمعلمة المألوفة' },
+                { de: 'Sehr geehrte Frau Klein,', ar: 'رسمي جداً' },
+              ],
+            },
+            {
+              titleAr: 'الختام الرسمي',
+              tone: 'primary',
+              items: [{ de: 'Mit freundlichen Grüßen', ar: 'مع فائق التحية (ثم الاسم الكامل)' }],
+            },
+          ],
+        },
+      ],
     },
   ],
   examples: [

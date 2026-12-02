@@ -30,4 +30,14 @@ describe('InlineMarkup', () => {
     expect(container.querySelector('strong')).toHaveTextContent('مهم')
     expect(container.querySelector('span[lang="de"]')).toHaveTextContent('Wort')
   })
+
+  it('drops the padding on the side where a highlight touches text, so an ending or a full stop stays attached', () => {
+    const { container } = render(<InlineMarkup text="lern**st** und **Wort**." boldAs="mark" />)
+    const marks = container.querySelectorAll('mark')
+    expect(marks[0]).toHaveTextContent('st')
+    expect(marks[0].className).toContain('ps-0')
+    expect(marks[0].className).toContain('pe-1')
+    expect(marks[1].className).toContain('ps-1')
+    expect(marks[1].className).toContain('pe-0')
+  })
 })

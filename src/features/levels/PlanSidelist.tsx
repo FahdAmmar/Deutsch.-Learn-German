@@ -28,7 +28,7 @@ interface StepLinkProps {
   onNavigate?: () => void
 }
 
-function StepLink({ step, done, isActive, isNext, onNavigate }: StepLinkProps) {
+export function StepLink({ step, done, isActive, isNext, onNavigate }: StepLinkProps) {
   const titles = getStepTitles(step)
   return (
     <li>

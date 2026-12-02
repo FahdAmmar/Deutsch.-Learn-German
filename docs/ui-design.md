@@ -1,40 +1,77 @@
 # UI design notes
 
-The visual system lives in `src/styles/tokens.css` (colour, radius, shadow) and
-`src/index.css` (type roles, motion). Components never hard-code colours.
+The visual system lives in `src/styles/tokens.css` (colour, radius, shadow), `src/styles/art.css` (illustration
+colours) and `src/index.css` (type roles, motion). Components never hard-code colours.
 
-## Identity
+## Identity: "Fir & Marigold"
 
-"Bilingual Academic Prestige", taken from the DeutschWelt design files
-(`stitch_deutschwelt_edtech_platform/bilingual_academic_prestige/DESIGN.md`): deep scholastic
-navy for structure (sidebar active item, hero panels, primary actions), pristine white working
-surfaces on a slate canvas, royal blue for interaction, amber for the intermediate levels.
-CEFR badges are pills: A1/A2 blue, B1/B2 amber. Gender colours: der blue, die rose, das green,
-plural amber. The design's die/das/plural hexes fail 4.5:1 as text, so those tokens are one step
-darker than the design file (documented in `tokens.css`). Dark mode is not in the design files;
-it is a neutral graphite theme that keeps the design's blue as its one colour. One thing per screen is allowed to be loud (the navy hero or
-the lesson to continue); everything else stays quiet.
+A warm paper canvas, a deep fir-teal for structure, violet for everything the learner can act on, marigold for
+achievement. The old design (navy, white and a thin hairline, "no illustration") made every topic look the same;
+this one gives each topic its own colour and picture, and still lets **one thing per screen be loud** (the teal
+panel, the lesson to continue).
+
+| Slot (token) | Colour | Used for |
+| --- | --- | --- |
+| `bg`, `surface`, `surface-sunken` | cream `#fbf6ec`, warm white, sand | canvas, cards, recessed areas |
+| `primary` / `primary-container` | fir teal `#0f4a46` | sidebar, hero panels, primary buttons |
+| `accent` | violet `#6a43d8` | links, audio, focus marks, current chip |
+| `plum` | marigold-brown `#9a5200` | text-safe amber (data tones keep this name) |
+| `marker` | marigold `#ffd45e` | highlights and the one bright button on a teal panel |
+| `spot-*` (7 hues) | teal, violet, marigold, coral, sky, rose, leaf | illustrations, chapter cards, icon tiles — **never text** |
+
+Gender colours are unchanged in meaning: der blue, die pink, das orange, plural amber. Each is checked at 4.5:1 on
+every surface it can sit on (`tokens.test.ts`). Violet was chosen for interaction because it sits between der's blue
+and die's pink without being either. Dark mode is a deep night-teal, not grey; the violet lifts to lavender and the
+primary button inverts to near-white. CEFR badges stay pills.
+
+## One sidebar
+
+A page has **one** sidebar: the navigation (`Sidebar`, fir teal, on the inline-start edge). Nothing else is a column
+beside the content. The lesson page, the grammar rule page and the plan page used to carry a second rail (a section
+list, a rule index, a sticky plan list). Now:
+
+- in-page navigation is a floating **bar** of chips (`LessonSectionNav`, `RuleSectionNav`), not a column;
+- the rule index closes a rule page at full width (`RuleIndex`);
+- the plan is a grid of chapter cards across the whole page (`PlanJourney`); the compact `PlanSidelist` survives
+  only inside the header's drawer;
+- the content column is `max-w-7xl`, and sections set themselves apart with `Band` instead of one stack of cards.
+
+## Pictures
+
+Every illustration is inline SVG drawn from plain shapes (`src/components/art`): offline, no image requests, and
+recoloured by the theme.
+
+- `Illustration scene hue` — 31 scenes (greeting, family, home, health, shopping, food, weather, travel, directions,
+  clothes, hobby, time, numbers, phone, work, city, party, grammar, puzzle, reading, listen, write, trophy, owl,
+  question, idea, speak, globe, chart, cards, settings) on a soft blob. `hue` picks `k-main` and the backdrop.
+- Outlines and paper are fixed (`--ill-line`, `--ill-paper`): a sticker look that reads in both themes. Strokes that
+  sit on the backdrop use `.bl` (`--ill-bg-line`), which lightens in dark mode.
+- `themes.ts` maps a module id, a plan chapter id, or a category / title in Arabic or German to `{ scene, hue }`.
+  Content data carries no picture fields; add a mapping when a topic is added.
+- `IconPlate` — a lucide icon on a tinted, outlined tile (nav, section headings, stat chips).
+- `PageHeader art` / `EmptyState art` / `SectionHeading art` / `Band` are the layout hooks. Pictures are
+  `aria-hidden` unless `title` is given; none carries information the text does not.
+- Only the picture that welcomes the learner moves (`art-bob`); reduced motion stops it.
 
 ## Type roles
 
 | Role | Face | Use |
 | --- | --- | --- |
-| Headings | Plus Jakarta Sans (`font-heading`) | `h1`–`h3`, numbers and CEFR codes |
-| Arabic UI and prose | IBM Plex Sans Arabic | `prose-ar` utility for lesson explanations (17px, line-height 2, 64ch) |
-| German | Inter (`display-de`) | titles, example sentences, any German word the learner reads closely; neutral tracking so long compounds stay clear |
+| Headings | Cairo (`font-heading`) | `h1`–`h3`, numbers, CEFR codes — Arabic and Latin in one family |
+| Arabic UI and prose | Noto Sans Arabic | `prose-ar` for lesson explanations (17px, line-height 2, 64ch) |
+| German | Inter (`display-de`, `font-de`) | example sentences and any German word read closely; neutral tracking |
 | Phonetics | IBM Plex Mono (`.mono`) | pronunciation hints only |
 
-## Structure
+A decorative German display face (Syne) was tried and dropped: its `ß` looked like `ʒ`. Fonts are self-hosted
+(`src/assets/fonts`, OFL licences beside them), so the app works offline.
 
-- Hierarchy comes from borders, tint and type size — not stacked shadows. Shadows are for
-  things that float (drawer, sticky bars).
-- Radius scale: controls 8px → cards 16px → dialogs 24px (`--radius-*`); badges are pills.
-- `Card tone`: `surface` (default), `tint` (recessed, secondary), `brand` (the one emphasised
-  panel on a screen).
-- `RouteList` / `RouteItem` draw a line with stops. Use it only for real sequences
-  (levels, modules). Do not use it to decorate unordered lists.
-- Numbers shown in the UI come from data (module order, rule number); do not add decorative
-  numbering.
+## Shape and depth
+
+- Radius: controls 12px, small controls 8px, cards 20px, dialogs and hero panels 28px; badges are pills.
+- Solid buttons carry `shadow-pop`, a hard bottom edge they press into; on the teal panel use `shadow-pop-panel`.
+- Cards: `Card tone` is `surface` (default), `tint` (recessed) or `brand` (the one emphasised panel). A coloured frame
+  (`border-2` in a spot hue) marks a topic's own panel (page heroes, chapter cards).
+- `RouteList` / `RouteItem` draw a line with stops, only for real sequences.
 
 ## Behaviour
 
@@ -48,13 +85,13 @@ the lesson to continue); everything else stays quiet.
 
 The dashboard answers one question — what should I do now? — and keeps everything else quiet.
 
-- **One loud block.** `TodayPanel` is the navy panel. When today's session holds words to keep or topics to
+- **One loud block.** `TodayPanel` is the fir-teal panel, with the owl beside it. When today's session holds words to keep or topics to
   strengthen, it leads: what the session is made of (from `dailySessionParts`) and one way to start it. Until
   then — a first visit, or only new questions left — the next lesson leads, because questions from a lesson the
   learner has not met are not a way to begin. Flashcard review and the placement test are secondary and appear
   only when they apply (words due; a learner who has not started).
 - **Numbers are type.** `ProgressStrip` states level, lessons, words and streak as four figures in a
-  description list — no tiles, no icon plates. Each figure is shown once on this screen.
+  description list. Each figure is shown once on this screen.
 - **Below the fold, in order:** the next lesson (`ContinueLearningCard`), the week and recent activity, the next
   lessons on the path, and the special letters. The full record lives on the progress page.
 - The session plan and the daily-goal figures come from `useDailySessionPlan` and `useDailyGoalProgress`, the
@@ -64,11 +101,10 @@ The dashboard answers one question — what should I do now? — and keeps every
 ## Navigation
 
 The sidebar and the phone's "More" sheet share one grouped list (`nav-items.ts`): today, **learn** (levels, grammar,
-vocabulary), **practise** (review, reading, exercises, pronunciation, my texts), and the learner's own record
-(progress, settings). A lesson keeps "Levels" lit, since a lesson belongs to a level. No item changes its
-destination as the learner progresses, except reading, which opens the texts of the current level; the next
-lesson is the dashboard's call to action rather than a menu item. Labels are one or two words. The phone's bottom
-bar holds today, levels, grammar and exercises (`MOBILE_PRIMARY_IDS`), and the rest sits behind "More".
+vocabulary), **practise** (review, reading, exercises, my texts), and the learner's own record
+(progress, settings). Each item has a `hue` for its icon tile. A lesson keeps "Levels" lit. Reading opens the texts
+of the current level; no other item changes destination. The phone's bottom bar holds today, levels, grammar and
+exercises (`MOBILE_PRIMARY_IDS`); the rest sits behind "More".
 
 ## Phones
 
@@ -102,19 +138,15 @@ Designed for 320–430px first; the rules below keep it that way.
 
 ## Focus and German text
 
-- A panel that is navy in light mode draws its own focus ring in the panel's foreground colour: the global ring
-  is navy and would disappear on it.
+- A panel that is fir teal in light mode draws its own focus ring in the panel's foreground colour: the global ring
+  is teal and would disappear on it.
 - German text is never transformed to upper case. CSS upper-casing turns `ß` into `SS` and writes `ich` as `ICH`
   in a conjugation table, which teaches the wrong form. Labels that need emphasis use weight or size.
 
 ## Level page: the learning path
 
-The study plan is **one list**. A1 and A2 are one sequence (`src/data/paths/`): every lesson, grammar rule,
-reading text and conversation, in the order they are to be studied, in a single outline
-(`features/levels/PlanSidelist.tsx`). It is the whole of `/levels` — beside it only the step to continue
-with — and the same list opens as a drawer from the header button «خطة الدراسة» on any page, marking the
-step you are on. Chapters only group the list and open or close like an accordion: there is no map, no
-tiles, no illustration and no second level of navigation. Chapters are numbered straight through (A2
-carries on where A1 stops). Each step is named in words by its kind (درس / قاعدة / نص / محادثة), never by icon
-or colour alone, and the done and "next" marks are text for a screen reader too. At the end of a lesson,
-a rule and a text the "next step in the plan" card says what comes next.
+The plan is **one list**: A1 and A2 are one sequence (`src/data/paths/`) of lessons, grammar rules, texts and
+conversations in study order. `/levels` shows it as `PlanJourney`: a card per chapter with its picture and colour,
+opening in place (and then spanning the row) to list its steps. Chapters are numbered straight through. Each step is
+named in words by its kind (درس / قاعدة / نص / محادثة), never by icon or colour alone, and the done and "next" marks
+are text for a screen reader too. The same plan opens as a compact drawer from the header button on any page.

@@ -44,8 +44,20 @@ describe('findGrammarHints — offsets', () => {
 
   it('describes the hints in plain text for a screen reader, without the inline markup', () => {
     const description = describeHints(findGrammarHints('Ich gehe zur Arbeit.'))
-    expect(description).toContain('zur Arbeit:')
+    // The description names the rule, so a screen-reader user hears "Dativ" without hovering anything.
+    expect(description).toContain('zur Arbeit (Dativ):')
     expect(description).not.toContain('[[')
+  })
+
+  it('also names the adjective ending when the phrase has one', () => {
+    const description = describeHints(findGrammarHints('Wir wohnen im neuen Haus.', undefined, (stem) => stem === 'neu'))
+    expect(description).toContain('im neuen Haus (Dativ):')
+    expect(description).toContain('Adjektivdeklination')
+    expect(description).not.toContain('[[')
+  })
+
+  it('names Konjunktiv II for "hätte gern"', () => {
+    expect(describeHints(findGrammarHints('Ich hätte gern einen Tee.'))).toContain('hätte gern (Konjunktiv II):')
   })
 })
 
@@ -243,5 +255,163 @@ describe('findGrammarHints — the whole curriculum', () => {
         if (position > 0) expect(hint.start, where).toBeGreaterThanOrEqual(hints[position - 1].end)
       })
     }
+  })
+})
+
+// ---- Adjektivdeklination ---------------------------------------------------------
+
+const KNOWN_ADJECTIVES = new Set(['neu', 'groß', 'alt', 'gut', 'teuer', 'dunkel', 'frisch'])
+const isAdjective = (stem: string) => KNOWN_ADJECTIVES.has(stem)
+const withAdjectives = (text: string, lookup?: ArticleLookup) => findGrammarHints(text, lookup, isAdjective)
+
+describe('findGrammarHints — adjective endings', () => {
+  it('explains -e after "der" for a masculine Nominativ, and says it is the Adjektivdeklination', () => {
+    const [hint] = withAdjectives('Der neue Lehrer ist nett.')
+    expect(hint.phrase).toBe('Der neue Lehrer')
+    expect(hint.topic).toBe('Adjektivdeklination')
+    expect(hint.formula).toBe('der + -e → Der neue Lehrer')
+    expect(hint.noteAr).toContain('مذكر مفرد، Nominativ')
+  })
+
+  it('says that "ein" cannot show the gender, so the adjective does: ein neuer / ein neues', () => {
+    const masculine = withAdjectives('Das ist ein neuer Tisch.')[0]
+    expect(masculine.phrase).toBe('ein neuer Tisch')
+    expect(masculine.noteAr).toContain('وحدها لا تدلّ على الجنس')
+    expect(masculine.noteAr).toContain('مذكر مفرد')
+
+    const neuter = withAdjectives('Ich habe ein neues Handy.')[0]
+    expect(neuter.phrase).toBe('ein neues Handy')
+    expect(neuter.noteAr).toContain('محايد مفرد')
+  })
+
+  it('reads two adjectives with the same ending as one phrase', () => {
+    expect(withAdjectives('Das ist eine große neue Wohnung.').map((hint) => hint.phrase)).toEqual(['eine große neue Wohnung'])
+  })
+
+  it('keeps the case hint of a phrase and adds the ending to it: "im neuen Haus" is Dativ and has an -en', () => {
+    const [hint] = withAdjectives('Wir wohnen im neuen Haus.')
+    expect(hint.phrase).toBe('im neuen Haus')
+    expect(hint.topic).toBe('Dativ')
+    expect(hint.adjective?.ending).toBe('en')
+    expect(hint.adjective?.formula).toBe('im (in + dem) + -en → im neuen Haus')
+  })
+
+  it('explains the ending of "einen guten Freund" next to its Akkusativ', () => {
+    const [hint] = withAdjectives('Ich habe einen guten Freund.')
+    expect(hint.topic).toBe('Akkusativ')
+    expect(hint.adjective?.ending).toBe('en')
+  })
+
+  it('recognises the adjectives that lose an e: teuer → teure, dunkel → dunkle', () => {
+    expect(withAdjectives('Das ist die teure Jacke.').map((hint) => hint.phrase)).toEqual(['die teure Jacke'])
+    expect(withAdjectives('Ich mag die dunkle Farbe.').map((hint) => hint.phrase)).toEqual(['die dunkle Farbe'])
+  })
+
+  it('says nothing for a word that only looks like an adjective', () => {
+    expect(withAdjectives('Die haben Kinder.')).toEqual([])
+    expect(withAdjectives('Die machen Hausaufgaben.')).toEqual([])
+  })
+
+  it('says nothing when the ending does not fit the determiner, or the adjectives disagree', () => {
+    expect(withAdjectives('Das ist der neuer Lehrer.')).toEqual([])
+    expect(withAdjectives('Das ist eine große neuer Wohnung.')).toEqual([])
+  })
+
+  it('says nothing when the vocabulary knows the noun with another article than the ending implies', () => {
+    const lookup: ArticleLookup = (noun) => (noun === 'Haus' ? 'das' : undefined)
+    expect(withAdjectives('Das ist der neue Haus.', lookup)).toEqual([])
+    expect(withAdjectives('Das ist das neue Haus.', lookup).map((hint) => hint.phrase)).toEqual(['das neue Haus'])
+  })
+
+  it('looks for no adjectives when it is given no list of them', () => {
+    expect(findGrammarHints('Der neue Lehrer ist nett.')).toEqual([])
+  })
+})
+
+// ---- Konjunktiv II ---------------------------------------------------------------
+
+describe('findGrammarHints — the polite Konjunktiv II forms', () => {
+  const topics = (text: string) => findGrammarHints(text).map((hint) => `${hint.phrase}|${hint.topic}`)
+
+  it('marks "hätte gern" as one phrase', () => {
+    expect(topics('Ich hätte gern einen Kaffee.')).toEqual(['hätte gern|Konjunktiv', 'einen Kaffee|Akkusativ'])
+  })
+
+  it('marks "würde gern", and "Könnten" at the start of a question', () => {
+    expect(topics('Ich würde gern ins Kino gehen.')).toEqual(['würde gern|Konjunktiv', 'ins Kino|Akkusativ'])
+    expect(topics('Könnten Sie mir bitte helfen?')).toEqual(['Könnten|Konjunktiv'])
+  })
+
+  it('names the verb the polite wish comes from, in the person that was written', () => {
+    expect(findGrammarHints('Wir hätten gern einen Tisch.')[0].formula).toBe('haben → hätten gern (Konjunktiv II)')
+    expect(findGrammarHints('Ich würde gern ins Kino gehen.')[0].formula).toBe('werden → würde gern + Infinitiv (Konjunktiv II)')
+  })
+
+  it('marks "wäre" and explains where it comes from', () => {
+    const [hint] = findGrammarHints('Das wäre schön.')
+    expect(hint.formula).toBe('sein → wäre (Konjunktiv II)')
+    expect(hint.noteAr).toContain('Konjunktiv II من [[sein]]')
+  })
+
+  it('leaves out forms that are also the Präteritum, and the modal "möchte"', () => {
+    expect(findGrammarHints('Er wollte gehen. Sie sollte kommen. Ich konnte nicht schlafen.')).toEqual([])
+    expect(findGrammarHints('Ich möchte einen Tee.').map((hint) => hint.topic)).toEqual(['Akkusativ'])
+  })
+})
+
+// ---- the Akkusativ of a masculine object -----------------------------------------
+
+describe('findGrammarHints — "den Weg", "meinen Freund" as the object of a verb', () => {
+  const masculine: ArticleLookup = (noun) => ({ Weg: 'der', Freund: 'der', Kaffee: 'der', Tisch: 'der', Frau: 'die', Haus: 'das' })[noun] as GermanArticle | undefined
+  const marked = (text: string) => findGrammarHints(text, masculine).map((hint) => `${hint.phrase}|${hint.topic}`)
+
+  it('marks a masculine noun the vocabulary knows, after "den" and the possessives', () => {
+    expect(marked('Ich kenne den Weg schon gut.')).toEqual(['den Weg|Akkusativ'])
+    expect(marked('Ich treffe meinen Freund im Park.')).toContain('meinen Freund|Akkusativ')
+    expect(marked('Wir trinken den Kaffee im Zug.')).toContain('den Kaffee|Akkusativ')
+  })
+
+  it('says it is the masculine form: den, because the noun is der', () => {
+    const [hint] = findGrammarHints('Ich kenne den Weg schon gut.', masculine)
+    expect(hint.formula).toBe('der → den (Akkusativ)')
+    expect(hint.noun).toEqual({ word: 'Weg', article: 'der' })
+  })
+
+  it('says nothing without a lookup, or for a noun the vocabulary does not know as masculine', () => {
+    expect(findGrammarHints('Ich kenne den Weg schon gut.')).toEqual([])
+    expect(marked('Ich helfe den Kindern.')).toEqual([])
+    expect(marked('Ich kenne die Frau.')).toEqual([])
+  })
+
+  it('leaves a Dativ plural and a two-way preposition without movement alone — they are no Akkusativ', () => {
+    expect(marked('Ich spiele mit meinen Freunden.')).toEqual(['meinen Freunden|Dativ'])
+    expect(marked('Das Buch liegt auf den Tischen.')).toEqual([])
+  })
+})
+
+describe('findGrammarHints — the Genitiv of a possessive', () => {
+  it('marks "meines Bruders", "seines Vaters" and "unseres Hauses"', () => {
+    expect(findGrammarHints('Das ist die Idee meines Bruders.').map((hint) => `${hint.phrase}|${hint.topic}`)).toEqual(['meines Bruders|Genitiv'])
+    expect(findGrammarHints('Wir sprechen über das Alter seines Vaters.').map((hint) => hint.phrase)).toContain('seines Vaters')
+    expect(findGrammarHints('Das ist der Garten unseres Hauses.')[0].formula).toBe('unser → unseres (Genitiv)')
+  })
+
+  it('reads an adjective between the possessive and the noun: "meines kleinen Bruders"', () => {
+    expect(findGrammarHints('Das ist die Idee meines kleinen Bruders.').map((hint) => hint.phrase)).toEqual(['meines kleinen Bruders'])
+  })
+})
+
+describe('findGrammarHints — a capital letter after a full stop inside one line', () => {
+  it('still marks "Könnten", because it starts the second sentence of the line', () => {
+    expect(findGrammarHints('Danke. Könnten Sie mir bitte helfen?').map((hint) => `${hint.phrase}|${hint.topic}`)).toEqual(['Könnten|Konjunktiv'])
+    expect(findGrammarHints('Ja, das stimmt! Würden Sie das bitte aufschreiben?').map((hint) => hint.phrase)).toEqual(['Würden'])
+  })
+
+  it('does not mark a capitalised word in the middle of a sentence', () => {
+    expect(findGrammarHints('Ich kenne eine Frau, Wäre heißt ihr Hund.')).toEqual([])
+  })
+
+  it('still marks an adjective ending in the second sentence of a line: "Gut. Der neue Lehrer kommt."', () => {
+    expect(findGrammarHints('Gut. Der neue Lehrer kommt.', undefined, (stem) => stem === 'neu').map((hint) => hint.phrase)).toEqual(['Der neue Lehrer'])
   })
 })

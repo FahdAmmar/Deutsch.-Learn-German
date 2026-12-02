@@ -30,13 +30,9 @@ export const readingErsterArbeitstag: ReadingText = {
       sentencesAr: ['في فترة الصباح كان عندي اجتماع مع الفريق كله.', 'عرّفتُ بنفسي وأجبتُ عن بعض الأسئلة.'],
     },
     {
-      de: 'Zur Mittagspause sind wir zusammen in die Kantine gegangen. Das Essen war nicht teuer und hat gut geschmeckt. Um halb fünf bin ich müde, aber glücklich nach Hause gefahren.',
-      ar: 'في استراحة الغداء ذهبنا معًا إلى الكافيتيريا. لم يكن الطعام غاليًا وكان لذيذًا. في الرابعة والنصف عدتُ إلى البيت متعبًا لكن سعيدًا.',
-      sentencesAr: [
-        'في استراحة الغداء ذهبنا معًا إلى الكافيتيريا.',
-        'لم يكن الطعام غاليًا وكان لذيذًا.',
-        'في الرابعة والنصف عدتُ إلى البيت متعبًا لكن سعيدًا.',
-      ],
+      de: 'Zur Mittagspause sind wir zusammen in die Kantine gegangen. Das Essen war nicht teuer und hat gut geschmeckt. Am Ende des Arbeitstages bin ich müde, aber glücklich nach Hause gefahren. Ich würde gern bald mein erstes Projekt übernehmen.',
+      ar: 'في استراحة الغداء ذهبنا معًا إلى الكافيتيريا. لم يكن الطعام غاليًا وكان لذيذًا. في نهاية يوم العمل عدتُ إلى البيت متعبًا لكن سعيدًا. وأودّ أن أتولّى قريبًا مشروعي الأول.',
+      sentencesAr: ['في استراحة الغداء ذهبنا معًا إلى الكافيتيريا.', 'لم يكن الطعام غاليًا وكان لذيذًا.', 'في نهاية يوم العمل عدتُ إلى البيت متعبًا لكن سعيدًا.', 'وأودّ أن أتولّى قريبًا مشروعي الأول.'],
     },
   ],
 }

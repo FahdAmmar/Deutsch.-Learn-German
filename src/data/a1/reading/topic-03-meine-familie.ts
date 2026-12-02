@@ -15,9 +15,9 @@ export const readingMeineFamilie: ReadingText = {
       sentencesAr: ['هذه عائلتي.', 'نحن خمسة أشخاص: والداي وأخي وأختي وأنا.'],
     },
     {
-      de: 'Mein Vater heißt Karim. Er ist fünfzig Jahre alt und arbeitet als Lehrer. Meine Mutter heißt Laila. Sie ist Ärztin und arbeitet im Krankenhaus.',
-      ar: 'اسم أبي كريم. عمره خمسون عامًا ويعمل معلّمًا. اسم أمي ليلى. هي طبيبة وتعمل في المستشفى.',
-      sentencesAr: ['اسم أبي كريم.', 'عمره خمسون عامًا ويعمل معلّمًا.', 'اسم أمي ليلى.', 'هي طبيبة وتعمل في المستشفى.'],
+      de: 'Mein Vater heißt Karim. Er ist fünfzig Jahre alt und arbeitet als Lehrer. Er liebt seinen Beruf. Meine Mutter heißt Laila. Sie ist Ärztin und arbeitet im Krankenhaus.',
+      ar: 'اسم أبي كريم. عمره خمسون عامًا ويعمل معلّمًا. إنه يحب مهنته. اسم أمي ليلى. هي طبيبة وتعمل في المستشفى.',
+      sentencesAr: ['اسم أبي كريم.', 'عمره خمسون عامًا ويعمل معلّمًا.', 'إنه يحب مهنته.', 'اسم أمي ليلى.', 'هي طبيبة وتعمل في المستشفى.'],
     },
     {
       de: 'Mein Bruder heißt Tarek. Er ist zwanzig Jahre alt und studiert in Hamburg. Meine Schwester heißt Nour. Sie ist zwölf Jahre alt und geht noch zur Schule.',
@@ -30,9 +30,9 @@ export const readingMeineFamilie: ReadingText = {
       sentencesAr: ['نسكن في شقة في كولونيا.', 'إنها ليست كبيرة لكنها جميلة جدًا.', 'في عطلة نهاية الأسبوع نتناول العشاء معًا.'],
     },
     {
-      de: 'Wir haben auch eine Katze. Sie heißt Mimi und ist zwei Jahre alt. Ich liebe meine Familie.',
-      ar: 'عندنا أيضًا قطة. اسمها ميمي وعمرها سنتان. أنا أحب عائلتي.',
-      sentencesAr: ['عندنا أيضًا قطة.', 'اسمها ميمي وعمرها سنتان.', 'أنا أحب عائلتي.'],
+      de: 'Wir haben auch eine Katze. Sie heißt Mimi und ist zwei Jahre alt. Sie hat einen Korb im Wohnzimmer. Ich liebe meine Familie.',
+      ar: 'عندنا أيضًا قطة. اسمها ميمي وعمرها سنتان. لها سلة في غرفة الجلوس. أنا أحب عائلتي.',
+      sentencesAr: ['عندنا أيضًا قطة.', 'اسمها ميمي وعمرها سنتان.', 'لها سلة في غرفة الجلوس.', 'أنا أحب عائلتي.'],
     },
   ],
 }

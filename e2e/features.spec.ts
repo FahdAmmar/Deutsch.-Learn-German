@@ -39,7 +39,8 @@ test.describe('answering with the keyboard', () => {
     test.skip(isMobile, 'Keyboard shortcuts are for desktop use.')
     await page.goto('/practice')
 
-    await page.getByRole('button', { name: 'ابدأ التدريب' }).click() // article drill
+    // Every drill card carries an "ابدأ التدريب: …" button; the first one is the article drill.
+    await page.getByRole('button', { name: 'ابدأ التدريب' }).first().click()
     await expect(page.getByText(/1 من 10/)).toBeVisible()
 
     await page.keyboard.press('1')

@@ -1,4 +1,4 @@
-import { compareSpeech, type SpeechComparison } from '@/lib/pronunciation/compare'
+import { compareAnswer, type AnswerComparison } from '@/lib/answerCompare'
 import { withoutSpecialLetters } from '@/lib/spelling'
 import type { Story } from '@/types'
 
@@ -57,19 +57,19 @@ function wordsOf(text: string): string[] {
  * writing ä as ae or ß as ss — a keyboard without those keys is not a mistake. The words shown are the
  * line's own, with their umlauts, not the spelling used for the comparison.
  */
-export function compareTyped(target: string, typed: string): SpeechComparison {
-  const comparison = compareSpeech(withoutSpecialLetters(target), withoutSpecialLetters(typed))
+export function compareTyped(target: string, typed: string): AnswerComparison {
+  const comparison = compareAnswer(withoutSpecialLetters(target), withoutSpecialLetters(typed))
   const original = wordsOf(target)
   return { ...comparison, words: comparison.words.map((entry, position) => ({ ...entry, word: original[position] ?? entry.word })) }
 }
 
 /** A line counts as done well when nothing in it was missed or added. */
-export const isPerfect = (comparison: SpeechComparison): boolean => comparison.score === 1 && comparison.extra.length === 0
+export const isPerfect = (comparison: AnswerComparison): boolean => comparison.score === 1 && comparison.extra.length === 0
 
 export interface TurnResult {
   index: number
   typed: string
-  comparison: SpeechComparison
+  comparison: AnswerComparison
 }
 
 export interface RolePlaySummary {

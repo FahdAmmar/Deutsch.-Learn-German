@@ -18,7 +18,9 @@ export const BUDGETS = [
   { name: 'app entry', pattern: /^index$/, maxKb: 28 },
   { name: 'any other chunk', pattern: /.*/, maxKb: 40 },
 ]
-export const TOTAL_MAX_KB = 780
+// Raised from 780 to 790 on purpose, with the illustration system: 31 scenes in two lazy chunks (4.8 kB gzip), the topic
+// themes, and the new page layouts. The scenes are lazy so that the app entry stays under its own budget.
+export const TOTAL_MAX_KB = 790
 
 /** "a1-gwU2jzE0.js" → "a1". The hash is the last dash-separated part. */
 export function chunkName(fileName) {

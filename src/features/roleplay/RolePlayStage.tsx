@@ -1,14 +1,11 @@
-import { ArrowLeft, Check, Lightbulb, Mic, RotateCcw, Square, Volume2 } from 'lucide-react'
+import { ArrowLeft, Check, Lightbulb, RotateCcw, Volume2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { Button, Card, SpecialCharsBar } from '@/components/ui'
-import { RECOGNITION_ERROR_AR, VERDICT_AR } from '@/features/pronunciation/messages'
-import { WordComparison } from '@/features/pronunciation/WordComparison'
 import { useInsertAtCaret } from '@/hooks/useInsertAtCaret'
-import { useSpeechRecognition } from '@/hooks/useSpeechRecognition'
 import { cn } from '@/lib/cn'
-import { bestComparison, verdictFor } from '@/lib/pronunciation/compare'
+import { verdictFor } from '@/lib/answerCompare'
 import {
   compareTyped,
   hintOf,
@@ -22,7 +19,9 @@ import {
   type TurnResult,
 } from '@/lib/rolePlay'
 
+import { VERDICT_AR } from './messages'
 import { useSpeakLine } from './useSpeakLine'
+import { WordComparison } from './WordComparison'
 
 interface RolePlayStageProps {
   lines: readonly RolePlayLine[]
@@ -35,12 +34,10 @@ interface RolePlayStageProps {
 
 /**
  * One side of a conversation, played. The other speaker's lines are read aloud; for each line of the
- * learner's part the Arabic is shown and the German is typed or spoken, then compared word by word with
- * the line. Nothing here is stored: it is practice, and the results live as long as the page.
+ * learner's part the Arabic is shown and the German is typed, then compared word by word with the line. Nothing here is stored: it is practice, and the results live as long as the page.
  */
 export function RolePlayStage({ lines, roles, role, backTo, onChangeRole }: RolePlayStageProps) {
   const speak = useSpeakLine()
-  const recognition = useSpeechRecognition()
   const [step, setStep] = useState(0)
   const [results, setResults] = useState<TurnResult[]>([])
   const [typed, setTyped] = useState('')
@@ -60,7 +57,6 @@ export function RolePlayStage({ lines, roles, role, backTo, onChangeRole }: Role
   }, [mine, result, step, inputRef])
 
   function goTo(next: number) {
-    recognition.cancel()
     setStep(next)
     setTyped('')
     setHinted(false)
@@ -78,16 +74,7 @@ export function RolePlayStage({ lines, roles, role, backTo, onChangeRole }: Role
     record({ index: step, typed, comparison: compareTyped(line.de, typed) })
   }
 
-  async function speakAnswer() {
-    if (!line) return
-    const heard = await recognition.start()
-    if (!heard) return
-    const best = bestComparison(line.de, [heard.transcript, ...heard.alternatives])
-    record({ index: step, typed: best.heard, comparison: best.comparison })
-  }
-
   function restart(nextRole: Speaker = role) {
-    recognition.cancel()
     setResults([])
     setStep(0)
     setTyped('')
@@ -157,7 +144,7 @@ export function RolePlayStage({ lines, roles, role, backTo, onChangeRole }: Role
       {line && mine ? (
         <Card tone="brand">
           <div className="space-y-4 p-5" dir="rtl">
-            <p className="text-sm font-semibold text-ink-muted">دورك — قل بالألمانية:</p>
+            <p className="text-sm font-semibold text-ink-muted">دورك — اكتب بالألمانية:</p>
             <p lang="ar" className="text-xl font-semibold text-ink">
               {line.ar}
             </p>
@@ -185,31 +172,12 @@ export function RolePlayStage({ lines, roles, role, backTo, onChangeRole }: Role
                   <Button onClick={check} disabled={!typed.trim()} icon={<Check size={16} aria-hidden="true" />}>
                     تحقّق
                   </Button>
-                  {recognition.isSupported ? (
-                    recognition.phase === 'listening' ? (
-                      <Button variant="secondary" onClick={recognition.cancel} icon={<Square size={16} aria-hidden="true" />}>
-                        إيقاف
-                      </Button>
-                    ) : (
-                      <Button variant="outline" onClick={speakAnswer} icon={<Mic size={16} aria-hidden="true" />}>
-                        قلها بصوتك
-                      </Button>
-                    )
-                  ) : null}
                   {!hinted ? (
                     <Button variant="ghost" onClick={() => setHinted(true)} icon={<Lightbulb size={16} aria-hidden="true" />}>
                       تلميح
                     </Button>
                   ) : null}
                 </div>
-                <p role="status" className="text-sm text-ink-muted">
-                  {recognition.phase === 'listening' ? 'أستمع إليك الآن…' : ''}
-                </p>
-                {recognition.error && RECOGNITION_ERROR_AR[recognition.error] ? (
-                  <p role="alert" className="rounded-md border border-error/40 bg-error-muted p-3 text-sm leading-7 text-error">
-                    {RECOGNITION_ERROR_AR[recognition.error]}
-                  </p>
-                ) : null}
               </>
             ) : (
               <div className="space-y-3">

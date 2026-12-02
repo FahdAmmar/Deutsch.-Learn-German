@@ -20,9 +20,9 @@ export const readingUnserHundMax: ReadingText = {
       sentencesAr: ['ماكس لطيف جدًا.', 'يحب اللعب مع الأطفال في الحديقة.', 'يركض بسرعة ويجلب الكرة.'],
     },
     {
-      de: 'Am Morgen und am Abend gehe ich mit Max spazieren. Wir gehen dreißig Minuten im Park. Dort trifft Max viele Hunde.',
-      ar: 'في الصباح وفي المساء أخرج مع ماكس في نزهة. نمشي ثلاثين دقيقة في الحديقة العامة. هناك يلتقي ماكس بكلاب كثيرة.',
-      sentencesAr: ['في الصباح وفي المساء أخرج مع ماكس في نزهة.', 'نمشي ثلاثين دقيقة في الحديقة العامة.', 'هناك يلتقي ماكس بكلاب كثيرة.'],
+      de: 'Am Morgen und am Abend gehe ich mit Max spazieren. Wir gehen dreißig Minuten im Park. Ich nehme einen Ball mit. Dort trifft Max viele Hunde.',
+      ar: 'في الصباح وفي المساء أخرج مع ماكس في نزهة. نمشي ثلاثين دقيقة في الحديقة العامة. آخذ كرة معي. هناك يلتقي ماكس بكلاب كثيرة.',
+      sentencesAr: ['في الصباح وفي المساء أخرج مع ماكس في نزهة.', 'نمشي ثلاثين دقيقة في الحديقة العامة.', 'آخذ كرة معي.', 'هناك يلتقي ماكس بكلاب كثيرة.'],
     },
     {
       de: 'Max bekommt zweimal am Tag Futter. Er mag Fleisch, aber er mag kein Gemüse. Wasser trinkt er sehr viel.',

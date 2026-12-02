@@ -1,4 +1,4 @@
-import type { HintCase } from '@/types'
+import type { GermanArticle, HintCase, HintTopic } from '@/types'
 
 /**
  * Content behind the grammar hints (the dotted markers under phrases such as
@@ -86,6 +86,14 @@ export const ACCUSATIVE_MASCULINE: Readonly<Record<string, string>> = {
 export const GENITIVE_MASC_NEUT: Readonly<Record<string, string>> = {
   des: 'der / das',
   eines: 'ein',
+  // The possessives and "kein" have one genitive form for both genders, and no other reading: "meines" is never a Nominativ.
+  keines: 'kein',
+  meines: 'mein',
+  deines: 'dein',
+  seines: 'sein',
+  ihres: 'ihr',
+  unseres: 'unser',
+  eures: 'euer',
 }
 
 /** Numerals that can precede a plural noun in the Dativ ("seit zwei Monaten"). */
@@ -266,6 +274,137 @@ export const FIXED_PHRASES: readonly FixedPhraseRule[] = [
   ),
 ]
 
+// ---- the rules a hint can belong to -----------------------------------------
+
+export interface HintTopicInfo {
+  labelDe: string
+  /** The question the case answers, in German. Absent for a topic that is no case. */
+  questionDe?: string
+  /** What the rule is about, in a few Arabic words. */
+  aboutAr: string
+  /** Where the learner reads the rule: a grammar rule page or a lesson of the course. */
+  href: string
+  /** The link's text. */
+  linkAr: string
+}
+
+/**
+ * The five rules the popup names. `data/grammarHints.test.ts` checks that every link leads to a page that exists, so
+ * a renamed slug cannot leave the popup pointing nowhere.
+ */
+export const HINT_TOPICS: Readonly<Record<HintTopic, HintTopicInfo>> = {
+  Akkusativ: { labelDe: 'Akkusativ', questionDe: 'Wen? Was?', aboutAr: 'المفعول به المباشر', href: '/grammar/a1/09-akkusativ', linkAr: 'قاعدة Akkusativ' },
+  Dativ: { labelDe: 'Dativ', questionDe: 'Wem?', aboutAr: 'المفعول غير المباشر، وما بعد حروف الجر', href: '/grammar/a1/15-dativ', linkAr: 'قاعدة Dativ' },
+  Genitiv: { labelDe: 'Genitiv', questionDe: 'Wessen?', aboutAr: 'الانتماء والملكية', href: '/grammar/a2/33-genitiv', linkAr: 'قاعدة Genitiv' },
+  Adjektivdeklination: { labelDe: 'Adjektivdeklination', aboutAr: 'نهاية الصفة قبل الاسم', href: '/grammar/a2/25-adjektivdeklination', linkAr: 'قاعدة تصريف الصفات' },
+  Konjunktiv: { labelDe: 'Konjunktiv II', aboutAr: 'الطلب المهذّب والتمنّي', href: '/lessons/a2/hoefliche-bitten', linkAr: 'درس الطلبات المهذّبة' },
+}
+
+/** The order the rules are listed in (a legend, a filter): the cases first, then the rest. */
+export const HINT_TOPIC_ORDER: readonly HintTopic[] = ['Akkusativ', 'Dativ', 'Genitiv', 'Adjektivdeklination', 'Konjunktiv']
+
+// ---- adjective endings ---------------------------------------------------------
+
+export interface AdjectiveEnding {
+  ending: 'e' | 'en' | 'er' | 'es'
+  /** What determiner and ending together say: the gender, the number and the case. */
+  whoAr: string
+  /** The determiner does not show the gender (ein, kein, mein…), so the adjective's ending does. */
+  carriesGender?: true
+  /** The article of the noun, when this pair says it for certain. A noun the vocabulary knows to be different means: say nothing. */
+  articles?: readonly GermanArticle[]
+}
+
+/**
+ * Which endings an adjective takes after a determiner, and what each one says. Only pairs that are certain are
+ * listed ("der" + -e is a masculine Nominativ; "der" + -en is feminine Dativ/Genitiv or a plural Genitiv). Anything
+ * else — a determiner not in the list, an ending that does not fit — gets no hint.
+ */
+const ADJECTIVE_AFTER_DEFINITE: Record<string, readonly AdjectiveEnding[]> = {
+  der: [
+    { ending: 'e', whoAr: 'مذكر مفرد، Nominativ', articles: ['der'] },
+    { ending: 'en', whoAr: 'مؤنث في Dativ أو Genitiv، أو جمع في Genitiv' },
+  ],
+  die: [
+    { ending: 'e', whoAr: 'مؤنث مفرد، Nominativ أو Akkusativ', articles: ['die'] },
+    { ending: 'en', whoAr: 'جمع، Nominativ أو Akkusativ' },
+  ],
+  das: [{ ending: 'e', whoAr: 'محايد مفرد، Nominativ أو Akkusativ', articles: ['das'] }],
+  den: [{ ending: 'en', whoAr: 'مذكر في Akkusativ، أو جمع في Dativ' }],
+  dem: [{ ending: 'en', whoAr: 'مذكر أو محايد في Dativ', articles: ['der', 'das'] }],
+  des: [{ ending: 'en', whoAr: 'مذكر أو محايد في Genitiv', articles: ['der', 'das'] }],
+}
+
+/** Determiners that decline like "ein": the stem, and whether the word also has a plural ("ein" has none). */
+const EIN_WORDS: readonly { stem: string; feminine: string; accusative: string; dative: string; genitiveFeminine: string; genitive: string; plural: boolean }[] = [
+  { stem: 'ein', feminine: 'eine', accusative: 'einen', dative: 'einem', genitiveFeminine: 'einer', genitive: 'eines', plural: false },
+  { stem: 'kein', feminine: 'keine', accusative: 'keinen', dative: 'keinem', genitiveFeminine: 'keiner', genitive: 'keines', plural: true },
+  { stem: 'mein', feminine: 'meine', accusative: 'meinen', dative: 'meinem', genitiveFeminine: 'meiner', genitive: 'meines', plural: true },
+  { stem: 'dein', feminine: 'deine', accusative: 'deinen', dative: 'deinem', genitiveFeminine: 'deiner', genitive: 'deines', plural: true },
+  { stem: 'sein', feminine: 'seine', accusative: 'seinen', dative: 'seinem', genitiveFeminine: 'seiner', genitive: 'seines', plural: true },
+  { stem: 'ihr', feminine: 'ihre', accusative: 'ihren', dative: 'ihrem', genitiveFeminine: 'ihrer', genitive: 'ihres', plural: true },
+  { stem: 'unser', feminine: 'unsere', accusative: 'unseren', dative: 'unserem', genitiveFeminine: 'unserer', genitive: 'unseres', plural: true },
+  { stem: 'euer', feminine: 'eure', accusative: 'euren', dative: 'eurem', genitiveFeminine: 'eurer', genitive: 'eures', plural: true },
+]
+
+function indefiniteEndings(): Record<string, readonly AdjectiveEnding[]> {
+  const table: Record<string, readonly AdjectiveEnding[]> = {}
+  for (const word of EIN_WORDS) {
+    table[word.stem] = [
+      { ending: 'er', whoAr: 'مذكر مفرد، Nominativ', carriesGender: true, articles: ['der'] },
+      { ending: 'es', whoAr: 'محايد مفرد، Nominativ أو Akkusativ', carriesGender: true, articles: ['das'] },
+    ]
+    table[word.feminine] = [
+      { ending: 'e', whoAr: 'مؤنث مفرد، Nominativ أو Akkusativ', articles: ['die'] },
+      ...(word.plural ? [{ ending: 'en' as const, whoAr: 'جمع، Nominativ أو Akkusativ' }] : []),
+    ]
+    table[word.accusative] = [{ ending: 'en', whoAr: word.plural ? 'مذكر في Akkusativ، أو جمع في Dativ' : 'مذكر مفرد، Akkusativ', ...(word.plural ? {} : { articles: ['der'] as const }) }]
+    table[word.dative] = [{ ending: 'en', whoAr: 'مذكر أو محايد في Dativ', articles: ['der', 'das'] }]
+    table[word.genitiveFeminine] = [{ ending: 'en', whoAr: word.plural ? 'مؤنث في Dativ أو Genitiv، أو جمع في Genitiv' : 'مؤنث في Dativ أو Genitiv' }]
+    table[word.genitive] = [{ ending: 'en', whoAr: 'مذكر أو محايد في Genitiv', articles: ['der', 'das'] }]
+  }
+  return table
+}
+
+export const ADJECTIVE_AFTER: Readonly<Record<string, readonly AdjectiveEnding[]>> = { ...ADJECTIVE_AFTER_DEFINITE, ...indefiniteEndings() }
+
+/**
+ * Adjectives that are common in the texts. The vocabulary of the course is the main source (`lib/adjectives.ts`);
+ * these only make sure the usual ones are known even before a lesson has taught them as a word.
+ */
+export const COMMON_ADJECTIVES: readonly string[] = [
+  'neu', 'alt', 'groß', 'klein', 'gut', 'schön', 'schlecht', 'lang', 'kurz', 'jung', 'schnell', 'langsam', 'warm', 'kalt', 'heiß',
+  'teuer', 'billig', 'leicht', 'schwer', 'dunkel', 'hell', 'laut', 'leise', 'freundlich', 'nett', 'müde', 'gesund', 'krank', 'bequem',
+  'praktisch', 'modern', 'ruhig', 'sauber', 'frisch', 'lecker', 'ganz', 'voll', 'leer', 'rot', 'blau', 'grün', 'gelb', 'schwarz', 'weiß',
+  'braun', 'grau', 'viel', 'wenig', 'nächst', 'letzt', 'erst', 'zweit', 'dritt', 'hoch', 'weit', 'nah', 'dick', 'dünn', 'stark', 'schwach',
+]
+
+// ---- Konjunktiv II: the polite forms ------------------------------------------
+
+export interface SubjunctiveForm {
+  /** The infinitive the form comes from. */
+  verb: 'haben' | 'können' | 'werden' | 'sein'
+  noteAr: string
+}
+
+const subjunctive = (verb: SubjunctiveForm['verb'], forms: readonly string[], noteAr: (form: string) => string): [string, SubjunctiveForm][] =>
+  forms.map((form) => [form, { verb, noteAr: noteAr(form) }])
+
+/**
+ * Only forms that cannot be anything but Konjunktiv II: "hätte", "könnte", "würde", "wäre" and their persons. A form
+ * that is also the Präteritum ("sollte", "wollte") is left out, and so is "möchte", which the course teaches as a word
+ * of its own in A1.
+ */
+export const KONJUNKTIV_FORMS: Readonly<Record<string, SubjunctiveForm>> = Object.fromEntries([
+  ...subjunctive('haben', ['hätte', 'hättest', 'hätten', 'hättet'], (form) => `[[${form}]] هو Konjunktiv II من [[haben]]. يجعل الطلب أو الرغبة مهذّبين، وأشهر عباراته [[Ich hätte gern …]] (أودّ …).`),
+  ...subjunctive('können', ['könnte', 'könntest', 'könnten', 'könntet'], (form) => `[[${form}]] هو Konjunktiv II من [[können]]. يجعل الطلب أنعم من [[können]] العادية: [[Könnten Sie …?]] أكثر تهذيبًا من [[Können Sie …?]].`),
+  ...subjunctive('werden', ['würde', 'würdest', 'würden', 'würdet'], (form) => `[[${form}]] هو Konjunktiv II من [[werden]]. مع مصدر في آخر الجملة يعني «كنتُ سأفعل»، ويصوغ طلبًا أو اقتراحًا مهذّبًا.`),
+  ...subjunctive('sein', ['wäre', 'wärst', 'wären', 'wärt'], (form) => `[[${form}]] هو Konjunktiv II من [[sein]]. يعبّر عن تمنٍّ أو افتراض أو اقتراح مهذّب، مثل [[Das wäre schön.]] (سيكون ذلك جميلًا).`),
+])
+
+/** "hätte gern", "würde gern": a ready-made polite wish. These forms may be followed by "gern"; the phrase is then one hint. */
+export const GERN_FORMS: readonly string[] = ['hätte', 'hätten', 'würde', 'würden']
+
 // ---- note templates ----------------------------------------------------------
 
 export const NOTE = {
@@ -295,6 +434,14 @@ export const NOTE = {
     `[[${preposition}]] حرف جر متغيّر؛ مع الحركة أو الاتجاه (Wohin؟) يأخذ Akkusativ. والاسم مذكر، فيتحوّل [[${source}]] إلى [[${form}]].`,
   genitive: (form: string, source: string): string =>
     `[[${form}]] = Genitiv للمذكر والمحايد: يدل على الانتماء ([[der Park → des Parks]])، ويأخذ الاسم عادةً -s أو -es. يتحوّل [[${source}]] إلى [[${form}]].`,
+  adjectiveCarriesGender: (determiner: string, ending: string, who: string, phrase: string): string =>
+    `[[${determiner}]] وحدها لا تدلّ على الجنس، فتتولّى الصفة ذلك بنهايتها [[-${ending}]] (${who}): [[${phrase}]].`,
+  adjectiveLightEnding: (determiner: string, ending: string, who: string, phrase: string): string =>
+    `بعد [[${determiner}]] تُظهر الأداة الجنس والحالة (${who})، فتكتفي الصفة بنهاية خفيفة: [[-${ending}]]، كما في [[${phrase}]].`,
+  gernHaben: (form: string): string =>
+    `[[${form} gern]] عبارة مهذّبة جاهزة للطلب (في المطعم، في المتجر)، وهي Konjunktiv II من [[haben]]: أنعم من [[Ich will …]].`,
+  gernWerden: (form: string): string =>
+    `[[${form} gern]] + مصدر في آخر الجملة = «أودّ أن …». هي Konjunktiv II من [[werden]]، وتجعل الرغبة مهذّبة.`,
   genitiveAfterPreposition: (preposition: string, form: string, source: string): string =>
     `[[${preposition}]] تأخذ Genitiv، والاسم مذكر أو محايد، فيتحوّل [[${source}]] إلى [[${form}]] ويأخذ الاسم -s أو -es.`,
 } as const

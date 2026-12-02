@@ -19,19 +19,148 @@ export const lessonModalverben: Lesson = {
   ],
   explanation: [
     {
-      titleAr: 'لماذا الأفعال الشرطية مختلفة عن باقي الأفعال؟',
+      icon: 'sparkles',
+      kickerDe: 'Konjugation',
+      tone: 'accent',
+      titleAr: 'تصريف الأفعال الشرطية ([[Modalverben]])',
       bodyAr:
-        'الأفعال الشرطية الستة — können وmüssen وwollen وsollen وdürfen وmögen — شاذة في تصريفها: صيغتا ich وer/sie/es متطابقتان ولا تأخذان أي نهاية (kann وليس kanne)، وأربعة منها تفقد حرف العلة المتحوّل (Umlaut) في صيغة المفرد بينما تحتفظ به في الجمع: können → ich kann لكن wir können. الميزة الأهم: الفعل الشرطي لا يظهر عادة بمفرده، بل يرافقه فعل أساسي في صيغة المصدر (Infinitiv) بلا zu، ينتقل إلى آخر الجملة تماماً.',
+        'الأفعال الشرطية الستة — [[können]] و[[müssen]] و[[wollen]] و[[sollen]] و[[dürfen]] و[[mögen]] — شاذة في تصريفها: صيغتا [[ich]] و[[er / sie / es]] **متطابقتان بلا أي نهاية** ([[ich kann]]، لا [[ich kanne]]). وأربعة منها تفقد حرف الـ Umlaut في المفرد وتحتفظ به في الجمع: [[ich kann]] لكن [[wir können]].',
+      blocks: [
+        {
+          kind: 'table',
+          captionAr: 'können وmüssen وwollen',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'können', lang: 'de', tone: 'accent' },
+            { header: 'müssen', lang: 'de', tone: 'primary' },
+            { header: 'wollen', lang: 'de', tone: 'highlight' },
+          ],
+          rows: [
+            ['ich', 'kann', 'muss', 'will'],
+            ['du', 'kannst', 'musst', 'willst'],
+            ['er / sie / es', 'kann', 'muss', 'will'],
+            ['wir', 'können', 'müssen', 'wollen'],
+            ['ihr', 'könnt', 'müsst', 'wollt'],
+            ['sie / Sie', 'können', 'müssen', 'wollen'],
+          ],
+          emphasisRows: [0, 2],
+        },
+        {
+          kind: 'table',
+          captionAr: 'sollen وdürfen وmögen',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'sollen', lang: 'de', tone: 'accent' },
+            { header: 'dürfen', lang: 'de', tone: 'primary' },
+            { header: 'mögen', lang: 'de', tone: 'highlight' },
+          ],
+          rows: [
+            ['ich', 'soll', 'darf', 'mag'],
+            ['du', 'sollst', 'darfst', 'magst'],
+            ['er / sie / es', 'soll', 'darf', 'mag'],
+            ['wir', 'sollen', 'dürfen', 'mögen'],
+            ['ihr', 'sollt', 'dürft', 'mögt'],
+            ['sie / Sie', 'sollen', 'dürfen', 'mögen'],
+          ],
+          emphasisRows: [0, 2],
+        },
+        {
+          kind: 'table',
+          captionAr: 'möchten — الصيغة المهذبة للرغبة',
+          wrap: true,
+          columns: [
+            { header: 'Pronomen', lang: 'de' },
+            { header: 'möchten', lang: 'de', tone: 'plum' },
+          ],
+          rows: [
+            ['ich', 'möchte'],
+            ['du', 'möchtest'],
+            ['er / sie / es', 'möchte'],
+            ['wir', 'möchten'],
+            ['ihr', 'möchtet'],
+            ['sie / Sie', 'möchten'],
+          ],
+        },
+      ],
     },
     {
-      titleAr: 'قاعدة الإطار اللفظي (Satzklammer)',
+      icon: 'compass',
+      kickerDe: 'Satzklammer',
+      tone: 'primary',
+      titleAr: 'قاعدة الإطار اللفظي ([[Satzklammer]])',
       bodyAr:
-        'في الجملة الألمانية الأساسية التي تحتوي فعلاً شرطياً، يُصرَّف الفعل الشرطي ويُوضع في الموضع الثاني من الجملة (بعد الفاعل عادة)، بينما يبقى الفعل الأساسي في صيغة المصدر بلا تصريف في آخر الجملة تماماً. كل ما بينهما — المفعول به، الظرف، أداة النفي nicht — يقع داخل هذا "الإطار" بين الفعلين. هذا النمط يسمى Satzklammer (الإطار اللفظي) وهو من أهم خصائص ترتيب الجملة الألمانية، وستقابله مجدداً مع الأزمنة المركّبة لاحقاً.',
+        'الفعل الناقص المصرَّف يقف في **المرتبة الثانية**، والفعل الأساسي يبقى بصيغة المصدر **في آخر الجملة**. وكل ما بينهما — المفعول، الظرف، [[nicht]] — يقع داخل هذا «الإطار».',
+      blocks: [
+        {
+          kind: 'formula',
+          tags: [
+            { text: 'Subjekt', tone: 'accent', noteAr: 'الفاعل' },
+            { text: 'Modalverb', tone: 'primary', noteAr: 'مصرَّف: المرتبة 2' },
+            { text: '…', noteAr: 'كل ما بينهما' },
+            { text: 'Infinitiv', tone: 'highlight', noteAr: 'المصدر في النهاية' },
+          ],
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Ich', role: 'الفاعل' },
+            { text: 'kann', role: 'فعل ناقص: المرتبة 2' },
+            { text: 'heute nicht', role: 'داخل الإطار' },
+            { text: 'kommen.', role: 'المصدر في النهاية' },
+          ],
+          ar: 'لا أستطيع المجيء اليوم.',
+        },
+        {
+          kind: 'sentence',
+          tokens: [
+            { text: 'Er', role: 'الفاعل' },
+            { text: 'muss', role: 'فعل ناقص: المرتبة 2' },
+            { text: 'morgen früh', role: 'داخل الإطار' },
+            { text: 'aufstehen.', role: 'المصدر في النهاية' },
+          ],
+          ar: 'عليه أن يستيقظ باكراً غداً.',
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'highlight',
+          icon: 'lightbulb',
+          titleAr: 'المصدر بلا zu',
+          bodyAr:
+            'بعد الفعل الناقص يأتي المصدر **بلا** [[zu]]: [[Ich kann schwimmen.]] وسنراه مجدداً في الأزمنة المركّبة.',
+        },
+      ],
     },
     {
-      titleAr: 'الفروق الدلالية بين الأفعال الستة',
+      icon: 'message',
+      kickerDe: 'Bedeutungen',
+      tone: 'highlight',
+      titleAr: 'ماذا يعني كل فعل؟',
       bodyAr:
-        'können تعبّر عن القدرة أو الإمكانية (Ich kann schwimmen = أستطيع السباحة). müssen تعبّر عن الضرورة أو الإلزام (Ich muss arbeiten = يجب أن أعمل). wollen تعبّر عن الإرادة أو النية الشخصية (Ich will reisen = أريد السفر). sollen تعبّر عمّا يُفترض فعله أو نصيحة من شخص آخر (Du sollst mehr schlafen = ينبغي أن تنام أكثر). dürfen تعبّر عن الإذن (Darf ich rauchen? = هل يُسمح لي بالتدخين؟). أما mögen فتعبّر عن الإعجاب بشيء (اسم) وليس فعل: Ich mag Musik. وصيغتها المهذّبة möchten (في الأصل صيغة Konjunktiv II) تُستخدم للتعبير عن رغبة مهذبة مع فعل: Ich möchte einen Kaffee (trinken).',
+        'لكل فعل معنى يختلف عن الآخر، فاختر الفعل الذي يناسب ما تريد قوله.',
+      blocks: [
+        {
+          kind: 'tileGrid',
+          columns: 3,
+          items: [
+            { mark: 'können', de: 'Ich kann schwimmen.', ar: 'القدرة والإمكانية', tone: 'accent' },
+            { mark: 'müssen', de: 'Ich muss arbeiten.', ar: 'الضرورة والإلزام', tone: 'primary' },
+            { mark: 'wollen', de: 'Ich will reisen.', ar: 'الإرادة والنية', tone: 'highlight' },
+            { mark: 'sollen', de: 'Du sollst mehr schlafen.', ar: 'ما يُفترض فعله أو نصيحة من آخر', tone: 'plum' },
+            { mark: 'dürfen', de: 'Darf ich hier sitzen?', ar: 'الإذن', tone: 'success' },
+            { mark: 'mögen', de: 'Ich mag Musik.', ar: 'الإعجاب باسم', tone: 'die' },
+          ],
+        },
+        {
+          kind: 'ruleBox',
+          tone: 'accent',
+          icon: 'alert',
+          titleAr: 'mögen مع اسم، وmöchten مع فعل',
+          bodyAr:
+            '[[mögen]] تعبّر عن الإعجاب بشيء ويأتي بعدها **اسم**: [[Ich mag Musik.]] أما [[möchten]] فهي رغبة مهذبة (أصلها [[Konjunktiv II]]) ويأتي معها فعل أو اسم: [[Ich möchte einen Kaffee.]]',
+        },
+      ],
     },
   ],
   grammarTopics: [

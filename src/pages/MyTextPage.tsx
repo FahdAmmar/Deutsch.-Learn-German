@@ -23,6 +23,7 @@ export default function MyTextPage() {
   return (
     <div className="space-y-10 pb-6">
       <PageHeader
+        art={{ scene: 'write', hue: 'violet' }}
         title="تدريب على نصّي"
         titleDe="Mein Text"
         description="الصق أي نص ألماني تريد حفظه. نقسّمه إلى مقاطع قصيرة، وتتدرّب عليه إملاءً حرفًا حرفًا، مع صوت يُخبرك بالحرف الصحيح والخاطئ."

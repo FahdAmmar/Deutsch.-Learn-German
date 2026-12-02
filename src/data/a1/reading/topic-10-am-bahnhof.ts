@@ -30,9 +30,9 @@ export const readingAmBahnhof: ReadingText = {
       sentencesAr: ['ثم يصل القطار.', 'أصعد وأبحث عن مقعدي.', 'مقعدي بجانب النافذة.'],
     },
     {
-      de: 'Die Fahrt dauert vier Stunden. Ich höre Musik und schaue aus dem Fenster. Am Nachmittag bin ich in München.',
-      ar: 'تستغرق الرحلة أربع ساعات. أستمع إلى الموسيقى وأنظر من النافذة. وبعد الظهر أكون في ميونخ.',
-      sentencesAr: ['تستغرق الرحلة أربع ساعات.', 'أستمع إلى الموسيقى وأنظر من النافذة.', 'وبعد الظهر أكون في ميونخ.'],
+      de: 'Die Fahrt dauert vier Stunden. Im Zug trinke ich den Kaffee. Ich höre Musik und schaue aus dem Fenster. Am Nachmittag bin ich in München.',
+      ar: 'تستغرق الرحلة أربع ساعات. في القطار أشرب القهوة. أستمع إلى الموسيقى وأنظر من النافذة. وبعد الظهر أكون في ميونخ.',
+      sentencesAr: ['تستغرق الرحلة أربع ساعات.', 'في القطار أشرب القهوة.', 'أستمع إلى الموسيقى وأنظر من النافذة.', 'وبعد الظهر أكون في ميونخ.'],
     },
   ],
 }

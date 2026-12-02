@@ -18,6 +18,7 @@ export default function WritingPage() {
   return (
     <div className="space-y-8 pb-6">
       <PageHeader
+        art={{ scene: 'write', hue: 'sky' }}
         title="الكتابة الموجّهة"
         titleDe="Schreiben"
         description="موقف حقيقي ونقاط محدّدة تكتب عنها، ثم فحص يتأكد من التحية والخاتمة والنقاط والطول، ثم نموذج جواب تقارن به."

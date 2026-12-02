@@ -24,7 +24,7 @@ function getSystemTheme(): ResolvedTheme {
 }
 
 /** The page background of each theme (`--color-bg` in tokens.css), shown by the browser behind the status bar. */
-const BROWSER_CHROME_COLOR: Record<ResolvedTheme, string> = { light: '#f8fafc', dark: '#101216' }
+const BROWSER_CHROME_COLOR: Record<ResolvedTheme, string> = { light: '#fbf6ec', dark: '#11171a' }
 
 function applyThemeToDocument(theme: ResolvedTheme): void {
   if (typeof document === 'undefined') return

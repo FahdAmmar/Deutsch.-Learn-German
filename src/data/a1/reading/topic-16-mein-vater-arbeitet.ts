@@ -30,9 +30,9 @@ export const readingMeinVaterArbeitet: ReadingText = {
       sentencesAr: ['بعد الظهر يعود إلى البيت.', 'العمل متعب، لكنه يحبه.', 'الناس في الحافلة ودودون في الغالب.'],
     },
     {
-      de: 'Am Wochenende hat mein Vater frei. Dann kocht er für die Familie. Wir essen zusammen und reden viel.',
-      ar: 'في عطلة نهاية الأسبوع يكون والدي في إجازة. عندها يطبخ للعائلة. نأكل معًا ونتحدث كثيرًا.',
-      sentencesAr: ['في عطلة نهاية الأسبوع يكون والدي في إجازة.', 'عندها يطبخ للعائلة.', 'نأكل معًا ونتحدث كثيرًا.'],
+      de: 'Am Wochenende hat mein Vater frei. Er kauft den Fisch auf dem Markt. Dann kocht er für die Familie. Wir essen zusammen und reden viel.',
+      ar: 'في عطلة نهاية الأسبوع يكون والدي في إجازة. يشتري السمك من السوق. عندها يطبخ للعائلة. نأكل معًا ونتحدث كثيرًا.',
+      sentencesAr: ['في عطلة نهاية الأسبوع يكون والدي في إجازة.', 'يشتري السمك من السوق.', 'عندها يطبخ للعائلة.', 'نأكل معًا ونتحدث كثيرًا.'],
     },
   ],
 }

@@ -2,7 +2,7 @@ import { BookmarkCheck, BookmarkPlus } from 'lucide-react'
 import { memo } from 'react'
 
 import { ArticleText, Badge, articleToTone } from '@/components/ui'
-import { GermanWord } from '@/features/pronunciation/GermanWord'
+import { GermanWord } from '@/features/speech/GermanWord'
 import { cn } from '@/lib/cn'
 import { useSettingsStore } from '@/store/settingsStore'
 import type { NumberUse, VocabularyItem } from '@/types'

@@ -24,7 +24,8 @@ describe('SettingsPage — progress export/import', () => {
   it('exports the current progress as a downloadable JSON file without throwing', async () => {
     const createObjectURL = vi.fn(() => 'blob:mock-url')
     const revokeObjectURL = vi.fn()
-    vi.stubGlobal('URL', { ...URL, createObjectURL, revokeObjectURL })
+    // A subclass keeps `new URL(...)` working: the lazily loaded illustrations import through it.
+    vi.stubGlobal('URL', Object.assign(class extends URL {}, { createObjectURL, revokeObjectURL }))
 
     const user = userEvent.setup()
     render(<SettingsPage />)
@@ -160,14 +161,16 @@ describe('SettingsPage — statistics in backups', () => {
   it('exports learning statistics along with progress', async () => {
     useStatsStore.getState().recordAnswer({ type: 'matching', correct: true })
     let exported = ''
-    vi.stubGlobal('URL', {
-      ...URL,
-      createObjectURL: (blob: Blob) => {
-        void blob.text().then((text) => (exported = text))
-        return 'blob:mock'
-      },
-      revokeObjectURL: () => undefined,
-    })
+    vi.stubGlobal(
+      'URL',
+      Object.assign(class extends URL {}, {
+        createObjectURL: (blob: Blob) => {
+          void blob.text().then((text) => (exported = text))
+          return 'blob:mock'
+        },
+        revokeObjectURL: () => undefined,
+      }),
+    )
 
     const user = userEvent.setup()
     render(<SettingsPage />)

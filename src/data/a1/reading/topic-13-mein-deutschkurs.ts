@@ -10,9 +10,9 @@ export const readingMeinDeutschkurs: ReadingText = {
   estimatedMinutes: 4,
   paragraphs: [
     {
-      de: 'Ich lerne Deutsch in einem Kurs. Der Kurs ist in der Stadtmitte. Er beginnt um neun Uhr und endet um halb eins.',
-      ar: 'أتعلّم الألمانية في دورة. الدورة في وسط المدينة. تبدأ في التاسعة وتنتهي في الثانية عشرة والنصف.',
-      sentencesAr: ['أتعلّم الألمانية في دورة.', 'الدورة في وسط المدينة.', 'تبدأ في التاسعة وتنتهي في الثانية عشرة والنصف.'],
+      de: 'Ich lerne Deutsch in einem Kurs. Ich besuche den Kurs dreimal pro Woche. Der Kurs ist in der Stadtmitte. Er beginnt um neun Uhr und endet um halb eins.',
+      ar: 'أتعلّم الألمانية في دورة. أحضر الدورة ثلاث مرات في الأسبوع. الدورة في وسط المدينة. تبدأ في التاسعة وتنتهي في الثانية عشرة والنصف.',
+      sentencesAr: ['أتعلّم الألمانية في دورة.', 'أحضر الدورة ثلاث مرات في الأسبوع.', 'الدورة في وسط المدينة.', 'تبدأ في التاسعة وتنتهي في الثانية عشرة والنصف.'],
     },
     {
       de: 'Meine Lehrerin heißt Frau Schmidt. Sie ist sehr nett und spricht langsam. Im Kurs sind zwölf Personen. Sie kommen aus vielen Ländern.',
